@@ -60,3 +60,11 @@ h1{text-shadow:0 2px #594727,0 5px 5px #0009,0 14px 40px #0009}
 .capa aside img:first-child{left:0;top:-8%;transform:rotate(-10deg)}
 @media(max-width:950px){.capa aside{width:26%;height:22%}}
 @media(max-width:680px){.capa aside{width:29%;height:18%;top:14%;right:6%}.capa aside img{border-width:2px}}
+.wa-flutuante{position:fixed;z-index:10;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2px solid white;background:linear-gradient(150deg,#16aa56,#006633);box-shadow:0 4px #003b25,0 8px 20px #0008}
+.wa-flutuante:focus-visible{outline:4px solid #f2d977;outline-offset:4px}
+footer{padding-right:calc(92px + env(safe-area-inset-right,0px));min-height:96px}
+html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:no-preference){
+.wa-flutuante{transition:transform .18s ease-out}
+.wa-flutuante:is(:hover,:focus-visible){transform:perspective(220px) translateY(-4px) rotateY(-16deg)}
+.wa-flutuante:active{transform:perspective(220px) rotateX(14deg) scale(.94);transition-duration:.08s}}
