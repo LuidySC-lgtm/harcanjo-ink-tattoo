@@ -67,3 +67,30 @@ footer { flex-wrap:wrap; }
   .avaliacoes-link, .localizacao-botao, .cta, .etapas article a, .contato-link,
   .servicos .cards a { transition:none!important; transform:none!important; }
 }
+
+/* Instagram no estúdio e no contato */
+.sobre > div:last-child { min-width:0; }
+.sobre h2 { font-size:clamp(22px,3.1vw,76px); white-space:nowrap; line-height:1.12; }
+.sobre .botao-contorno.instagram, #contato .direct-instagram {
+  display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  min-height:58px; width:min(100%,340px); padding:14px 20px;
+  border:1px solid #f3a1bd; border-radius:15px;
+  background:linear-gradient(120deg,#833ab4 0%,#c13584 38%,#e1306c 65%,#f77737 88%,#fcb045 100%);
+  color:#fff; font:700 16px/1.3 var(--fonte-interface); text-decoration:none;
+  box-shadow:inset 0 1px #ffffff55,0 4px #85254e,0 9px 18px #0006;
+  transition:transform .2s ease,filter .2s ease;
+}
+.sobre .botao-contorno.instagram { margin-top:8px; }
+#contato .direct-instagram { margin:10px auto; }
+.sobre .instagram-icone, .direct-instagram .instagram-icone { width:26px; height:26px; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .sobre .botao-contorno.instagram:hover, #contato .direct-instagram:hover { transform:translateY(-3px); filter:brightness(1.1); }
+}
+.sobre .botao-contorno.instagram:active, #contato .direct-instagram:active { transform:translateY(2px); }
+@media(max-width:680px) {
+  .sobre h2 { font-size:clamp(22px,6.7vw,44px); }
+  .sobre .botao-contorno.instagram, #contato .direct-instagram { width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sobre .botao-contorno.instagram, #contato .direct-instagram { transition:none; transform:none; }
+}
