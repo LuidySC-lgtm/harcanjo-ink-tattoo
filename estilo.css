@@ -70,3 +70,20 @@ html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 @media(max-width:1150px){.mini,.legenda{margin-right:calc(76px - 5vw)}}
 @media(max-width:680px){.legenda{flex-wrap:wrap;font-size:13px}.cards a:after{right:48px}.cards a{padding-right:70px}}
+header{padding-block:9px}
+header .marca{display:block}
+.marca img,#abertura img{display:block;height:auto;background:white;border-radius:8px;box-shadow:0 0 0 2px #0b603b,0 5px 20px #0008}
+header .marca img{width:clamp(94px,32vw,138px)}
+#abertura:not([hidden]){position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse,#073424,#040806 68%);animation:limite 1.85s step-end forwards}
+#abertura img{width:min(72vw,390px,105svh);border-radius:16px}
+.barra{margin:30px auto 0;width:74%;height:4px;background:#ffffff32;border-radius:8px;overflow:hidden}
+.barra:before{content:"";display:block;height:100%;background:var(--v);transform-origin:left;transform:scaleX(.65)}
+.pronta .barra:before{transform:scaleX(1)}
+@keyframes limite{to{visibility:hidden}}
+@media(prefers-reduced-motion:no-preference){
+ #abertura.pronta{opacity:0;transition:opacity .2s .1s}
+ .barra:before{transition:transform .1s}
+ #abertura:not(.pronta) .barra:before{animation:progresso 1.7s ease-out forwards}
+ @keyframes progresso{from{transform:scaleX(.05)}to{transform:scaleX(.92)}}
+}
+@media(max-width:680px){header .marca img{width:min(32vw,120px)}}

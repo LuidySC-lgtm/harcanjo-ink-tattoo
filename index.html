@@ -2,9 +2,33 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harcanjo Ink Tattoo | Tatuagem em Joinville, SC</title>
 <meta name="description" content="Fine Line, Blackwork e Trash Polka em Joinville. Veja tatuagens, flashes e coberturas e converse com a Harcanjo Ink Tattoo.">
-<link rel="stylesheet" href="estilo.css?v=verde3"></head>
+<link rel="stylesheet" href="estilo.css?v=marca26"></head>
 <body id="inicio">
-<header><a class="marca" href="#inicio"><img src="monograma.png" alt="">Harcanjo<span>Ink Tattoo</span></a>
+<div id="abertura" hidden aria-hidden="true">
+<div><img src="harcanjo.jpeg" width="1536" height="886" alt="" fetchpriority="high"><div class="barra"></div></div>
+</div>
+<script>
+(()=>{
+ const layer=document.getElementById('abertura'),logo=layer.querySelector('img');
+ const finish=()=>layer.remove();
+ const ready=()=>{
+   if(!layer.isConnected)return;
+   layer.classList.add('pronta');
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();
+   else setTimeout(finish,320);
+ };
+ setTimeout(finish,1800);
+ addEventListener('focusin',finish,{once:true});
+ addEventListener('pointerdown',finish,{once:true});
+ addEventListener('DOMContentLoaded',()=>{
+   const first=document.querySelector('.faixa img');
+   Promise.all([first.decode(),logo.decode()]).then(ready,finish);
+ },{once:true});
+ logo.onerror=finish;
+ layer.hidden=false;
+})();
+</script>
+<header><a class="marca" href="#inicio" aria-label="Harcanjo Ink Tattoo — Início"><img src="harcanjo.jpeg" width="1536" height="886" alt="Harcanjo Ink Tattoo"></a>
 <nav id="menu"><a href="#agendar">Agendamento</a><a href="#portfolio">Galeria</a><a href="#estudio">Estúdio</a><a href="#cuidados">Cuidados</a></nav>
 <a class="cta" href="#contato">Pedir orçamento</a><button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>
