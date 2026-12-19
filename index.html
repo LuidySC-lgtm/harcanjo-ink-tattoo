@@ -2,42 +2,51 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harcanjo Ink Tattoo | Tatuagem em Joinville, SC</title>
 <meta name="description" content="Fine Line, Blackwork e Trash Polka em Joinville. Veja tatuagens, flashes e coberturas e converse com a Harcanjo Ink Tattoo.">
-<link rel="stylesheet" href="estilo.css?v=responsivo27"></head>
+<link rel="stylesheet" href="estilo.css?v=dourado31"></head>
 <body id="inicio">
 <div id="abertura" hidden aria-hidden="true">
-<div><img src="harcanjo.jpeg" width="1536" height="886" alt="" fetchpriority="high"><div class="barra"></div></div>
+<img class="abertura-fundo" src="obra1.jpg" alt="" fetchpriority="high">
+<div class="abertura-centro"><img class="abertura-logo" src="logo-harcanjo.png" width="1536" height="886" alt="" fetchpriority="high"><div class="barra"></div><div class="progresso-texto">Carregando <span>0%</span></div></div>
 </div>
 <script>
 (()=>{
- const layer=document.getElementById('abertura'),logo=layer.querySelector('img');
- const finish=()=>layer.remove();
- const ready=()=>{
+ const layer=document.getElementById('abertura'),logo=layer.querySelector('.abertura-logo');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){layer.remove();return}
+ const inicio=performance.now(),valor=layer.querySelector('.progresso-texto span');
+ let carregou=false,quadro;
+ const finish=()=>{cancelAnimationFrame(quadro);layer.remove()};
+ const animar=agora=>{
    if(!layer.isConnected)return;
-   layer.classList.add('pronta');
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();
-   else setTimeout(finish,320);
+   const tempo=agora-inicio,percentual=carregou&&tempo>=1000?100:Math.min(92,Math.round(92*(1-Math.exp(-tempo/460))));
+   layer.style.setProperty('--progresso',percentual+'%');valor.textContent=percentual+'%';
+   if(percentual===100||tempo>=2400){layer.classList.add('pronta');setTimeout(finish,280);return}
+   quadro=requestAnimationFrame(animar);
  };
- setTimeout(finish,1800);
+ quadro=requestAnimationFrame(animar);
+ setTimeout(finish,2800);
  addEventListener('focusin',finish,{once:true});
  addEventListener('pointerdown',finish,{once:true});
  addEventListener('DOMContentLoaded',()=>{
-   const first=document.querySelector('.faixa img');
-   Promise.all([first.decode(),logo.decode()]).then(ready,finish);
+   const first=document.querySelector('.hero-foto');
+   Promise.all([first.decode(),logo.decode(),layer.querySelector('.abertura-fundo').decode()]).then(()=>carregou=true,()=>carregou=true);
  },{once:true});
- logo.onerror=finish;
  layer.hidden=false;
 })();
 </script>
-<header><a class="marca" href="#inicio" aria-label="Harcanjo Ink Tattoo — Início"><img src="harcanjo.jpeg" width="1536" height="886" alt="Harcanjo Ink Tattoo"></a>
-<nav id="menu"><a href="#agendar">Agendamento</a><a href="#portfolio">Galeria</a><a href="#estudio">Estúdio</a><a href="#cuidados">Cuidados</a></nav>
-<a class="cta" href="#contato">Pedir orçamento</a><button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
+<header><a class="marca" href="#inicio" aria-label="Harcanjo Ink Tattoo — Início"><img src="logo-harcanjo.png" width="1536" height="886" alt="Harcanjo Ink Tattoo"></a>
+<nav id="menu"><a href="#portfolio">Galeria</a><a href="#sobre">Estúdio</a><a href="#estudio">Processo</a><a href="#cuidados">Cuidados</a><a href="#localizacao">Localização</a></nav>
+<a class="cta" href="https://wa.me/message/HXRT2GVNMSYNC1">WhatsApp ↗</a><button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>
-<div class="faixa" aria-hidden="true"><img src="obra1.jpg" alt=""><img src="obra0.jpg" alt=""><img src="flor.jpg" alt=""><img src="obra3.jpg" alt=""><img src="obra2.jpg" alt=""><img src="caveira.jpg" alt=""></div>
-<h1>Da ideia <em>à pele.</em></h1>
-<div class="linha">Joinville, SC &nbsp; ✦ &nbsp; Mais de 12 anos de experiência</div>
-<section id="agendar"><h2><em>Agende sua tattoo</em></h2>
-<div class="cards"><a href="https://wa.me/message/HXRT2GVNMSYNC1"><strong>Projeto autoral</strong>Conte sua ideia no WhatsApp</a><a href="https://www.instagram.com/stories/highlights/18381268948079123/"><strong>Tattoo flash</strong>Escolha um desenho</a><a href="https://www.instagram.com/stories/highlights/17959085426941625/"><strong>Cobertura</strong>Veja transformações</a></div>
-<div class="extras"><a href="https://www.instagram.com/stories/highlights/18041645161730621/">Agenda ↗</a> <a href="https://www.instagram.com/stories/highlights/18069421669486568/">Localização ↗</a> <a href="https://www.instagram.com/stories/highlights/18083133565441369/">Desenhos ↗</a></div></section>
+<section class="hero" aria-label="Destaques do estúdio">
+<div class="faixa hero-montagem" aria-hidden="true"><img class="hero-foto" src="obra1.jpg" alt="" fetchpriority="high"><img src="obra0.jpg" alt=""><img src="flor.jpg" alt=""><img src="obra3.jpg" alt=""><img src="obra2.jpg" alt=""><img src="caveira.jpg" alt=""></div>
+<div class="hero-conteudo"><h1>Da ideia <em>à pele.</em></h1><p class="sobretitulo">Harcanjo Ink Tattoo · Joinville, SC · Mais de 12 anos de experiência</p></div>
+<div class="hero-controle"><span id="hero-contagem" aria-live="polite">01 / 06</span><button id="hero-anterior" aria-label="Destaque anterior">‹</button><button id="hero-proximo" aria-label="Próximo destaque">›</button></div>
+</section>
+<section class="contatos-rapidos" aria-label="Contatos do estúdio"><h2><em>Entre em contato</em></h2><div class="cards">
+<a href="https://wa.me/message/HXRT2GVNMSYNC1"><strong>WhatsApp ↗</strong>Converse sobre sua tattoo</a>
+<a href="https://www.instagram.com/harcanjoink_tattoo/"><strong>Instagram ↗</strong>Acompanhe nosso trabalho</a>
+<a href="#localizacao"><strong>Localização ↓</strong>Encontre o estúdio</a></div>
+<div class="selos"><span>Joinville, SC</span><span>Mais de 12 anos de experiência</span><span>Projetos autorais</span></div></section>
 <section id="portfolio" aria-label="Galeria de tatuagens"><em>Galeria</em><h2>Trabalhos na pele</h2>
 <div class="linha">Fine Line &nbsp; ✦ &nbsp; Blackwork &nbsp; ✦ &nbsp; Trash Polka</div>
 <div class="palco" tabindex="0" role="group" aria-label="Use as setas para navegar entre as fotos">
@@ -45,14 +54,29 @@
 <div class="mini"><button aria-label="Ver Caveira e rosas" aria-pressed="true" data-link="https://www.instagram.com/harcanjoink_tattoo/p/DZaxrCJgXI_/"><img alt="" src="obra1.jpg"></button><button aria-label="Ver Rosa dos ventos" aria-pressed="false" data-link="https://www.instagram.com/harcanjoink_tattoo/p/DgwLN7nFuou/"><img alt="" src="obra0.jpg"></button><button aria-label="Ver Pétalas em tinta preta" aria-pressed="false" data-link="https://www.instagram.com/harcanjoink_tattoo/reel/DfLcdV8A22i/"><img alt="" src="flor.jpg"></button><button aria-label="Ver Âncora e bússola" aria-pressed="false" data-link="https://www.instagram.com/harcanjoink_tattoo/p/DbOJEn5gAZh/"><img alt="" src="obra3.jpg"></button><button aria-label="Ver Flores em vermelho" aria-pressed="false" data-link="https://www.instagram.com/harcanjoink_tattoo/p/DZ_tvRNFlqN/"><img alt="" src="obra2.jpg"></button><button aria-label="Ver Caveira sombreada" aria-pressed="false" data-link="https://www.instagram.com/harcanjoink_tattoo/"><img alt="" src="caveira.jpg"></button></div>
 <div class="legenda sr-only" aria-live="polite" aria-atomic="true"><span>01 / 06 · Caveira e rosas</span></div></section>
 <section id="estudio"><em>O processo</em><h2>Do primeiro traço<br> à cicatrização</h2>
-<div class="etapas"><article><img loading="lazy" src="obra0.jpg" alt="Rosa dos ventos"><h3>01. O desenho</h3><p>Traga uma referência ou descreva a ideia. Se for cobrir uma tattoo, mande também uma foto em luz natural.</p><a href="https://www.instagram.com/stories/highlights/17959085426941625/">Coberturas ↗</a></article>
+<div class="etapas"><article><img loading="lazy" src="obra0.jpg" alt="Rosa dos ventos"><h3>01. O projeto</h3><p>Traga uma referência ou descreva a ideia. Se for cobrir uma tattoo, mande também uma foto em luz natural.</p><a href="https://www.instagram.com/stories/highlights/17959085426941625/">Coberturas ↗</a></article>
 <article><img loading="lazy" src="flor.jpg" alt="Detalhe das pétalas"><h3>02. A sessão</h3><p>Antes de começar, confira o tamanho e a posição do desenho no corpo. Esse é o momento de pedir ajustes.</p><a href="https://www.instagram.com/stories/highlights/17946821192869829/">Sessões ↗</a></article>
 <article id="cuidados"><img loading="lazy" src="obra2.jpg" alt="Flores e borboleta"><h3>03. Os cuidados</h3><p>Siga as orientações recebidas no fim da sessão. Se tiver dúvidas sobre os cuidados em casa, fale com o estúdio.</p><a href="https://www.instagram.com/stories/highlights/17850401520155414/">Cicatrizações ↗</a></article></div></section>
-<section id="contato"><em>Orçamento</em><h2>O que você quer tatuar?</h2><p>Envie sua ideia, o local no corpo e o tamanho em centímetros. Para agendar, inclua seus dias e horários de preferência.</p>
+<section id="estilos" class="estilos"><em>Estilos</em><h2>Traços e técnicas</h2>
+<div class="lista-estilos"><article><span>01</span><h3>Fine Line</h3><p>Linhas delicadas e detalhes finos.</p></article><article><span>02</span><h3>Blackwork</h3><p>Contraste e presença do preto.</p></article><article><span>03</span><h3>Trash Polka</h3><p>Composição expressiva e contrastes marcantes.</p></article></div></section>
+<section class="sobre" id="sobre"><div class="sobre-logo"><img loading="lazy" src="logo-harcanjo.png" alt="Harcanjo Ink Tattoo"></div><div><em>O estúdio</em><h2>Harcanjo Ink Tattoo</h2><p>Em Joinville, com mais de 12 anos de experiência em tatuagem e projetos de cobertura.</p><a class="botao-contorno" href="https://www.instagram.com/harcanjoink_tattoo/">Ver Instagram ↗</a></div></section>
+<section class="duvidas"><em>Orientações</em><h2>Antes e depois da sessão</h2>
+<details><summary>O que enviar para um projeto?</summary><p>Envie sua ideia, referências, região do corpo e tamanho aproximado pelo WhatsApp.</p></details>
+<details><summary>Como conversar sobre uma cobertura?</summary><p>Envie uma foto da tattoo atual em luz natural e conte o que deseja mudar.</p></details>
+<details><summary>Tenho dúvidas sobre a cicatrização</summary><p>Consulte as orientações recebidas na sessão e entre em contato com o estúdio se precisar.</p></details></section>
+<section id="localizacao"><em>Localização</em><h2>Visite o estúdio</h2><p>Harcanjo Ink Tattoo · Paranaguamirim, Joinville, SC</p>
+<div class="mapa"><iframe title="Mapa da região do estúdio em Joinville" src="https://www.openstreetmap.org/export/embed.html?bbox=-48.803%2C-26.349%2C-48.780%2C-26.335&amp;layer=mapnik&amp;marker=-26.3419524%2C-48.7914667" loading="lazy" allowfullscreen></iframe></div>
+<a class="botao-contorno" href="https://www.google.com/maps/dir/?api=1&amp;destination=Harcanjo%20Ink%20Tattoo%2C%20Joinville%2C%20SC">Como chegar ↗</a></section>
+<section id="contato"><em>Orçamento</em><h2>O que você quer tatuar?</h2><p>Envie sua ideia, o local no corpo e o tamanho em centímetros pelo WhatsApp.</p>
 <a class="cta" href="https://wa.me/message/HXRT2GVNMSYNC1">Pedir orçamento no WhatsApp ↗</a> <a href="https://ig.me/m/harcanjoink_tattoo">Instagram Direct ↗</a></section></main>
-<footer><a href="https://www.instagram.com/harcanjoink_tattoo/">@harcanjoink_tattoo ↗</a> <a href="https://www.instagram.com/stories/highlights/18282518038167558/">História ↗</a> <a href="https://www.instagram.com/stories/highlights/18026985880789502/">Feedback ↗</a> <a href="https://www.instagram.com/stories/highlights/18042636811645496/">Contato ↗</a></footer>
+<footer><a class="marca" href="#inicio"><img src="logo-harcanjo.png" alt="Harcanjo Ink Tattoo"></a><a href="https://www.instagram.com/harcanjoink_tattoo/">Instagram ↗</a> <a href="https://wa.me/message/HXRT2GVNMSYNC1">WhatsApp ↗</a> <a href="#localizacao">Localização</a></footer>
 <script>
 const menu=document.querySelector('nav'),toggle=document.querySelector('#abrir');
+const destaques=['obra1.jpg','obra0.jpg','flor.jpg','obra3.jpg','obra2.jpg','caveira.jpg'];
+let destaque=0;
+function trocarDestaque(n){destaque=(n+destaques.length)%destaques.length;document.querySelectorAll('.hero-montagem img').forEach((img,i)=>img.src=destaques[(destaque+i)%destaques.length]);document.querySelector('#hero-contagem').textContent=String(destaque+1).padStart(2,'0')+' / 06'}
+document.querySelector('#hero-anterior').onclick=()=>trocarDestaque(destaque-1);
+document.querySelector('#hero-proximo').onclick=()=>trocarDestaque(destaque+1);
 function expand(on){menu.classList.toggle('ativo',on);toggle.setAttribute('aria-expanded',on)}
 toggle.onclick=()=>expand(!menu.classList.contains('ativo'));
 menu.onclick=()=>expand(false);
