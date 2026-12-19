@@ -258,7 +258,7 @@ header .marca img{position:absolute;left:0;top:0;width:100%;height:auto;transfor
  header .marca{width:118px}
  #abertura .abertura-fundo{object-position:40% center}
 }
-@media(prefers-reduced-motion:reduce){#abertura{display:none!important}}
+@media(prefers-reduced-motion:reduce){#abertura *,#abertura{animation:none!important;transition:none!important}#abertura .brilho-logo{display:none}}
 
 /* Volume, iluminação e traços de lápis. */
 header{height:clamp(98px,9.2vw,142px);background:linear-gradient(112deg,#101410,#080b09 65%,#11110c);box-shadow:0 8px 24px #000a,inset 0 -1px #a886424d}
@@ -355,3 +355,76 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .mini img{height:clamp(58px,7vw,125px)}
 @media(max-width:940px){.mini{grid-template-columns:repeat(5,minmax(0,1fr))}.mini img{height:clamp(58px,13vw,125px)}}
 @media(max-width:680px){.mini{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.mini img{height:17vw}.sobre-foto img{height:300px}}
+
+/* Serviços e avaliações */
+.servicos .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,24px)}
+.servicos{scroll-margin-top:clamp(95px,10vw,155px)}
+.servicos .cards a{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:130px;padding:22px 48px 22px 24px;gap:5px}
+.servicos .cards a:after{content:none}
+.servicos .cards strong{font-size:clamp(19px,1.9vw,30px);line-height:1.18}
+.servicos .cards span{font-size:clamp(14px,1.1vw,17px);line-height:1.45;color:#d6dfd3}
+.servicos .cards b{position:absolute;right:19px;top:50%;transform:translateY(-50%);color:#eed183;font-size:23px;font-weight:normal}
+.avaliacoes-google{position:relative;margin:0;padding:clamp(70px,8vw,125px) 6% clamp(32px,4vw,64px);background:#0a0e0b}
+.avaliacoes-painel{position:relative;isolation:isolate;display:flex;align-items:center;gap:clamp(20px,4vw,70px);min-height:clamp(210px,19vw,300px);padding:clamp(22px,3vw,46px);border:1px solid #426d4c;border-top:2px solid #68af70;border-radius:20px;background:radial-gradient(ellipse at 12% 10%,#234b2d,#101b14 48%,#0d130f);box-shadow:inset 0 2px #c7ffbb30,inset 0 -3px #040805,0 5px 0 #17452a,0 9px 0 #092516,0 15px 0 #050805,0 30px 48px #0009}
+.avaliacoes-painel:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 18%,#2c9d5530 35%,#d9b95b30 48%,#40ad6533 59%,transparent 77%);background-size:260% 100%;background-position:0% 50%}
+.avaliacoes-painel:after{content:"";position:absolute;inset:0 2% 0 auto;width:38%;z-index:-1;pointer-events:none;background:url("logo-harcanjo.png") right center/contain no-repeat;opacity:.09;filter:grayscale(.25)}
+@media(prefers-reduced-motion:no-preference){
+ .avaliacoes-painel:before{animation:luz-avaliacoes 7s ease-in-out infinite alternate}
+ @keyframes luz-avaliacoes{from{background-position:0% 50%}to{background-position:100% 50%}}
+}
+.avaliacoes-arte[hidden]{display:none}
+.avaliacoes-arte{flex:0 0 clamp(100px,20vw,300px);align-self:stretch;position:relative;display:grid;place-items:center}
+.avaliacoes-arte:before{content:'';position:absolute;inset:5%;border-radius:50%;background:#27864f;filter:blur(35px);opacity:.25}
+.arte-figura{position:absolute;z-index:2;bottom:-23px;left:0;width:100%}
+.avaliacoes-arte img{display:block;width:100%;height:auto;filter:drop-shadow(5px 9px 5px #0009)}
+.arte-ano{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%) rotate(-3deg);width:65%;text-align:center;color:#ffe3a0;font-family:Georgia,serif;font-weight:900;line-height:.98;text-shadow:0 2px #b37c2f,0 4px #6a411b,1px 6px 2px #080b06}
+.arte-ano[hidden]{display:none}
+.arte-ano span,.arte-ano strong,.arte-ano b{display:block}
+.arte-ano span{font-size:clamp(13px,1.5vw,23px);font-style:italic}
+.arte-ano strong{font-size:clamp(17px,2.1vw,34px);white-space:nowrap}
+.arte-ano b{font-size:clamp(22px,3vw,46px)}
+.festival-contagem{margin:12px 0 16px}
+.festival-contagem[hidden],.festival-tempo[hidden]{display:none}
+.festival-titulo{font-size:14px;font-weight:700;color:#e8cb79!important}
+.festival-tempo{display:flex;gap:7px}
+.festival-tempo span{display:grid;min-width:49px;place-items:center;padding:6px 8px;border:1px solid #48724f;border-radius:8px;background:#0b160e;box-shadow:inset 0 1px #ffffff15,0 3px #071009}
+.festival-tempo b{font-size:20px;color:#fff0c4;font-variant-numeric:tabular-nums}
+.festival-tempo small{color:#b9ceba;font-size:10px;text-transform:uppercase}
+.avaliacoes-conteudo{position:relative;z-index:1;min-width:0}
+.avaliacoes-rotulo,.preconsulta-rotulo{color:#d9bd70;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.avaliacoes-google .avaliacoes-conteudo h2{margin:.2em 0;font-size:clamp(27px,3vw,52px);line-height:1.12;text-transform:none;color:#fff1ce}
+.avaliacoes-conteudo p{color:#d3dfd1;line-height:1.55;margin:.4em 0 .8em}
+.avaliacoes-link,.google-mapa summary,.google-nota{color:#e8cb79;font-weight:700}
+.avaliacoes-link,.preconsulta a,.google-mapa summary{text-decoration:underline;text-underline-offset:4px}
+.google-mapa{margin-top:25px}
+.google-mapa summary{cursor:pointer;display:list-item;width:fit-content}
+.google-mapa iframe{display:block;width:100%;height:300px;margin-top:16px;border:1px solid #34543e;border-radius:12px}
+#google-resultados blockquote{border-left:2px solid #589660;padding-left:14px;margin:14px 0;color:#d3dfd1}
+#google-resultados blockquote a,#google-resultados small{color:#e8cb79}
+@media(max-width:800px){
+ .servicos .cards{grid-template-columns:1fr}
+ .servicos .cards a{min-height:92px;padding:17px 45px 17px 18px}
+ .avaliacoes-painel{gap:16px}
+}
+@media(max-width:520px){
+ .avaliacoes-painel{display:block;padding-top:100px}
+ .avaliacoes-painel:has(.avaliacoes-arte[hidden]){padding-top:22px}
+ .avaliacoes-arte{position:absolute;top:-55px;left:15px;width:145px;height:150px;margin:0}
+ .arte-figura{bottom:0}
+ .arte-ano span{font-size:12px}.arte-ano strong{font-size:16px}.arte-ano b{font-size:21px}
+}
+/* Página de pré-consulta */
+.pagina-preconsulta{min-height:100vh}
+.pagina-preconsulta header{position:relative;display:flex;align-items:center;justify-content:space-between}
+.voltar-preconsulta{color:#e8cb79;font-weight:700}
+.preconsulta{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 130px);display:grid;place-items:center;padding:clamp(28px,6vw,90px) 5%;background:radial-gradient(ellipse at center,#173624,#080c09 68%)}
+.preconsulta-marca-dagua{position:absolute;z-index:-1;width:min(1100px,110vw);height:auto;opacity:.13;pointer-events:none}
+.preconsulta-cartao{width:min(100%,620px);padding:clamp(25px,5vw,65px);border:1px solid #365740;border-radius:22px;background:#0d1811e8;box-shadow:0 10px 0 #060a07,0 24px 55px #0008}
+.preconsulta-cartao h1{font-family:Georgia,serif;font-size:clamp(38px,5.5vw,76px);line-height:1.05;color:#fff5df;margin:.25em 0}
+.preconsulta-cartao h1 em{color:#e8cb79}
+.preconsulta-cartao h1{margin-bottom:.7em}
+.preconsulta-cartao p:not(.preconsulta-rotulo){color:#d2dfd0;line-height:1.6}
+.preconsulta-cta{display:inline-block;margin:12px 0 4px;padding:15px 20px;border-radius:9px;background:linear-gradient(145deg,#16834f,#005432);border:1px solid #54b77d;box-shadow:0 5px 0 #003b25;color:white;font-weight:700;text-decoration:none!important}
+.preconsulta-ajuda{font-size:14px}
+.preconsulta-ajuda a{color:#e8cb79}
+@media(max-width:520px){.pagina-preconsulta .marca{width:125px}.voltar-preconsulta{font-size:13px}}

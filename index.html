@@ -2,7 +2,53 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harcanjo Ink Tattoo | Tatuagem em Joinville, SC</title>
 <meta name="description" content="Fine Line, Blackwork e Trash Polka em Joinville. Veja tatuagens, flashes e coberturas e converse com a Harcanjo Ink Tattoo.">
-<link rel="stylesheet" href="estilo.css?v=fotos39"></head>
+<style>
+/* A abertura funciona antes de a folha de estilos e as fotos terminarem de carregar. */
+#abertura[hidden]{display:none!important}
+html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 48% 50%,#102619,#080c09 65%,#040605)}
+#abertura .abertura-fundo{position:absolute;left:48%;top:50%;width:min(110vw,1550px);height:auto;opacity:.18;transform:translate(-50%,-50%);pointer-events:none}
+#abertura .abertura-centro{position:relative;z-index:2;width:min(84vw,560px);text-align:center}
+#abertura .abertura-logo{display:block;width:100%;height:auto;background:none;box-shadow:none}
+#abertura .barra{position:relative;width:74%;height:5px;margin:58px auto 12px;background:#ffffff32;border-radius:8px;overflow:visible}
+#abertura .barra:before{content:'';display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#13854e,#e5c36b);transform-origin:left;transform:scaleX(var(--fracao,0))}
+#abertura .caneta-tattoo{position:absolute;left:var(--progresso,0%);bottom:2px;width:51px;height:68px;transform:translateX(-30%);pointer-events:none}
+#abertura .caneta-tattoo svg{width:100%;height:100%}
+#abertura .progresso-texto{color:#ead18d;font:bold 11px/1.5 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+</style>
+<script>
+(()=>{
+ const root=document.documentElement, movimento=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let layer,quadro,limite,fecharTimer,inicio,fechou=false;
+ const fechar=()=>{
+  if(fechou)return;fechou=true;cancelAnimationFrame(quadro);clearTimeout(limite);clearTimeout(fecharTimer);
+  root.classList.remove('intro-ativa');(layer||document.getElementById('abertura'))?.remove();
+ };
+ root.classList.add('intro-ativa');
+ // O limite independe de imagens, fontes e eventos de carregamento.
+ limite=setTimeout(fechar,3600);
+ const executar=agora=>{
+  if(fechou)return;
+  if(!layer){
+   layer=document.getElementById('abertura');
+   if(!layer){quadro=requestAnimationFrame(executar);return}
+   inicio=agora;layer.hidden=false;layer.addEventListener('click',fechar,{once:true});
+  }
+  const tempo=agora-inicio, p=Math.min(100,Math.floor(100*tempo/1600));
+  const pronto=window.estiloPronto||tempo>=2300;
+  const visual=p===100&&!pronto?95:(movimento?Math.floor(p/25)*25:p);
+  layer.style.setProperty('--progresso',visual+'%');layer.style.setProperty('--fracao',visual/100);
+  const valor=layer.querySelector('.progresso-texto span');if(valor)valor.textContent=visual+'%';
+  if(p>=100&&pronto){layer.classList.add('pronta');fecharTimer=setTimeout(fechar,movimento?0:250);return}
+  quadro=requestAnimationFrame(executar);
+ };
+ quadro=requestAnimationFrame(executar);
+ addEventListener('pageshow',e=>{if(e.persisted)fechar()});
+ addEventListener('keydown',e=>{if(e.key==='Tab')fechar()},{once:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)fechar()});
+})();
+</script>
+<link rel="stylesheet" href="estilo.css?v=servicos44" media="print" onload="this.onload=null;this.media='all';window.estiloPronto=true" onerror="window.estiloPronto=true">
+<noscript><link rel="stylesheet" href="estilo.css?v=servicos44"></noscript></head>
 <body id="inicio">
 <div id="abertura" hidden aria-hidden="true">
 <img class="abertura-fundo" src="logo-harcanjo.png" alt="" fetchpriority="high">
@@ -15,31 +61,6 @@
 <path d="M20 42h20M20 46h20M20 50h20M21 54h18" stroke="#69d59a"/><path d="M22 58h16l-6 10h-4z" fill="url(#metal-caneta)"/><path d="M30 68v10" stroke="#f4d581" stroke-width="1.5"/>
 </g></svg></span></div><div class="progresso-texto">Carregando <span>0%</span></div></div>
 </div>
-<script>
-(()=>{
- const layer=document.getElementById('abertura'),logo=layer.querySelector('.abertura-logo');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){layer.remove();return}
- const inicio=performance.now(),valor=layer.querySelector('.progresso-texto span');
- let carregou=false,quadro;
- const finish=()=>{cancelAnimationFrame(quadro);layer.remove()};
- const animar=agora=>{
-   if(!layer.isConnected)return;
-   const tempo=agora-inicio,percentual=carregou&&tempo>=1450?100:Math.min(92,Math.round(92*(1-Math.exp(-tempo/680))));
-   layer.style.setProperty('--progresso',percentual+'%');valor.textContent=percentual+'%';
-   if(percentual===100||tempo>=2400){layer.classList.add('pronta');setTimeout(finish,280);return}
-   quadro=requestAnimationFrame(animar);
- };
- quadro=requestAnimationFrame(animar);
- setTimeout(finish,2800);
- addEventListener('focusin',finish,{once:true});
- addEventListener('pointerdown',finish,{once:true});
- addEventListener('DOMContentLoaded',()=>{
-   const first=document.querySelector('.hero-foto');
-   Promise.all([first.decode(),logo.decode(),layer.querySelector('.abertura-fundo').decode()]).then(()=>carregou=true,()=>carregou=true);
- },{once:true});
- layer.hidden=false;
-})();
-</script>
 <header><a class="marca" href="#inicio" aria-label="Harcanjo Ink Tattoo — Início"><img src="logo-harcanjo.png" width="1536" height="886" alt="Harcanjo Ink Tattoo"></a>
 <nav id="menu"><a href="#portfolio">Galeria</a><a href="#sobre">Estúdio</a><a href="#estudio">Processo</a><a href="#cuidados">Cuidados</a><a href="#localizacao">Localização</a></nav>
 <button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
@@ -49,10 +70,19 @@
 <div class="hero-conteudo"><h1>Da ideia <em>à pele.</em></h1><p class="sobretitulo">Harcanjo Ink Tattoo · Joinville, SC · Mais de 12 anos de experiência</p></div>
 <div class="hero-controle"><span id="hero-contagem" aria-live="polite">01 / 06</span><button id="hero-anterior" aria-label="Destaque anterior">‹</button><button id="hero-proximo" aria-label="Próximo destaque">›</button></div>
 </section>
-<section class="contatos-rapidos" aria-label="Contatos do estúdio"><h2><em>Entre em contato</em></h2><div class="cards">
-<a href="https://www.instagram.com/harcanjoink_tattoo/"><strong>Instagram ↗</strong>Acompanhe nosso trabalho</a>
-<a href="#localizacao"><strong>Localização ↓</strong>Encontre o estúdio</a></div>
-<div class="selos"><span>Joinville, SC</span><span>Mais de 12 anos de experiência</span><span>Projetos autorais</span></div></section>
+<section class="contatos-rapidos servicos" id="servicos" aria-label="Serviços do estúdio"><h2><em>Reserve um serviço</em></h2><div class="cards">
+<a class="servico-principal" href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20estou%20vindo%20do%20site%20e%20vi%20o%20seu%20site%2C%20gostei%20dos%20seus%20trabalhos%20e%20estou%20a%20fim%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"><strong>Agende sua tatuagem</strong><span>Entre em contato pelo WhatsApp.</span><b aria-hidden="true">→</b></a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Harcanjo%20Ink%20Tattoo%2C%20Joinville%2C%20SC" target="_blank" rel="noopener noreferrer"><strong>Como chegar</strong><span>Veja a rota até o estúdio.</span><b aria-hidden="true">→</b></a>
+<a href="https://studio-verde-tatuagens-18dez.roanbramble2048.chatgpt.site/htgestao/cadastro"><strong>Pré-consulta</strong><span>Preencha o cadastro do cliente.</span><b aria-hidden="true">→</b></a></div></section>
+<section class="avaliacoes-google" aria-labelledby="titulo-avaliacoes">
+<div class="avaliacoes-painel"><div class="avaliacoes-arte" aria-hidden="true" hidden><div class="arte-figura"><img alt=""><div class="arte-ano" hidden><span>Feliz</span><strong>Ano Novo</strong><b>2027</b></div></div></div>
+<div class="avaliacoes-conteudo"><span class="avaliacoes-rotulo">Experiência dos clientes</span><h2 id="titulo-avaliacoes">Avaliações no Google</h2>
+<div id="google-resultados" aria-live="polite"><p>Confira as avaliações e os comentários do estúdio diretamente no Google.</p></div>
+<div class="festival-contagem" hidden><p class="festival-titulo"></p><div class="festival-tempo" aria-label="Tempo restante" aria-live="off">
+<span><b data-tempo="dias">00</b><small>dias</small></span><span><b data-tempo="horas">00</b><small>horas</small></span><span><b data-tempo="minutos">00</b><small>min</small></span><span><b data-tempo="segundos">00</b><small>seg</small></span></div></div>
+<a class="avaliacoes-link" href="https://www.google.com/maps/search/?api=1&amp;query=Harcanjo%20Ink%20Tattoo%20Joinville" target="_blank" rel="noopener noreferrer">Ver avaliações no Google ↗</a></div></div>
+<details class="google-mapa"><summary>Abrir ficha no Google Maps</summary><iframe title="Ficha da Harcanjo Ink Tattoo no Google Maps" loading="lazy" data-src="https://maps.google.com/maps?q=Harcanjo%20Ink%20Tattoo%20Joinville&amp;output=embed"></iframe></details>
+</section>
 <section id="portfolio" aria-label="Galeria de tatuagens"><em>Galeria</em><h2>Trabalhos na pele</h2>
 <div class="linha">Fine Line &nbsp; ✦ &nbsp; Blackwork &nbsp; ✦ &nbsp; Trash Polka</div>
 <div class="palco" tabindex="0" role="group" aria-label="Use as setas para navegar entre as fotos">
@@ -116,7 +146,7 @@ document.querySelectorAll('.cards a,.etapas article,.lista-estilos article,.sobr
  });
  painel.addEventListener('pointerleave',()=>{painel.style.removeProperty('--giro-x');painel.style.removeProperty('--giro-y')});
 });
-</script><a class="wa-flutuante" href="https://wa.me/message/HXRT2GVNMSYNC1" aria-label="Entrar em contato pelo WhatsApp">
+</script><script src="avaliacoes.js?v=43" defer></script><a class="wa-flutuante" href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20estou%20vindo%20do%20site%20e%20vi%20o%20seu%20site%2C%20gostei%20dos%20seus%20trabalhos%20e%20estou%20a%20fim%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">
 <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.884-.789-1.48-1.763-1.653-2.06-.173-.298-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.077 4.487.709.306 1.262.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.695.247-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
 <path d="M12.05 2a9.86 9.86 0 0 0-8.5 14.86L2.15 22l5.27-1.38A9.9 9.9 0 1 0 12.05 2zm0 18.1a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.13.82.84-3.05-.2-.32a8.15 8.15 0 1 1 6.95 3.87z"/>
