@@ -375,14 +375,12 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .avaliacoes-arte[hidden]{display:none}
 .avaliacoes-arte{flex:0 0 clamp(100px,20vw,300px);align-self:stretch;position:relative;display:grid;place-items:center}
 .avaliacoes-arte:before{content:'';position:absolute;inset:5%;border-radius:50%;background:#27864f;filter:blur(35px);opacity:.25}
-.arte-figura{position:absolute;z-index:2;bottom:-23px;left:0;width:100%}
+@font-face{font-family:"Great Vibes";src:url("GreatVibes-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+.arte-figura{position:absolute;z-index:2;bottom:-23px;left:0;width:100%;container-type:inline-size}
 .avaliacoes-arte img{display:block;width:100%;height:auto;filter:drop-shadow(5px 9px 5px #0009)}
-.arte-ano{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%) rotate(-3deg);width:65%;text-align:center;color:#ffe3a0;font-family:Georgia,serif;font-weight:900;line-height:.98;text-shadow:0 2px #b37c2f,0 4px #6a411b,1px 6px 2px #080b06}
+.arte-ano{position:absolute;inset:0;width:100%;height:100%}
 .arte-ano[hidden]{display:none}
-.arte-ano span,.arte-ano strong,.arte-ano b{display:block}
-.arte-ano span{font-size:clamp(13px,1.5vw,23px);font-style:italic}
-.arte-ano strong{font-size:clamp(17px,2.1vw,34px);white-space:nowrap}
-.arte-ano b{font-size:clamp(22px,3vw,46px)}
+.arte-letras{display:block;width:100%;height:100%;overflow:visible}
 .festival-contagem{margin:12px 0 16px}
 .festival-contagem[hidden],.festival-tempo[hidden]{display:none}
 .festival-titulo{font-size:14px;font-weight:700;color:#e8cb79!important}
@@ -411,7 +409,6 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
  .avaliacoes-painel:has(.avaliacoes-arte[hidden]){padding-top:22px}
  .avaliacoes-arte{position:absolute;top:-55px;left:15px;width:145px;height:150px;margin:0}
  .arte-figura{bottom:0}
- .arte-ano span{font-size:12px}.arte-ano strong{font-size:16px}.arte-ano b{font-size:21px}
 }
 /* Página de pré-consulta */
 .pagina-preconsulta{min-height:100vh}
