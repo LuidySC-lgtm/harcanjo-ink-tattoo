@@ -48,7 +48,7 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 })();
 </script>
 <link rel="stylesheet" href="estilo.css?v=servicos53" media="print" onload="this.onload=null;this.media='all';window.estiloPronto=true" onerror="window.estiloPronto=true">
-<noscript><link rel="stylesheet" href="estilo.css?v=servicos53"></noscript></head>
+<noscript><link rel="stylesheet" href="estilo.css?v=servicos53"></noscript><link rel="stylesheet" href="redes.css?v=1"></head>
 <body id="inicio">
 <div id="abertura" hidden aria-hidden="true">
 <img class="abertura-fundo" src="logo-harcanjo.png" alt="" fetchpriority="high">
@@ -62,7 +62,7 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 </g></svg></span></div><div class="progresso-texto">Carregando <span>0%</span></div></div>
 </div>
 <header><a class="marca" href="#inicio" aria-label="Harcanjo Ink Tattoo — Início"><img src="logo-harcanjo.png" width="1536" height="886" alt="Harcanjo Ink Tattoo"></a>
-<nav id="menu"><a href="#portfolio">Galeria</a><a href="#sobre">Estúdio</a><a href="#estudio">Processo</a><a href="#cuidados">Cuidados</a><a href="#localizacao">Localização</a></nav>
+<nav id="menu"><a href="#portfolio">Galeria</a><a href="#sobre">Estúdio</a><a href="#redes">Siga-nos</a><a href="#estudio">Processo</a><a href="#cuidados">Cuidados</a><a href="#localizacao">Localização</a></nav>
 <button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>
 <section class="hero" aria-label="Destaques do estúdio">
@@ -114,13 +114,35 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 <button aria-label="Foto anterior">←</button><img alt="Flor com teia" src="fotos/flor-grande.jpg" draggable="false"><button aria-label="Próxima foto">→</button></div>
 <div class="mini"><button aria-label="Ver Flor com teia" aria-pressed="true"><img loading="lazy" src="fotos/flor-grande.jpg" alt=""></button><button aria-label="Ver Manga de inspiração egípcia" aria-pressed="false"><img loading="lazy" src="fotos/manga.jpg" alt=""></button><button aria-label="Ver Rosa e cruz" aria-pressed="false"><img loading="lazy" src="fotos/rosa-cruz.jpg" alt=""></button><button aria-label="Ver Âncora e bússola" aria-pressed="false"><img loading="lazy" src="fotos/ancora.jpg" alt=""></button><button aria-label="Ver Caveira e rosas" aria-pressed="false"><img loading="lazy" src="fotos/obra1.jpg" alt=""></button><button aria-label="Ver Manga de caveiras" aria-pressed="false"><img loading="lazy" src="fotos/caveira.jpg" alt=""></button><button aria-label="Ver Flor em preto e cinza" aria-pressed="false"><img loading="lazy" src="fotos/flor.jpg" alt=""></button><button aria-label="Ver Rosa dos ventos" aria-pressed="false"><img loading="lazy" src="fotos/obra0.jpg" alt=""></button><button aria-label="Ver Escrita e flores" aria-pressed="false"><img loading="lazy" src="fotos/obra2.jpg" alt=""></button><button aria-label="Ver Escrita nas costas" aria-pressed="false"><img loading="lazy" src="fotos/escrita.jpg" alt=""></button></div>
 <div class="legenda sr-only" aria-live="polite" aria-atomic="true"><span>01 / 10 · Flor com teia</span></div></section>
+<section id="redes" aria-labelledby="titulo-redes">
+<div class="redes-topo">
+  <div><span class="redes-selo">Harcanjo nas redes</span><h2 id="titulo-redes">Siga o estúdio</h2><p class="redes-intro">Acompanhe as sessões, os detalhes e os bastidores da tattoo.</p></div>
+  <div class="redes-links">
+    <a class="redes-link" href="https://www.instagram.com/harcanjoink_tattoo/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f48eb4" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#f48eb4" stroke="none"/></svg>Instagram ↗
+    </a>
+    <a class="redes-link" href="https://www.tiktok.com/@harcanjoink.tattoo" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#43d5cf" d="M14 2h3c.2 3 2 4.8 5 5v3c-2 .1-3.8-.5-5-1.5V17a6 6 0 1 1-6-6h1v3.3a3 3 0 1 0 2 2.8z"/><path fill="#f75e80" d="M15 2h3c.2 3 2 4.8 5 5v3c-2 .1-3.8-.5-5-1.5V17a6 6 0 1 1-6-6h1v3.3a3 3 0 1 0 2 2.8z"/><path fill="#fff" d="M14.5 2h3c.2 3 2 4.8 5 5v2.5c-2 .1-3.7-.5-5-1.5v9a5.5 5.5 0 1 1-5.5-5.5h.7v2.9a2.8 2.8 0 1 0 1.8 2.7z"/></svg>TikTok ↗
+    </a>
+  </div>
+</div>
+<div class="videos-cabecalho"><h3>Vídeos em destaque</h3><div class="video-controles"><button class="video-seta" id="video-anterior" aria-label="Vídeo anterior">‹</button><span class="video-pagina" aria-live="polite"></span><button class="video-seta" id="video-proximo" aria-label="Próximo vídeo">›</button></div></div>
+<div class="videos-grade"></div>
+<noscript><p><a href="https://www.tiktok.com/@harcanjoink.tattoo">Ver vídeos no TikTok ↗</a></p></noscript>
+<dialog id="video-dialogo" aria-labelledby="video-dialogo-titulo">
+  <div class="video-dialogo-topo"><strong id="video-dialogo-titulo"></strong><button class="video-seta" id="video-fechar" aria-label="Fechar vídeo">×</button></div>
+  <div class="video-player"></div>
+  <div class="video-dialogo-acoes"><button class="video-acao" id="player-anterior" aria-label="Vídeo anterior">‹</button><button class="video-acao" id="player-proximo" aria-label="Próximo vídeo">›</button><a class="video-acao video-link" target="_blank" rel="noopener noreferrer">Abrir no TikTok ↗</a></div>
+  <p class="video-ajuda">Se o player estiver indisponível, abra o vídeo no TikTok.</p>
+</dialog>
+</section>
 <section id="estudio"><em>O processo</em><h2>Do primeiro traço<br> à cicatrização</h2>
 <div class="etapas"><article><img loading="lazy" src="fotos/obra0.jpg" alt="Rosa dos ventos"><h3>01. O projeto</h3><p>Traga uma referência ou descreva a ideia. Se for cobrir uma tattoo, mande também uma foto em luz natural.</p><a href="https://www.instagram.com/stories/highlights/17959085426941625/">Coberturas ↗</a></article>
 <article><img loading="lazy" src="fotos/flor.jpg" alt="Detalhe das pétalas"><h3>02. A sessão</h3><p>Antes de começar, confira o tamanho e a posição do desenho no corpo. Esse é o momento de pedir ajustes.</p><a href="https://www.instagram.com/stories/highlights/17946821192869829/">Sessões ↗</a></article>
 <article id="cuidados"><img loading="lazy" src="fotos/obra2.jpg" alt="Flores e borboleta"><h3>03. Os cuidados</h3><p>Siga as orientações recebidas no fim da sessão. Se tiver dúvidas sobre os cuidados em casa, fale com o estúdio.</p><a href="https://www.instagram.com/stories/highlights/17850401520155414/">Cicatrizações ↗</a></article></div></section>
 <section id="estilos" class="estilos"><em>Estilos</em><h2>Traços e técnicas</h2>
 <div class="lista-estilos"><article><span>01</span><h3>Fine Line</h3><p>Linhas delicadas e detalhes finos.</p></article><article><span>02</span><h3>Blackwork</h3><p>Contraste e presença do preto.</p></article><article><span>03</span><h3>Trash Polka</h3><p>Composição expressiva e contrastes marcantes.</p></article></div></section>
-<section class="sobre" id="sobre"><div class="sobre-logo sobre-foto"><img loading="lazy" src="fotos/sessao.jpg" alt="Artista durante uma sessão de tatuagem"></div><div><em>O estúdio</em><h2>Harcanjo Ink Tattoo</h2><p>Em Joinville, com mais de 12 anos de experiência em tatuagem e projetos de cobertura.</p><a class="botao-contorno" href="https://www.instagram.com/harcanjoink_tattoo/">Ver Instagram ↗</a></div></section>
+<section class="sobre" id="sobre"><div class="sobre-logo sobre-foto"><img loading="lazy" src="fotos/sessao.jpg" alt="Artista durante uma sessão de tatuagem"></div><div><em>Minha história · O estúdio</em><h2>Harcanjo Ink Tattoo</h2><p>Em Joinville, com mais de 12 anos de experiência em tatuagem e projetos de cobertura.</p><a class="botao-contorno" href="https://www.instagram.com/harcanjoink_tattoo/">Ver Instagram ↗</a></div></section>
 <section class="duvidas"><em>Orientações</em><h2>Antes e depois da sessão</h2>
 <details><summary>O que enviar para um projeto?</summary><p>Envie sua ideia, referências, região do corpo e tamanho aproximado pelo WhatsApp.</p></details>
 <details><summary>Como conversar sobre uma cobertura?</summary><p>Envie uma foto da tattoo atual em luz natural e conte o que deseja mudar.</p></details>
@@ -132,7 +154,11 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 const menu=document.querySelector('nav'),toggle=document.querySelector('#abrir');
 const destaques=["fotos/flor-grande.jpg","fotos/manga.jpg","fotos/rosa-cruz.jpg","fotos/ancora.jpg","fotos/obra1.jpg","fotos/caveira.jpg"];
 let destaque=0;
-function trocarDestaque(n){destaque=(n+destaques.length)%destaques.length;document.querySelectorAll('.hero-montagem img').forEach((img,i)=>img.src=destaques[(destaque+i)%destaques.length]);document.querySelector('#hero-contagem').textContent=String(destaque+1).padStart(2,'0')+' / 06'}
+function animarTroca(img){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ img.decode().then(()=>{img.getAnimations().forEach(a=>a.cancel());img.animate([{opacity:.35,transform:"scale(1.025)"},{opacity:1,transform:"scale(1)"}],{duration:420,easing:"ease-out"})}).catch(()=>{});
+}
+function trocarDestaque(n){destaque=(n+destaques.length)%destaques.length;document.querySelectorAll('.hero-montagem img').forEach((img,i)=>{img.src=destaques[(destaque+i)%destaques.length];animarTroca(img)});document.querySelector('#hero-contagem').textContent=String(destaque+1).padStart(2,'0')+' / 06'}
 document.querySelector('#hero-anterior').onclick=()=>trocarDestaque(destaque-1);
 document.querySelector('#hero-proximo').onclick=()=>trocarDestaque(destaque+1);
 function expand(on){menu.classList.toggle('ativo',on);toggle.setAttribute('aria-expanded',on)}
@@ -147,7 +173,7 @@ function show(n){
  index=(n+tabs.length)%tabs.length;
  const tab=tabs[index],title=tab.getAttribute('aria-label').slice(4);
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
- pic.src=tab.firstElementChild.src;pic.alt=title;
+ pic.src=tab.firstElementChild.src;pic.alt=title;animarTroca(pic);
  gal.querySelector('.legenda span').textContent=String(index+1).padStart(2,'0')+' / '+String(tabs.length).padStart(2,'0')+' · '+title;
  pic.parentElement.style.setProperty('--foto-galeria',`url('${tab.firstElementChild.src}')`);
 }
@@ -168,7 +194,7 @@ document.querySelectorAll('.cards a,.etapas article,.lista-estilos article,.sobr
  });
  painel.addEventListener('pointerleave',()=>{painel.style.removeProperty('--giro-x');painel.style.removeProperty('--giro-y')});
 });
-</script><script src="avaliacoes.js?v=49" defer></script><a class="wa-flutuante" href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20estou%20vindo%20do%20site%20e%20vi%20o%20seu%20site%2C%20gostei%20dos%20seus%20trabalhos%20e%20estou%20a%20fim%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">
+</script><script src="redes.js?v=1" defer></script><script src="avaliacoes.js?v=49" defer></script><a class="wa-flutuante" href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20estou%20vindo%20do%20site%20e%20vi%20o%20seu%20site%2C%20gostei%20dos%20seus%20trabalhos%20e%20estou%20a%20fim%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">
 <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.884-.789-1.48-1.763-1.653-2.06-.173-.298-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.077 4.487.709.306 1.262.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.695.247-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
 <path d="M12.05 2a9.86 9.86 0 0 0-8.5 14.86L2.15 22l5.27-1.38A9.9 9.9 0 1 0 12.05 2zm0 18.1a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.13.82.84-3.05-.2-.32a8.15 8.15 0 1 1 6.95 3.87z"/>
