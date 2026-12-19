@@ -543,3 +543,25 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
   .localizacao-painel{min-height:88vw;border-radius:19px;gap:12px}
   .localizacao-painel .mapa,.localizacao-painel .mapa iframe{min-height:245px}
 }
+
+/* Marca do estúdio fixa na tela e sombras suaves. */
+body::before{
+  content:"";position:fixed;inset:0;z-index:3;pointer-events:none;
+  background:url("logo-harcanjo.png") center 52% / min(74vw,1000px) auto no-repeat;
+  opacity:.035;
+}
+.avaliacoes-painel{z-index:4}
+.avaliacoes-painel:after{width:52%;opacity:.065}
+.avaliacoes-painel .avaliacoes-arte:before{opacity:.26;filter:blur(20px)}
+.avaliacoes-painel .avaliacoes-arte img{
+  filter:drop-shadow(5px 7px 5px #0008) drop-shadow(1px 2px 2px #0006);
+}
+.arte-legenda{
+  font-size:clamp(38px,4vw,58px);
+  -webkit-text-stroke:.3px #ffe4a3;
+  text-shadow:0 -1px #fff2c5,1px 1px #b5813d,2px 2px #845522,3px 3px 4px #0008;
+}
+@media(max-width:600px){
+  body::before{background-size:88vw auto;opacity:.03}
+  .arte-legenda{font-size:34px}
+}
