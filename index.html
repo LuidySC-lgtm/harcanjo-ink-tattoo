@@ -48,7 +48,7 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 })();
 </script>
 <link rel="stylesheet" href="estilo.css?v=servicos53" media="print" onload="this.onload=null;this.media='all';window.estiloPronto=true" onerror="window.estiloPronto=true">
-<noscript><link rel="stylesheet" href="estilo.css?v=servicos53"></noscript><link rel="stylesheet" href="redes.css?v=2"><link rel="stylesheet" href="botoes.css?v=2"></head>
+<noscript><link rel="stylesheet" href="estilo.css?v=servicos53"></noscript><link rel="stylesheet" href="redes.css?v=2"><link rel="stylesheet" href="botoes.css?v=2"><link rel="stylesheet" href="processo.css?v=1"></head>
 <body id="inicio">
 <div id="abertura" hidden aria-hidden="true">
 <img class="abertura-fundo" src="logo-harcanjo.png" alt="" fetchpriority="high">
@@ -138,9 +138,9 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 </dialog>
 </section>
 <section id="estudio"><em>O processo</em><h2>Do primeiro traço<br> à cicatrização</h2>
-<div class="etapas"><article><img loading="lazy" src="fotos/obra0.jpg" alt="Rosa dos ventos"><h3>01. O projeto</h3><p>Traga uma referência ou descreva a ideia. Se for cobrir uma tattoo, mande também uma foto em luz natural.</p><a href="https://www.instagram.com/stories/highlights/17959085426941625/">Coberturas</a></article>
-<article><img loading="lazy" src="fotos/flor.jpg" alt="Detalhe das pétalas"><h3>02. A sessão</h3><p>Antes de começar, confira o tamanho e a posição do desenho no corpo. Esse é o momento de pedir ajustes.</p><a href="https://www.instagram.com/stories/highlights/17946821192869829/">Sessões</a></article>
-<article id="cuidados"><img loading="lazy" src="fotos/obra2.jpg" alt="Flores e borboleta"><h3>03. Os cuidados</h3><p>Siga as orientações recebidas no fim da sessão. Se tiver dúvidas sobre os cuidados em casa, fale com o estúdio.</p><a href="https://www.instagram.com/stories/highlights/17850401520155414/">Cicatrizações</a></article></div></section>
+<div class="etapas"><article><img loading="lazy" src="fotos/obra0.jpg" alt="Rosa dos ventos"><h3>01. O projeto</h3><p>Traga uma referência ou descreva a ideia. Se for cobrir uma tattoo, mande também uma foto em luz natural.</p><button type="button" class="processo-ver" data-processo="projeto">Ver projetos</button></article>
+<article><img loading="lazy" src="fotos/flor.jpg" alt="Detalhe das pétalas"><h3>02. A sessão</h3><p>Antes de começar, confira o tamanho e a posição do desenho no corpo. Esse é o momento de pedir ajustes.</p><button type="button" class="processo-ver" data-processo="sessao">Ver sessões</button></article>
+<article id="cuidados"><img loading="lazy" src="fotos/obra2.jpg" alt="Flores e borboleta"><h3>03. Os cuidados</h3><p>Siga as orientações recebidas no fim da sessão. Se tiver dúvidas sobre os cuidados em casa, fale com o estúdio.</p><button type="button" class="processo-ver" data-processo="cicatrizadas">Ver cicatrizadas</button></article></div></section>
 <section id="estilos" class="estilos"><em>Estilos</em><h2>Traços e técnicas</h2>
 <div class="lista-estilos"><article><span>01</span><h3>Fine Line</h3><p>Linhas delicadas e detalhes finos.</p></article><article><span>02</span><h3>Blackwork</h3><p>Contraste e presença do preto.</p></article><article><span>03</span><h3>Trash Polka</h3><p>Composição expressiva e contrastes marcantes.</p></article></div></section>
 <section class="sobre" id="sobre"><div class="sobre-logo sobre-foto"><img loading="lazy" src="fotos/sessao.jpg" alt="Artista durante uma sessão de tatuagem"></div><div><em>Minha história · O estúdio</em><h2>Harcanjo Ink Tattoo</h2><p>Em Joinville, com mais de 12 anos de experiência em tatuagem e projetos de cobertura.</p><a class="botao-contorno" href="https://www.instagram.com/harcanjoink_tattoo/">Visitar Instagram</a></div></section>
@@ -200,6 +200,6 @@ document.querySelectorAll('.cards a,.etapas article,.lista-estilos article,.sobr
 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.884-.789-1.48-1.763-1.653-2.06-.173-.298-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.077 4.487.709.306 1.262.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.695.247-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
 <path d="M12.05 2a9.86 9.86 0 0 0-8.5 14.86L2.15 22l5.27-1.38A9.9 9.9 0 1 0 12.05 2zm0 18.1a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.13.82.84-3.05-.2-.32a8.15 8.15 0 1 1 6.95 3.87z"/>
 </svg></a>
-<script src="botoes.js?v=2" defer></script></body></html>
+<script src="botoes.js?v=2" defer></script><dialog id="processo-dialogo" aria-labelledby="processo-titulo"><div class="processo-cabecalho"><h2 id="processo-titulo"></h2><button type="button" id="processo-fechar" aria-label="Fechar visualização">×</button></div><div id="processo-conteudo"></div></dialog><script src="processo.js?v=1" defer></script></body></html>
 
 
