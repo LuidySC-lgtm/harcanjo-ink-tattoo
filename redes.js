@@ -1,16 +1,21 @@
 (() => {
   const dados = [
-    { id:'7536737204677266693', titulo:'Trash Polka · uma história na pele', capa:'fotos/tiktok-trash-polka.jpg', views:'8.697' },
-    { id:'7508605736151190840', titulo:'Flor de lótus na costela', capa:'fotos/tiktok-lotus.jpg', views:'4.408' },
-    { id:'7512092150708899077', titulo:'Resumo dos trabalhos de maio', capa:'fotos/tiktok-maio.jpg', views:'1.174' }
+    { id:'7536737204677266693', titulo:'Trash Polka · uma história na pele', capa:'fotos/tiktok-trash-polka.jpg' },
+    { id:'7508605736151190840', titulo:'Flor de lótus na costela', capa:'fotos/tiktok-lotus.jpg' },
+    { id:'7512092150708899077', titulo:'Resumo dos trabalhos de maio', capa:'fotos/tiktok-maio.jpg' }
   ];
   const grade=document.querySelector('.videos-grade');
+  const indicadores=document.querySelector('.video-indicadores');
   const dialogo=document.querySelector('#video-dialogo');
   const player=dialogo.querySelector('.video-player');
   const link=dialogo.querySelector('.video-link');
-  const pagina=document.querySelector('.video-pagina');
+  const marcaTikTok=()=>document.querySelector('.redes-link.tiktok svg').cloneNode(true);
   const url=id=>'https://www.tiktok.com/@harcanjoink.tattoo/video/'+id;
-  let atual=0, origem=null, videoAtual=0;
+  const movimento=matchMedia('(prefers-reduced-motion: reduce)');
+  let atual=0, origem=null, videoAtual=0, quadro=0, fimRolagem, inicioArrasto=null, arrastou=false;
+  const slides=[];
+  link.classList.add('social-tiktok');
+  link.prepend(marcaTikTok());
   function abrir(item,botao) {
     if(botao) origem=botao;
     videoAtual=dados.findIndex(d=>d.id===item.id);
@@ -24,35 +29,96 @@
     player.replaceChildren(iframe);
     if(!dialogo.open) dialogo.showModal();
   }
-  function render(animar) {
-    grade.replaceChildren();
-    dados.forEach((_,i)=>{
-      const item=dados[(atual+i)%dados.length];
-      const cartao=document.createElement('article');
-      cartao.className='video-cartao'+(animar?' entrando':'');
-      const capa=document.createElement('a');
-      capa.className='video-capa'; capa.href=url(item.id); capa.target='_blank'; capa.rel='noopener noreferrer';
-      capa.setAttribute('aria-label','Abrir '+item.titulo+' no TikTok');
-      const img=document.createElement('img'); img.src=item.capa; img.alt=''; img.loading='lazy'; img.width=540; img.height=960;
-      const selo=document.createElement('span'); selo.className='video-selo'; selo.textContent='▶ TikTok';
-      capa.append(img,selo);
-      const info=document.createElement('div'); info.className='video-info';
-      const titulo=document.createElement('h4'); titulo.textContent=item.titulo;
-      const acoes=document.createElement('div'); acoes.className='video-acoes';
-      const assistir=document.createElement('button'); assistir.type='button'; assistir.className='video-acao'; assistir.textContent='▶ Assistir aqui';
-      assistir.onclick=()=>abrir(item,assistir);
-      const externo=document.createElement('a'); externo.className='video-acao'; externo.href=url(item.id); externo.target='_blank'; externo.rel='noopener noreferrer'; externo.textContent='TikTok ↗';
-      acoes.append(assistir,externo); info.append(titulo,acoes); cartao.append(capa,info); grade.append(cartao);
-    });
-    pagina.textContent=String(atual+1).padStart(2,'0')+' / '+String(dados.length).padStart(2,'0');
+  function criarSlide(item,indice,copia=false) {
+    const cartao=document.createElement('article');
+    cartao.className='video-cartao';
+    cartao.dataset.indice=indice;
+    if(copia) cartao.setAttribute('aria-hidden','true');
+    const capa=document.createElement('button');
+    capa.type='button'; capa.className='video-capa';
+    capa.setAttribute('aria-label','Assistir '+item.titulo);
+    const img=document.createElement('img'); img.src=item.capa; img.alt=''; img.loading='lazy'; img.width=540; img.height=960;
+    const play=document.createElement('span'); play.className='video-play'; play.setAttribute('aria-hidden','true');
+    play.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 4v16l13-8z"/></svg>';
+    capa.append(img,play);
+    capa.onclick=()=>abrir(item,capa);
+    const info=document.createElement('div'); info.className='video-info';
+    const titulo=document.createElement('h4'); titulo.textContent=item.titulo;
+    const externo=document.createElement('a'); externo.className='social-tiktok'; externo.href=url(item.id);
+    externo.target='_blank'; externo.rel='noopener noreferrer'; externo.append(marcaTikTok(),'TikTok');
+    if(copia) { capa.tabIndex=-1; externo.tabIndex=-1; }
+    info.append(titulo,externo); cartao.append(capa,info);
+    grade.append(cartao); slides.push(cartao);
   }
-  function mover(direcao) { atual=(atual+direcao+dados.length)%dados.length; render(true); }
-  document.querySelector('#video-anterior').onclick=()=>mover(-1);
-  document.querySelector('#video-proximo').onclick=()=>mover(1);
+  criarSlide(dados[dados.length-1],dados.length-1,true);
+  dados.forEach((item,i)=>criarSlide(item,i));
+  criarSlide(dados[0],0,true);
+  const dots=dados.map((item,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='video-indicador';
+    b.setAttribute('aria-label','Selecionar '+item.titulo);
+    b.onclick=()=>irPara(i,true); indicadores.append(b); return b;
+  });
+  function centro(el) {
+    const r=el.getBoundingClientRect(), g=grade.getBoundingClientRect();
+    return r.left+r.width/2-(g.left+g.width/2);
+  }
+  function posicionar(el,suave) {
+    grade.scrollTo({left:grade.scrollLeft+centro(el),behavior:suave&&!movimento.matches?'smooth':'instant'});
+  }
+  function irPara(i,suave) { posicionar(slides[i+1],suave); }
+  function atualizar() {
+    quadro=0;
+    let menor=Infinity, proximo=slides[1];
+    const largura=slides[1].offsetWidth||1;
+    slides.forEach(el=>{
+      const distancia=Math.abs(centro(el));
+      const perto=Math.max(0,1-distancia/(largura*.95));
+      el.style.setProperty('--visibilidade',String(.48+.52*perto));
+      el.style.setProperty('--escala',String(movimento.matches?1:.94+.06*perto));
+      if(distancia<menor) { menor=distancia; proximo=el; }
+    });
+    atual=Number(proximo.dataset.indice);
+    slides.forEach(el=>el.classList.toggle('is-active',el===proximo));
+    dots.forEach((b,i)=>b.setAttribute('aria-current',String(i===atual)));
+  }
+  function aoRolar() {
+    if(!quadro) quadro=requestAnimationFrame(atualizar);
+    clearTimeout(fimRolagem);
+    fimRolagem=setTimeout(()=>{
+      const primeiro=slides[0], ultimo=slides[slides.length-1];
+      if(Math.abs(centro(primeiro))<3) { posicionar(slides[dados.length],false); atualizar(); }
+      else if(Math.abs(centro(ultimo))<3) { posicionar(slides[1],false); atualizar(); }
+    },180);
+  }
+  grade.addEventListener('scroll',aoRolar,{passive:true});
+  grade.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight') {
+      e.preventDefault(); irPara((atual+(e.key==='ArrowRight'?1:-1)+dados.length)%dados.length,true);
+    }
+  });
+  grade.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button===0) { inicioArrasto={x:e.clientX,scroll:grade.scrollLeft,id:e.pointerId}; arrastou=false; }
+  });
+  grade.addEventListener('pointermove',e=>{
+    if(!inicioArrasto) return;
+    const delta=e.clientX-inicioArrasto.x;
+    if(Math.abs(delta)>6&&!arrastou) { arrastou=true; grade.style.scrollSnapType='none'; grade.setPointerCapture(e.pointerId); }
+    if(arrastou) grade.scrollLeft=inicioArrasto.scroll-delta;
+  });
+  function terminarArrasto() {
+    if(!inicioArrasto) return;
+    inicioArrasto=null;
+    if(arrastou) { grade.style.scrollSnapType=''; irPara(atual,true); }
+  }
+  grade.addEventListener('pointerup',terminarArrasto);
+  grade.addEventListener('pointercancel',terminarArrasto);
+  grade.addEventListener('pointerleave',terminarArrasto);
+  grade.addEventListener('click',e=>{ if(arrastou) { e.preventDefault(); e.stopPropagation(); arrastou=false; } },true);
   dialogo.querySelector('#video-fechar').onclick=()=>dialogo.close();
   dialogo.querySelector('#player-anterior').onclick=()=>abrir(dados[(videoAtual+dados.length-1)%dados.length]);
   dialogo.querySelector('#player-proximo').onclick=()=>abrir(dados[(videoAtual+1)%dados.length]);
-  dialogo.addEventListener('click',e=>{if(e.target===dialogo) dialogo.close()});
+  dialogo.addEventListener('click',e=>{if(e.target===dialogo) dialogo.close();});
   dialogo.addEventListener('close',()=>{player.replaceChildren(); if(origem?.isConnected) origem.focus(); origem=null;});
-  render(false);
+  requestAnimationFrame(()=>{irPara(0,false); atualizar();});
+  window.addEventListener('resize',()=>{irPara(atual,false); atualizar();});
 })();
