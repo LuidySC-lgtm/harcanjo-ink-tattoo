@@ -491,9 +491,11 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .avaliacoes-painel .arte-figura{position:relative;bottom:auto;left:auto}
 .avaliacoes-arte[data-festa="natal"] img{transform:rotate(-9deg);transform-origin:50% 65%}
 .arte-legenda{
-  position:relative;z-index:3;margin:-8px -20px 0;text-align:center;color:#ffe7b0;
-  font:400 clamp(27px,3vw,40px)/1.1 "Great Vibes",Georgia,serif;
-  text-shadow:1px 2px #925e25,2px 3px #583611,3px 5px 6px #000c;
+  position:absolute;z-index:5;top:79%;left:50%;transform:translate(-50%,-50%) rotate(-5deg);
+  margin:0;white-space:nowrap;text-align:center;color:#ffe7b0;
+  font:400 clamp(32px,3.2vw,46px)/1.1 "Great Vibes",Georgia,serif;
+  -webkit-text-stroke:.35px #ffe4a3;paint-order:stroke fill;
+  text-shadow:1px 2px #925e25,2px 4px #583611,0 2px 7px #000,3px 5px 6px #000c;
 }
 .arte-legenda[hidden]{display:none}
 .festival-contagem{
@@ -533,7 +535,7 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
   .avaliacoes-painel:has(.avaliacoes-arte[data-festa="natal"]:not([hidden])){padding-top:125px}
   .avaliacoes-painel .avaliacoes-arte,
   .avaliacoes-painel .avaliacoes-arte[data-festa="natal"]{top:-70px;left:50%;width:42%;height:auto}
-  .arte-legenda{font-size:26px;margin:-6px -15px 0}
+  .arte-legenda{font-size:28px}
   .festival-contagem{padding:10px 9px;margin:10px auto 14px}
   .avaliacoes-conteudo .festival-titulo{font-size:17px;margin:0 0 7px}
   .festival-tempo span{min-width:45px;padding:5px 7px}
