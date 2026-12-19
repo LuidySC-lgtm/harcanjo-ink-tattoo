@@ -480,3 +480,64 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
   .avaliacoes-google .avaliacoes-conteudo h2{font-size:clamp(24px,6.5vw,34px)}
   .avaliacoes-painel:has(.avaliacoes-arte[hidden]){padding:25px 16px}
 }
+
+/* Ilustração central, contagem e localização */
+.avaliacoes-google{padding-bottom:38px}
+.avaliacoes-painel{padding-top:210px}
+.avaliacoes-painel .avaliacoes-arte,
+.avaliacoes-painel .avaliacoes-arte[data-festa="natal"]{
+  top:-105px;left:50%;width:42%;height:auto;transform:translateX(-50%);
+}
+.avaliacoes-painel .arte-figura{position:relative;bottom:auto;left:auto}
+.avaliacoes-arte[data-festa="natal"] img{transform:rotate(-9deg);transform-origin:50% 65%}
+.arte-legenda{
+  position:relative;z-index:3;margin:-8px -20px 0;text-align:center;color:#ffe7b0;
+  font:400 clamp(27px,3vw,40px)/1.1 "Great Vibes",Georgia,serif;
+  text-shadow:1px 2px #925e25,2px 3px #583611,3px 5px 6px #000c;
+}
+.arte-legenda[hidden]{display:none}
+.festival-contagem{
+  max-width:370px;margin:14px auto 18px;padding:13px 15px 15px;
+  border:1px solid #467953;border-radius:14px;
+  background:linear-gradient(155deg,#172e1d,#09170e 75%);
+  box-shadow:inset 0 2px #b6e7a527,inset 0 -3px #051008,0 5px 0 #06150b,0 10px 18px #0007;
+}
+.avaliacoes-conteudo .festival-titulo{font-size:20px;line-height:1.25;margin:0 0 10px}
+.festival-tempo span{min-width:58px;padding:7px 10px}
+.festival-tempo b{font-size:25px}
+.localizacao-destaque{
+  margin:0;padding:0 6% clamp(40px,5vw,80px);background:#0a0e0b;
+  scroll-margin-top:clamp(90px,10vw,155px);
+}
+.localizacao-painel{
+  width:min(100%,560px);min-height:560px;margin:0 auto;padding:clamp(18px,3vw,30px);
+  display:flex;flex-direction:column;gap:16px;text-align:center;
+  border:1px solid #426d4c;border-top:2px solid #68af70;border-radius:24px;
+  background:radial-gradient(ellipse at 12% 10%,#234b2d,#101b14 55%,#0d130f);
+  box-shadow:inset 0 2px #c7ffbb30,inset 0 -3px #040805,
+    0 5px 0 #17452a,0 10px 0 #092516,0 16px 0 #050805,0 32px 50px #000a;
+}
+.localizacao-titulo span{color:#d9bd70;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.localizacao-painel .localizacao-titulo h2{font-size:clamp(28px,3vw,40px);line-height:1.1;margin:7px 0;color:#fff1ce}
+.localizacao-titulo p{margin:0;color:#d3dfd1;line-height:1.45}
+.localizacao-painel .mapa{flex:1;min-height:300px;height:auto;margin:0;border-radius:13px;overflow:hidden;border:1px solid #548061;box-shadow:0 5px 0 #06150b,0 10px 18px #0007}
+.localizacao-painel .mapa iframe{display:block;width:100%;height:100%;min-height:300px;border:0}
+.localizacao-painel .localizacao-botao{
+  align-self:center;margin:0;padding:13px 18px;border:1px solid #82bd84;border-radius:10px;
+  background:linear-gradient(160deg,#288652,#086137 60%,#064527);color:#fff5d8;text-decoration:none;
+  box-shadow:inset 0 2px #c1f7b850,0 4px 0 #063b22,0 7px 0 #032719,0 13px 20px #0007;
+}
+.localizacao-botao:hover,.localizacao-botao:focus-visible{transform:translateY(-2px);color:white}
+@media(max-width:600px){
+  .avaliacoes-painel,
+  .avaliacoes-painel:has(.avaliacoes-arte[data-festa="natal"]:not([hidden])){padding-top:125px}
+  .avaliacoes-painel .avaliacoes-arte,
+  .avaliacoes-painel .avaliacoes-arte[data-festa="natal"]{top:-70px;left:50%;width:42%;height:auto}
+  .arte-legenda{font-size:26px;margin:-6px -15px 0}
+  .festival-contagem{padding:10px 9px;margin:10px auto 14px}
+  .avaliacoes-conteudo .festival-titulo{font-size:17px;margin:0 0 7px}
+  .festival-tempo span{min-width:45px;padding:5px 7px}
+  .festival-tempo b{font-size:21px}
+  .localizacao-painel{min-height:88vw;border-radius:19px;gap:12px}
+  .localizacao-painel .mapa,.localizacao-painel .mapa iframe{min-height:245px}
+}

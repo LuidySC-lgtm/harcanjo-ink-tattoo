@@ -29,6 +29,7 @@ function atualizarFestas(agora = new Date()) {
       arte.dataset.festa = festa;
       arte.querySelector('img').src = festa === 'natal' ? 'papai-noel-tattoo.png' : 'ano-novo-tattoo.png';
       arte.querySelector('.arte-ano').hidden = festa !== 'ano-novo';
+      arte.querySelector('.arte-legenda').hidden = festa !== 'natal';
     }
     festaAnterior = festa;
   }
