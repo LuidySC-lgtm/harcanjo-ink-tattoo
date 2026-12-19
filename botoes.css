@@ -104,3 +104,10 @@ footer { flex-wrap:wrap; }
   color:#c4d0c4; font:400 14px/1.45 var(--fonte-interface);
 }
 .rodape-creditos .credito-rodape strong { color:#e4c477; font-size:17px; font-weight:700; }
+
+.sobre { align-items:start; }
+.sobre > .sobre-foto { position:sticky; top:clamp(110px,12vw,180px); }
+.sobre p { color:#d5dfd4; line-height:1.65; margin:16px 0; max-width:62ch; }
+@media(max-width:680px) {
+  .sobre > .sobre-foto { position:relative; top:auto; }
+}
