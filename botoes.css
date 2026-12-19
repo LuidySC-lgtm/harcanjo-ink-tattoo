@@ -94,3 +94,13 @@ footer { flex-wrap:wrap; }
 @media(prefers-reduced-motion:reduce) {
   .sobre .botao-contorno.instagram, #contato .direct-instagram { transition:none; transform:none; }
 }
+
+.rodape-creditos {
+  display:flex; justify-content:center; align-items:center; text-align:center;
+  padding:24px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+}
+.rodape-creditos .credito-rodape {
+  display:grid; gap:3px; flex:none; margin:0; padding:0; border:0;
+  color:#c4d0c4; font:400 14px/1.45 var(--fonte-interface);
+}
+.rodape-creditos .credito-rodape strong { color:#e4c477; font-size:17px; font-weight:700; }
