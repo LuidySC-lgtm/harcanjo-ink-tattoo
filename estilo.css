@@ -374,6 +374,7 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 }
 .avaliacoes-arte[hidden]{display:none}
 .avaliacoes-arte{flex:0 0 clamp(100px,20vw,300px);align-self:stretch;position:relative;display:grid;place-items:center}
+.avaliacoes-arte[data-festa="natal"]{flex-basis:clamp(170px,26vw,390px)}
 .avaliacoes-arte:before{content:'';position:absolute;inset:5%;border-radius:50%;background:#27864f;filter:blur(35px);opacity:.25}
 @font-face{font-family:"Great Vibes";src:url("GreatVibes-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 .arte-figura{position:absolute;z-index:2;bottom:-23px;left:0;width:100%;container-type:inline-size}
@@ -394,6 +395,11 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .avaliacoes-conteudo p{color:#d3dfd1;line-height:1.55;margin:.4em 0 .8em}
 .avaliacoes-link,.google-mapa summary,.google-nota{color:#e8cb79;font-weight:700}
 .avaliacoes-link,.preconsulta a,.google-mapa summary{text-decoration:underline;text-underline-offset:4px}
+.avaliacoes-link{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;margin:4px 0 8px;border:1px solid #82bd84;border-radius:10px;background:linear-gradient(160deg,#288652,#086137 60%,#064527);color:#fff5d8;text-decoration:none;box-shadow:inset 0 2px #c1f7b850,0 4px 0 #063b22,0 7px 0 #032719,0 13px 20px #0007;transition:transform .2s,box-shadow .2s}
+.avaliacoes-link:hover,.avaliacoes-link:focus-visible{color:white;transform:translateY(-2px);box-shadow:inset 0 2px #c1f7b850,0 5px 0 #063b22,0 9px 0 #032719,0 16px 23px #0008}
+.avaliacoes-link:active{transform:translateY(3px);box-shadow:inset 0 2px #c1f7b850,0 2px 0 #063b22}
+.avaliacoes-link span{color:#f5d17b;font-size:20px}
+.ficha-google{display:inline-block;margin-top:25px;color:#e8cb79;text-decoration:underline;text-underline-offset:4px;font-weight:700}
 .google-mapa{margin-top:25px}
 .google-mapa summary{cursor:pointer;display:list-item;width:fit-content}
 .google-mapa iframe{display:block;width:100%;height:300px;margin-top:16px;border:1px solid #34543e;border-radius:12px}
@@ -408,6 +414,8 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
  .avaliacoes-painel{display:block;padding-top:100px}
  .avaliacoes-painel:has(.avaliacoes-arte[hidden]){padding-top:22px}
  .avaliacoes-arte{position:absolute;top:-55px;left:15px;width:145px;height:150px;margin:0}
+ .avaliacoes-arte[data-festa="natal"]{top:-80px;width:180px;height:185px}
+ .avaliacoes-painel:has(.avaliacoes-arte[data-festa="natal"]:not([hidden])){padding-top:115px}
  .arte-figura{bottom:0}
 }
 /* Página de pré-consulta */

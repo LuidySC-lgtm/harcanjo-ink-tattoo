@@ -1,7 +1,7 @@
 // Chave pública do Maps JavaScript API, restrita ao domínio do site.
 // Sem chave, a ficha e as avaliações continuam disponíveis no Google Maps.
 const GOOGLE_MAPS_API_KEY = '';
-const GOOGLE_PLACE_ID = '';
+const GOOGLE_PLACE_ID = 'ChIJnyHkeQ-03pQR6baogt0F6tA';
 
 function periodoFestivo(data = new Date()) {
   const partes = new Intl.DateTimeFormat('en-US', {
@@ -26,6 +26,7 @@ function atualizarFestas(agora = new Date()) {
     arte.hidden = !festa;
     contagem.hidden = !festa;
     if (festa) {
+      arte.dataset.festa = festa;
       arte.querySelector('img').src = festa === 'natal' ? 'papai-noel-tattoo.png' : 'ano-novo-tattoo.png';
       arte.querySelector('.arte-ano').hidden = festa !== 'ano-novo';
     }
@@ -54,12 +55,6 @@ function atualizarFestas(agora = new Date()) {
 }
 atualizarFestas();
 setInterval(atualizarFestas, 1000);
-
-const mapa = document.querySelector('.google-mapa');
-if (mapa) mapa.addEventListener('toggle', () => {
-  const frame = mapa.querySelector('iframe');
-  if (mapa.open && !frame.src) frame.src = frame.dataset.src;
-});
 
 async function carregarAvaliacoesGoogle() {
   if (!GOOGLE_MAPS_API_KEY) return;
@@ -113,7 +108,7 @@ async function carregarAvaliacoesGoogle() {
     const fonte = document.createElement('small');
     fonte.textContent = 'Fonte: Google Maps';
     resultado.append(fonte);
-    if (place.googleMapsURI) document.querySelector('.avaliacoes-link').href = place.googleMapsURI;
+    if (place.googleMapsURI) document.querySelector('.ficha-google').href = place.googleMapsURI;
   } catch (erro) {
     console.warn('Não foi possível carregar as avaliações do Google.', erro);
   }
