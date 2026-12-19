@@ -1,65 +1,64 @@
 *{box-sizing:border-box}
-body{margin:0;background:#101210;color:#fff9eb;font:16px/1.5 Arial,sans-serif}
-header,footer,nav,.marca,.mais{display:flex;align-items:center;gap:3vw}
-header,footer{justify-content:space-between;padding:18px 6vw;font-size:15px}
-.marca{gap:9px;font:bold 20px Georgia;letter-spacing:.08em}
-svg,b,small,em,header>a:last-child,.mais a,article a{color:#e7bd78}
-a{color:inherit;text-decoration:none}
-a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:5px}
-section{padding:6vw;border-top:1px solid #ffffff30}
-.capa{position:relative;isolation:isolate;display:flex;align-items:center;background:#090b09;min-height:clamp(570px,80svh,900px)}
-.capa img,.capa:before{position:absolute;right:0;top:0;height:100%;width:63%;object-fit:cover;z-index:-2}
-.capa:before{content:"";background:linear-gradient(90deg,#090b09,transparent 65%);z-index:-1}
-small{font:bold clamp(11px,1vw,14px) Arial;letter-spacing:.15em;text-transform:uppercase}
-h1,h2,h3{font:normal clamp(80px,10vw,190px)/.9 Georgia,serif;letter-spacing:-.055em;margin:.24em 0}
-em{font-weight:normal}
-p{font-size:clamp(17px,1.5vw,24px);color:#ded9cf;max-width:48ch}
-b{padding:0 .45em;font-size:.65em}
-.botao{background:#e7bd78;color:#14150f;display:inline-block;padding:16px 24px;margin:14px 24px 14px 0;font-weight:bold;border-radius:3px}
-.botao:hover{background:#ffda98}
-h2{font-size:clamp(46px,6vw,110px);line-height:1.06;margin-bottom:.6em}
-.fotos,.dupla{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}
-.fotos img{width:100%;aspect-ratio:3/4;display:block;object-fit:cover;margin-bottom:12px}
-.dupla{grid-template-columns:1fr 1fr;gap:6vw}
-h3{font-size:clamp(30px,3vw,56px);letter-spacing:-.035em;line-height:1.1}
-article a{display:inline-block;margin-right:20px;padding:8px 0}
-.mais{border-top:1px solid #ffffff30;margin-top:3em;padding-top:2em;flex-wrap:wrap;gap:20px 3vw}
-#contato{background:#192620}
-@media(max-width:950px){.fotos{grid-template-columns:1fr 1fr;gap:30px 14px}.capa img,.capa:before{width:75%}.capa:before{background:linear-gradient(90deg,#090b09,transparent)}}
+:root{--v:#56df99;--g:#006633;--b:#070908;color-scheme:dark;scroll-padding-top:100px}
+body{margin:0;background:var(--b);color:#f8f7ef;font:16px/1.55 Arial,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--v)}button{cursor:pointer;color:white;background:none;border:none}
+:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+header,nav,.extras,footer,.legenda{display:flex;align-items:center;justify-content:space-between;gap:2.4vw}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#030403,#04180e);padding:16px 5%;border-bottom:1px solid #214131;box-shadow:0 6px 28px #0009}
+.marca{display:grid;grid-template-columns:auto 1fr;align-items:center;font:bold 24px Georgia;text-transform:uppercase;column-gap:12px}
+.marca img{grid-row:span 2;height:62px}.marca span{font:11px Arial;letter-spacing:.38em}
+nav,.cta,.linha{font:bold clamp(11px,.91vw,16px)/1.5 Arial;letter-spacing:.1em;text-transform:uppercase}
+.cta,.cards a:first-child{background:linear-gradient(145deg,#098449,#00512b);border:1px solid #34ab72;color:white}
+.cta{display:inline-block;padding:16px 24px;border-radius:8px;box-shadow:0 6px 24px #00663340}
+.cta:hover,.cards a:hover{background:#087040;color:white}
+#abrir{display:none}
+main{max-width:1900px;margin:auto}
+.faixa{display:grid;grid-template-columns:repeat(6,1fr);margin:12px 3% 0;background:#082718;clip-path:polygon(0% 7.1%,0.4% 11.6%,0.8% 9.4%,1.2000000000000002% 12.1%,1.6% 6.0%,2% 7.4%,2.4000000000000004% 8.5%,2.8000000000000003% 9.9%,3.2% 10.5%,3.6% 12.3%,4% 8.7%,4.4% 13.3%,4.800000000000001% 8.7%,5.2% 8.5%,5.6000000000000005% 13.4%,6% 8.1%,6.4% 9.8%,6.800000000000001% 13.6%,7.2% 11.2%,7.6000000000000005% 7.9%,8% 12.2%,8.4% 12.2%,8.8% 9.6%,9.200000000000001% 7.2%,9.600000000000001% 9.4%,10% 5.9%,10.4% 11.8%,10.8% 10.2%,11.200000000000001% 5.6%,11.600000000000001% 6.1%,12% 6.1%,12.4% 4.9%,12.8% 5.4%,13.200000000000001% 10.8%,13.600000000000001% 4.0%,14% 4.0%,14.4% 5.7%,14.8% 4.2%,15.200000000000001% 3.9%,15.600000000000001% 5.4%,16% 7.6%,16.400000000000002% 7.2%,16.8% 9.1%,17.2% 6.3%,17.6% 9.1%,18% 3.7%,18.400000000000002% 4.6%,18.8% 4.0%,19.200000000000003% 9.8%,19.6% 5.1%,20% 5.7%,20.400000000000002% 5.3%,20.8% 9.2%,21.200000000000003% 5.0%,21.6% 8.1%,22% 8.2%,22.400000000000002% 11.3%,22.8% 11.3%,23.200000000000003% 8.7%,23.6% 8.2%,24% 9.3%,24.400000000000002% 6.2%,24.8% 8.6%,25.200000000000003% 6.9%,25.6% 12.5%,26% 8.7%,26.400000000000002% 10.2%,26.8% 10.3%,27.200000000000003% 10.1%,27.6% 7.0%,28% 11.1%,28.400000000000002% 8.7%,28.8% 10.4%,29.200000000000003% 11.1%,29.6% 12.8%,30% 13.5%,30.400000000000002% 11.7%,30.8% 9.2%,31.200000000000003% 7.9%,31.6% 11.9%,32% 7.3%,32.4% 6.5%,32.800000000000004% 6.4%,33.2% 7.5%,33.6% 11.7%,34% 5.7%,34.4% 10.9%,34.800000000000004% 7.1%,35.2% 9.9%,35.6% 4.5%,36% 8.5%,36.4% 7.2%,36.800000000000004% 8.9%,37.2% 7.3%,37.6% 6.7%,38% 7.6%,38.400000000000006% 6.0%,38.800000000000004% 9.3%,39.2% 7.7%,39.6% 7.8%,40% 3.9%,40.400000000000006% 4.2%,40.800000000000004% 5.0%,41.2% 9.8%,41.6% 9.1%,42% 5.0%,42.400000000000006% 5.0%,42.800000000000004% 5.0%,43.2% 4.7%,43.6% 5.5%,44% 9.8%,44.400000000000006% 6.6%,44.800000000000004% 7.3%,45.2% 11.2%,45.6% 8.9%,46% 6.7%,46.400000000000006% 7.4%,46.800000000000004% 6.1%,47.2% 7.3%,47.6% 6.6%,48% 8.4%,48.400000000000006% 10.8%,48.800000000000004% 10.5%,49.2% 13.6%,49.6% 9.0%,50% 8.7%,50.400000000000006% 7.3%,50.800000000000004% 13.5%,51.2% 9.4%,51.6% 8.7%,52% 10.2%,52.400000000000006% 8.2%,52.800000000000004% 7.2%,53.2% 10.2%,53.6% 8.1%,54% 10.9%,54.400000000000006% 7.4%,54.800000000000004% 7.3%,55.2% 7.7%,55.6% 12.4%,56% 10.0%,56.400000000000006% 12.0%,56.800000000000004% 8.6%,57.2% 5.2%,57.6% 6.7%,58% 7.7%,58.400000000000006% 6.6%,58.800000000000004% 6.8%,59.2% 8.3%,59.6% 6.9%,60% 9.9%,60.400000000000006% 6.9%,60.800000000000004% 9.7%,61.2% 8.8%,61.6% 4.2%,62% 6.6%,62.400000000000006% 6.6%,62.800000000000004% 4.0%,63.2% 3.5%,63.6% 6.3%,64% 7.4%,64.4% 5.8%,64.8% 4.7%,65.2% 4.5%,65.60000000000001% 10.8%,66% 4.6%,66.4% 6.0%,66.8% 10.9%,67.2% 4.9%,67.60000000000001% 5.3%,68% 9.9%,68.4% 12.0%,68.8% 9.4%,69.2% 10.5%,69.60000000000001% 8.9%,70% 11.8%,70.4% 12.4%,70.8% 12.5%,71.2% 11.1%,71.60000000000001% 7.2%,72% 10.4%,72.4% 8.9%,72.8% 9.7%,73.2% 12.6%,73.60000000000001% 8.5%,74% 11.3%,74.4% 11.8%,74.8% 12.3%,75.2% 8.3%,75.60000000000001% 10.8%,76% 11.7%,76.4% 10.5%,76.80000000000001% 7.0%,77.2% 7.7%,77.60000000000001% 7.3%,78% 9.9%,78.4% 9.7%,78.80000000000001% 9.7%,79.2% 6.7%,79.60000000000001% 11.5%,80% 7.2%,80.4% 7.2%,80.80000000000001% 5.6%,81.2% 9.7%,81.60000000000001% 10.6%,82% 3.6%,82.4% 6.6%,82.80000000000001% 9.1%,83.2% 9.4%,83.60000000000001% 3.3%,84% 4.2%,84.4% 7.2%,84.80000000000001% 6.5%,85.2% 3.6%,85.60000000000001% 4.5%,86% 6.4%,86.4% 3.3%,86.80000000000001% 9.5%,87.2% 8.6%,87.60000000000001% 10.3%,88% 9.9%,88.4% 10.4%,88.80000000000001% 7.8%,89.2% 10.9%,89.60000000000001% 7.9%,90% 9.3%,90.4% 10.1%,90.80000000000001% 5.4%,91.2% 10.4%,91.60000000000001% 9.2%,92% 12.5%,92.4% 9.4%,92.80000000000001% 12.2%,93.2% 8.1%,93.60000000000001% 8.8%,94% 9.9%,94.4% 13.5%,94.80000000000001% 9.9%,95.2% 13.6%,95.60000000000001% 7.8%,96% 12.9%,96.4% 13.4%,96.80000000000001% 12.2%,97.2% 11.0%,97.60000000000001% 8.0%,98% 12.3%,98.4% 9.5%,98.80000000000001% 8.1%,99.2% 8.2%,99.60000000000001% 10.7%,100% 7.6%,100% 92.4%,99.60000000000001% 89.3%,99.2% 91.8%,98.80000000000001% 91.9%,98.4% 90.5%,98% 87.7%,97.60000000000001% 92.0%,97.2% 89.0%,96.80000000000001% 87.8%,96.4% 86.6%,96% 87.1%,95.60000000000001% 92.2%,95.2% 86.4%,94.80000000000001% 90.1%,94.4% 86.5%,94% 90.1%,93.60000000000001% 91.2%,93.2% 91.9%,92.80000000000001% 87.8%,92.4% 90.6%,92% 87.5%,91.60000000000001% 90.8%,91.2% 89.6%,90.80000000000001% 94.6%,90.4% 89.9%,90% 90.7%,89.60000000000001% 92.1%,89.2% 89.1%,88.80000000000001% 92.2%,88.4% 89.6%,88% 90.1%,87.60000000000001% 89.7%,87.2% 91.4%,86.80000000000001% 90.5%,86.4% 96.7%,86% 93.6%,85.60000000000001% 95.5%,85.2% 96.4%,84.80000000000001% 93.5%,84.4% 92.8%,84% 95.8%,83.60000000000001% 96.7%,83.2% 90.6%,82.80000000000001% 90.9%,82.4% 93.4%,82% 96.4%,81.60000000000001% 89.4%,81.2% 90.3%,80.80000000000001% 94.4%,80.4% 92.8%,80% 92.8%,79.60000000000001% 88.5%,79.2% 93.3%,78.80000000000001% 90.3%,78.4% 90.3%,78% 90.1%,77.60000000000001% 92.7%,77.2% 92.3%,76.80000000000001% 93.0%,76.4% 89.5%,76% 88.3%,75.60000000000001% 89.2%,75.2% 91.7%,74.8% 87.7%,74.4% 88.2%,74% 88.7%,73.60000000000001% 91.5%,73.2% 87.4%,72.8% 90.3%,72.4% 91.1%,72% 89.6%,71.60000000000001% 92.8%,71.2% 88.9%,70.8% 87.5%,70.4% 87.6%,70% 88.2%,69.60000000000001% 91.1%,69.2% 89.5%,68.8% 90.6%,68.4% 88.0%,68% 90.1%,67.60000000000001% 94.7%,67.2% 95.1%,66.8% 89.1%,66.4% 94.0%,66% 95.4%,65.60000000000001% 89.2%,65.2% 95.5%,64.8% 95.3%,64.4% 94.2%,64% 92.6%,63.6% 93.7%,63.2% 96.5%,62.800000000000004% 96.0%,62.400000000000006% 93.4%,62% 93.4%,61.6% 95.8%,61.2% 91.2%,60.800000000000004% 90.3%,60.400000000000006% 93.1%,60% 90.1%,59.6% 93.1%,59.2% 91.7%,58.800000000000004% 93.2%,58.400000000000006% 93.4%,58% 92.3%,57.6% 93.3%,57.2% 94.8%,56.800000000000004% 91.4%,56.400000000000006% 88.0%,56% 90.0%,55.6% 87.6%,55.2% 92.3%,54.800000000000004% 92.7%,54.400000000000006% 92.6%,54% 89.1%,53.6% 91.9%,53.2% 89.8%,52.800000000000004% 92.8%,52.400000000000006% 91.8%,52% 89.8%,51.6% 91.3%,51.2% 90.6%,50.800000000000004% 86.5%,50.400000000000006% 92.7%,50% 91.3%,49.6% 91.0%,49.2% 86.4%,48.800000000000004% 89.5%,48.400000000000006% 89.2%,48% 91.6%,47.6% 93.4%,47.2% 92.7%,46.800000000000004% 93.9%,46.400000000000006% 92.6%,46% 93.3%,45.6% 91.1%,45.2% 88.8%,44.800000000000004% 92.7%,44.400000000000006% 93.4%,44% 90.2%,43.6% 94.5%,43.2% 95.3%,42.800000000000004% 95.0%,42.400000000000006% 95.0%,42% 95.0%,41.6% 90.9%,41.2% 90.2%,40.800000000000004% 95.0%,40.400000000000006% 95.8%,40% 96.1%,39.6% 92.2%,39.2% 92.3%,38.800000000000004% 90.7%,38.400000000000006% 94.0%,38% 92.4%,37.6% 93.3%,37.2% 92.7%,36.800000000000004% 91.1%,36.4% 92.8%,36% 91.5%,35.6% 95.5%,35.2% 90.1%,34.800000000000004% 92.9%,34.4% 89.1%,34% 94.3%,33.6% 88.3%,33.2% 92.5%,32.800000000000004% 93.6%,32.4% 93.5%,32% 92.7%,31.6% 88.1%,31.200000000000003% 92.1%,30.8% 90.8%,30.400000000000002% 88.3%,30% 86.5%,29.6% 87.2%,29.200000000000003% 88.9%,28.8% 89.6%,28.400000000000002% 91.3%,28% 88.9%,27.6% 93.0%,27.200000000000003% 89.9%,26.8% 89.7%,26.400000000000002% 89.8%,26% 91.3%,25.6% 87.5%,25.200000000000003% 93.1%,24.8% 91.4%,24.400000000000002% 93.8%,24% 90.7%,23.6% 91.8%,23.200000000000003% 91.3%,22.8% 88.7%,22.400000000000002% 88.7%,22% 91.8%,21.6% 91.9%,21.200000000000003% 95.0%,20.8% 90.8%,20.400000000000002% 94.7%,20% 94.3%,19.6% 94.9%,19.200000000000003% 90.2%,18.8% 96.0%,18.400000000000002% 95.4%,18% 96.3%,17.6% 90.9%,17.2% 93.7%,16.8% 90.9%,16.400000000000002% 92.8%,16% 92.4%,15.600000000000001% 94.6%,15.200000000000001% 96.1%,14.8% 95.8%,14.4% 94.3%,14% 96.0%,13.600000000000001% 96.0%,13.200000000000001% 89.2%,12.8% 94.6%,12.4% 95.1%,12% 93.9%,11.600000000000001% 93.9%,11.200000000000001% 94.4%,10.8% 89.8%,10.4% 88.2%,10% 94.1%,9.600000000000001% 90.6%,9.200000000000001% 92.8%,8.8% 90.4%,8.4% 87.8%,8% 87.8%,7.6000000000000005% 92.1%,7.2% 88.8%,6.800000000000001% 86.4%,6.4% 90.2%,6% 91.9%,5.6000000000000005% 86.6%,5.2% 91.5%,4.800000000000001% 91.3%,4.4% 86.7%,4% 91.3%,3.6% 87.7%,3.2% 89.5%,2.8000000000000003% 90.1%,2.4000000000000004% 91.5%,2% 92.6%,1.6% 94.0%,1.2000000000000002% 87.9%,0.8% 90.6%,0.4% 88.4%,0% 92.9%)}
+.faixa img{width:100%;height:clamp(230px,25vw,490px);object-fit:cover;filter:grayscale(1) contrast(1.17);opacity:.88;mask-image:linear-gradient(90deg,#0009,#000 9% 92%,#0009)}
+h1,h2,h3,em{font:normal clamp(38px,5vw,100px)/1 Georgia,serif;letter-spacing:-.045em;margin:0}
+h1{text-align:center;font-size:clamp(70px,8.4vw,165px);margin:-.18em 0 .36em;position:relative;text-shadow:0 4px 15px black}
+em{font:italic 1.15em Georgia;color:var(--v);display:inline-block;transform:rotate(-4deg);position:relative}
+em:after{content:'';position:absolute;inset:auto -3% 0;height:6%;background:currentColor;clip-path:polygon(0 68%,30% 18%,76% 0,100% 60%,50% 41%,3% 100%)}
+.linha{text-align:center;letter-spacing:.18em;color:#c1cfc7;margin:15px auto 0;padding-inline:12px}
+section{margin:6vw 6%}
+#agendar{border:1px solid #263e31;padding:0 2.3vw 22px;background:#0e1511;border-radius:18px;box-shadow:0 20px 50px #000}
+#agendar h2{font-size:clamp(28px,3.3vw,68px);margin:-.84em 0 .6em}
+.cards,.etapas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards a{border-radius:12px;border:1px solid #35453c;padding:24px 38px 24px 20px;font-size:14px;position:relative}
+.cards a:after{content:'→';position:absolute;right:14px;top:35%;font-size:22px}
+strong{display:block;font-size:clamp(18px,1.6vw,32px)}
+.extras,footer{flex-wrap:wrap;justify-content:flex-start;font-size:15px}.extras{margin-top:18px}
+section>em{font-size:clamp(30px,3.4vw,66px);margin-bottom:18px}
+section:not(#agendar) h2{text-transform:uppercase}
+#portfolio .linha{text-align:left;padding:0}
+.palco{position:relative;background:radial-gradient(ellipse,#143b28,#0b100d 72%);margin:28px 0 12px;touch-action:pan-y pinch-zoom}
+.palco img{display:block;width:100%;height:clamp(370px,68svh,820px);object-fit:contain}
+.palco button,#abrir{border-radius:50%;background:#07140eed;border:1px solid #ffffff70;width:48px;height:48px;font-size:22px}
+.palco button{position:absolute;top:calc(50% - 24px);left:2%}.palco button:last-child{left:auto;right:2%}
+.mini{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.mini button{padding:0;opacity:.55;border:2px solid transparent}
+.mini img,.etapas img{width:100%;object-fit:cover;display:block;height:clamp(60px,9vw,160px)}
+.mini button[aria-pressed=true],.mini button:hover{opacity:1;border-color:var(--v)}
+.legenda{margin-top:12px;font-size:15px}
+#estudio,#contato{text-align:center}
+.etapas{text-align:left;margin-top:44px}.etapas img{height:22vw;filter:grayscale(1)}
+h3{font-size:clamp(26px,2.6vw,50px);margin-top:20px}
+p{color:#ced8d0}.etapas a,.legenda a,.extras a{color:var(--v)}
+#contato{background:radial-gradient(ellipse at bottom,#00552e,#080e0b 74%);padding:7vw 6vw;margin:0}
+#contato p{max-width:54ch;margin:24px auto;font-size:19px}#contato a{display:inline-block;margin:10px}
+footer{padding:22px 5%}
+@media(prefers-reduced-motion:no-preference){.cards a,.cta,.mini button{transition:.2s}.cards a:hover,.cta:hover{transform:translateY(-3px)}}
+@media(max-width:940px){nav{display:none}nav.ativo{display:grid;position:absolute;top:100%;background:#06130b;width:100%;left:0;padding:24px;gap:22px;font-size:15px}#abrir{display:block}header .cta{margin-left:auto}.cards{gap:8px}.cards a{padding:18px 28px 18px 10px}.cards a:after{right:6px}section{margin:80px 5%}}
 @media(max-width:680px){
-nav{display:none}.marca{font-size:15px}svg{width:32px}header,footer,.fotos{font-size:14px}
-section{padding:54px 6vw}.capa{min-height:650px;align-items:end;padding-bottom:32px}
-.capa img,.capa:before{width:100%;height:75%}
-.capa:before{background:linear-gradient(0deg,#090b09 2%,#090b09db 33%,transparent 82%)}
-h1{font-size:18vw}.capa p{font-size:4.35vw}small{letter-spacing:.09em}
-.dupla{grid-template-columns:1fr;gap:30px}.botao{margin-right:0;text-align:center;width:100%;padding:16px 8px}footer{flex-wrap:wrap}
+header{padding:10px 3%}.marca{font-size:15px;column-gap:5px}.marca span{font-size:8px}.marca img{height:44px}header .cta{font-size:10px;letter-spacing:0;padding:12px 8px}#abrir{width:40px;height:40px}
+.faixa{grid-template-columns:repeat(3,1fr);margin:6px 1% 0;gap:4px}.faixa img{height:38vw}
+h1{font-size:14vw;margin:.04em 0 .5em}h1 em{display:block;width:fit-content;margin:auto;line-height:1.03}
+.linha{font-size:10px;letter-spacing:.09em}
+.cards,.etapas{grid-template-columns:1fr}.cards a{padding:16px 28px 16px 14px}.cards a:after{right:14px}
+#agendar{padding-inline:14px;margin-top:56px}.extras{justify-content:space-between;font-size:13px}
+.mini{grid-template-columns:repeat(3,1fr)}.mini img{height:18vw}.palco img{height:52svh}.legenda{font-size:13px}
+.etapas img{height:60vw}.etapas{gap:36px}#contato{padding:60px 3%}#contato .cta{padding:16px 10px}
 }
-header{padding-block:9px}.marca img{object-fit:contain}@media(max-width:680px){.marca img{width:36px;height:59px}}
-:root{--ouro:#f2d977;--verde:#003333;--luz:#fae593}
-body{background:#060f0d}
-header{background:linear-gradient(110deg,#00333380,#07120f 55%);border-bottom:1px solid #d6b24a66}
-.marca{color:var(--luz);text-shadow:0 2px 4px #000}
-.marca img{filter:drop-shadow(0 4px 5px #000)}
-b,small,em,header>a:last-child,.mais a,article a{color:var(--ouro)}
-.capa{background:radial-gradient(ellipse at 4% 5%,#003333,#061310 49%,#040807);overflow:hidden}
-.capa img{transform:perspective(1400px) rotateY(-6deg) scale(1.09);mask-image:linear-gradient(90deg,transparent,#000 45%)}
-.capa:before{width:100%;background:linear-gradient(0deg,#060f0d,transparent 20%),radial-gradient(ellipse at 86% 0%,#fae59338,transparent 43%),linear-gradient(90deg,transparent 30%,#04120eb0 46%,transparent 72%)}
-h1{text-shadow:0 2px #594727,0 5px 5px #0009,0 14px 40px #0009}
-.botao{background:linear-gradient(165deg,#fff3b8,var(--ouro) 38%,#d6b24a);box-shadow:inset 0 1px #fff9,0 4px #806421,0 12px 34px #0009,0 0 28px #d6b24a26;border-radius:8px;font-size:clamp(16px,1.3vw,21px)}
-.botao:hover{background:var(--luz)}
-#portfolio{background:radial-gradient(ellipse at 50% 60%,#003333,transparent 75%)}
-.fotos a{perspective:1000px}
-.fotos img{box-shadow:0 18px 26px #0009,0 3px 0 #d6b24a88;transform:rotateY(5deg);margin-bottom:21px}
-.fotos a:nth-child(even) img{transform:rotateY(-5deg)}
-#contato{background:linear-gradient(120deg,#003333,#061310)}
-@media(prefers-reduced-motion:no-preference) and (hover:hover){.fotos img,.botao{transition:transform .25s ease}.fotos a:is(:hover,:focus-visible) img{transform:translateY(-5px)}.botao:hover{transform:translateY(-2px)}}
-@media(max-width:680px){.capa img{mask-image:none;transform:none}.capa:before{background:linear-gradient(0deg,#061310 0%,#061310f5 24%,#061310cc 40%,transparent 76%),radial-gradient(ellipse at 85% 0%,#fae59340,transparent 55%)}.capa div{width:100%}.fotos img,.fotos a:nth-child(even) img{transform:none}.botao{padding-inline:5px}}
-@media(min-width:951px){.fotos{grid-template-columns:repeat(3,1fr);row-gap:42px}.fotos a:nth-child(2),.fotos a:nth-child(5){translate:0 -24px}}
-.capa aside{position:absolute;right:5%;bottom:8%;width:19%;height:33%;pointer-events:none}
-.capa aside img{width:55%;height:100%;mask-image:none;transform:rotate(9deg);box-shadow:0 12px 32px #000b;border:4px solid #f9eccd;z-index:0}
-.capa aside img:first-child{left:0;top:-8%;transform:rotate(-10deg)}
-@media(max-width:950px){.capa aside{width:26%;height:22%}}
-@media(max-width:680px){.capa aside{width:29%;height:18%;top:14%;right:6%}.capa aside img{border-width:2px}}
 .wa-flutuante{position:fixed;z-index:10;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2px solid white;background:linear-gradient(150deg,#16aa56,#006633);box-shadow:0 4px #003b25,0 8px 20px #0008}
 .wa-flutuante:focus-visible{outline:4px solid #f2d977;outline-offset:4px}
 footer{padding-right:calc(92px + env(safe-area-inset-right,0px));min-height:96px}
@@ -68,3 +67,6 @@ html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .wa-flutuante{transition:transform .18s ease-out}
 .wa-flutuante:is(:hover,:focus-visible){transform:perspective(220px) translateY(-4px) rotateY(-16deg)}
 .wa-flutuante:active{transform:perspective(220px) rotateX(14deg) scale(.94);transition-duration:.08s}}
+
+@media(max-width:1150px){.mini,.legenda{margin-right:calc(76px - 5vw)}}
+@media(max-width:680px){.legenda{flex-wrap:wrap;font-size:13px}.cards a:after{right:48px}.cards a{padding-right:70px}}
