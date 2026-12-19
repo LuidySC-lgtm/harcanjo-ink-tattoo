@@ -433,3 +433,50 @@ html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .preconsulta-ajuda{font-size:14px}
 .preconsulta-ajuda a{color:#e8cb79}
 @media(max-width:520px){.pagina-preconsulta .marca{width:125px}.voltar-preconsulta{font-size:13px}}
+
+/* Cartão quadrado com a ilustração em primeiro plano. */
+.avaliacoes-google{padding:clamp(85px,9vw,145px) 6% clamp(38px,5vw,80px)}
+.avaliacoes-painel{
+  width:min(100%,560px);min-height:560px;aspect-ratio:auto;
+  margin:0 auto;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-end;gap:0;padding:200px 28px 30px;
+  border-radius:24px;box-shadow:inset 0 2px #c7ffbb30,inset 0 -3px #040805,
+    0 5px 0 #17452a,0 10px 0 #092516,0 16px 0 #050805,0 32px 50px #000a;
+}
+.avaliacoes-painel:after{inset:10px 4% auto auto;width:45%;height:42%;opacity:.15}
+.avaliacoes-painel .avaliacoes-arte,
+.avaliacoes-painel .avaliacoes-arte[data-festa="natal"]{
+  position:absolute;top:-95px;left:-75px;width:48%;height:48%;
+  margin:0;display:block;z-index:2;
+}
+.avaliacoes-painel .avaliacoes-arte[hidden]{display:none}
+.avaliacoes-painel .avaliacoes-arte:before{
+  inset:28% 8% 0 15%;background:#000;opacity:.65;filter:blur(16px);
+}
+.avaliacoes-painel .arte-figura{bottom:0}
+.avaliacoes-painel .avaliacoes-arte img{
+  filter:drop-shadow(14px 18px 9px #000c) drop-shadow(3px 4px 2px #0008);
+}
+.avaliacoes-conteudo{width:100%;text-align:center}
+.avaliacoes-google .avaliacoes-conteudo h2{font-size:clamp(26px,3vw,40px)}
+.festival-tempo{justify-content:center}
+.avaliacoes-google .ficha-google{display:block;width:fit-content;margin:26px auto 0}
+.avaliacoes-painel:has(.avaliacoes-arte[hidden]){padding:40px 28px;justify-content:center}
+@media(min-width:601px) and (max-width:800px){
+  .avaliacoes-painel .avaliacoes-arte,
+  .avaliacoes-painel .avaliacoes-arte[data-festa="natal"]{top:-70px;left:-32px}
+}
+@media(max-width:600px){
+  .avaliacoes-google{padding:70px 6% 38px}
+  .avaliacoes-painel{min-height:88vw;padding:75px 16px 20px;border-radius:19px}
+  .avaliacoes-painel .avaliacoes-arte,
+  .avaliacoes-painel .avaliacoes-arte[data-festa="natal"]{top:-75px;left:-15px;width:36%;height:36%}
+  .avaliacoes-painel:has(.avaliacoes-arte[data-festa="natal"]:not([hidden])){padding-top:75px}
+  .avaliacoes-painel:after{width:40%;height:32%;opacity:.12}
+  .avaliacoes-conteudo p{margin:4px 0 6px}
+  .festival-contagem{margin:6px 0 8px}
+  .festival-tempo span{padding:4px 7px}
+  .avaliacoes-link{font-size:14px;padding:9px 12px;gap:6px}
+  .avaliacoes-google .avaliacoes-conteudo h2{font-size:clamp(24px,6.5vw,34px)}
+  .avaliacoes-painel:has(.avaliacoes-arte[hidden]){padding:25px 16px}
+}
