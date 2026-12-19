@@ -259,3 +259,99 @@ header .marca img{position:absolute;left:0;top:0;width:100%;height:auto;transfor
  #abertura .abertura-fundo{object-position:40% center}
 }
 @media(prefers-reduced-motion:reduce){#abertura{display:none!important}}
+
+/* Volume, iluminação e traços de lápis. */
+header{height:clamp(98px,9.2vw,142px);background:linear-gradient(112deg,#101410,#080b09 65%,#11110c);box-shadow:0 8px 24px #000a,inset 0 -1px #a886424d}
+header .marca{width:clamp(175px,19vw,285px)}
+header .marca img{transform:translateY(-37%);filter:drop-shadow(0 2px 1px #080500) drop-shadow(0 7px 8px #000b) drop-shadow(0 12px 15px #0008)}
+.hero .hero-montagem{margin-top:15px;filter:drop-shadow(0 12px 13px #0009)}
+.hero .hero-montagem img{box-shadow:inset 0 0 18px #0009}
+em:after{inset:auto -5% -.09em;height:13px;background:none;clip-path:none;transform:rotate(-1.5deg);pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23e5c36b' stroke-linecap='round'%3E%3Cpath d='M3 12 Q76 5 151 8 T297 5' stroke-width='2.5' opacity='.92'/%3E%3Cpath d='M8 14 Q91 8 162 10 T285 7' stroke-width='1.2' opacity='.65'/%3E%3Cpath d='M17 10 Q100 6 174 8 T292 4' stroke-width='.8' opacity='.55'/%3E%3Cpath d='M37 15 Q103 9 145 11 M190 8 L270 7' stroke-width='.7' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat}
+.hero h1 em{filter:drop-shadow(0 3px 8px #0008)}
+.painel-volume{position:relative;border:1px solid #516446;box-shadow:inset 0 1px #e9d59d24,0 4px 0 #17291b,0 8px 0 #070b08,0 18px 32px #0008;transform:perspective(950px) rotateX(var(--giro-x,0deg)) rotateY(var(--giro-y,0deg));transform-style:preserve-3d}
+.cards a:first-child{box-shadow:inset 0 1px #a4f3bd66,0 4px 0 #075332,0 8px 0 #032a19,0 18px 30px #0008}
+.palco,.mapa{box-shadow:0 4px 0 #1b2b1b,0 9px 0 #050805,0 24px 42px #0009}
+.mini button{box-shadow:0 4px 0 #101b12,0 8px 15px #0008}
+.cta,.botao-contorno{box-shadow:inset 0 1px #ffffff24,0 4px 0 #082519,0 9px 18px #0008}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .painel-volume{transition:transform .2s ease-out,box-shadow .2s ease-out}
+ .painel-volume:hover{transform:perspective(950px) translateY(-4px) rotateX(var(--giro-x,0deg)) rotateY(var(--giro-y,0deg));box-shadow:inset 0 1px #e9d59d35,0 6px 0 #1b3020,0 11px 0 #070b08,0 25px 40px #000a}
+ .painel-volume:hover :is(strong,h3){transform:translateZ(12px)}
+}
+@media(max-width:940px) and (min-width:681px){header{height:104px}header .marca{width:clamp(175px,25vw,230px)}}
+@media(max-width:680px){header{height:78px}header .marca{width:145px}header .marca img{transform:translateY(-40%)}em:after{height:9px}}
+@media(prefers-reduced-motion:reduce){.painel-volume{transform:none!important}}
+
+/* Marca d'água da abertura e logo ampliada no topo. */
+#abertura .abertura-fundo{inset:auto;left:48%;top:50%;width:min(110vw,1550px);height:auto;max-width:none;object-fit:contain;transform:translate(-50%,-50%);opacity:.28;filter:brightness(.85) saturate(.8);pointer-events:none}
+#abertura:not([hidden]){background:radial-gradient(ellipse at 48% 50%,#102619,#080c09 65%,#040605)}
+.abertura-centro{z-index:2}
+header .marca{width:clamp(190px,21vw,310px)}
+header .marca img{transform:translateY(-32%)}
+@media(max-width:940px) and (min-width:681px){header .marca{width:clamp(185px,27.5vw,250px)}}
+@media(max-width:680px){header .marca{width:160px}#abertura .abertura-fundo{width:150vw;left:45%;opacity:.24}}
+@media(max-width:360px){header .marca{width:138px}}
+
+/* Ajuste da posição da logo no cabeçalho. */
+header .marca{left:-2%;width:clamp(195px,22vw,325px)}
+header .marca img{transform:translateY(-32%) rotate(-5deg);transform-origin:center}
+@media(max-width:940px) and (min-width:681px){header .marca{left:-1.5%;width:clamp(195px,29vw,265px)}}
+@media(max-width:680px){header .marca{left:-1%;width:168px}}
+@media(max-width:360px){header .marca{width:148px}}
+
+/* Contato flutuante. */
+.contatos-rapidos .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wa-flutuante{display:flex;align-items:center;justify-content:center;gap:9px;width:auto;height:auto;min-height:64px;padding:8px 18px 8px 10px;border-radius:999px;color:#fff;font:bold 15px/1.2 Arial,sans-serif;white-space:nowrap}
+.wa-flutuante svg{display:block;width:36px;height:36px;flex:none}
+.wa-flutuante:hover{color:#fff;background:linear-gradient(150deg,#19b661,#006633)}
+footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+@media(min-width:941px){header nav{gap:clamp(16px,2.4vw,38px);margin-right:clamp(0px,8vw,140px)}}
+@media(max-width:680px){
+ .contatos-rapidos .cards{grid-template-columns:1fr}
+ .wa-flutuante{min-height:54px;padding:6px 13px 6px 8px;gap:7px;font-size:13px}
+ .wa-flutuante svg{width:30px;height:30px}
+}
+
+.wa-flutuante{position:fixed;display:grid;place-items:center;width:70px;height:60px;min-height:0;padding:0;overflow:hidden;
+ border:1px solid #a2efbb;border-radius:24px;background:linear-gradient(155deg,#40d878 0%,#0a9b50 38%,#006536 85%);
+ box-shadow:inset 0 2px 2px #caffd780,inset 0 -3px 5px #00482599,0 5px 0 #004526,0 9px 0 #052414,0 14px 24px #0009}
+.wa-flutuante svg{position:relative;width:38px;height:38px;filter:drop-shadow(0 2px 1px #00502d) drop-shadow(0 4px 3px #003b25aa)}
+.wa-flutuante:after{content:'';position:absolute;top:-45%;bottom:-45%;left:-65%;width:35%;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#dcffe48a,transparent);transform:skewX(-22deg)}
+@media(prefers-reduced-motion:no-preference){
+ .wa-flutuante:after{animation:brilho-contato 4.8s ease-in-out infinite}
+ @keyframes brilho-contato{0%,62%{left:-65%}85%,100%{left:135%}}
+}
+@media(max-width:680px){.wa-flutuante{width:62px;height:54px;border-radius:20px}.wa-flutuante svg{width:33px;height:33px}}
+
+/* Caneta percorrendo o traço da abertura. */
+.abertura-centro{width:min(84vw,560px)}
+.logo-luz{position:relative;aspect-ratio:1536/886}
+.brilho-logo{position:absolute;inset:0;pointer-events:none;
+ -webkit-mask:url('logo-harcanjo.png') center/contain no-repeat;mask:url('logo-harcanjo.png') center/contain no-repeat;
+ background:linear-gradient(110deg,transparent 39%,#fff4cc00 44%,#fff1b84d 49%,#fff7df55 50%,#ffe5a52b 53%,transparent 60%);
+ background-size:220% 100%;background-position:calc(100% - var(--progresso,0%)) center;transition:background-position .1s linear}
+#abertura .barra{position:relative;overflow:visible;margin:58px auto 12px;border-radius:8px}
+#abertura .barra:before{border-radius:inherit}
+.caneta-tattoo{position:absolute;left:var(--progresso,0%);bottom:2px;width:51px;height:68px;transform:translateX(-30%);pointer-events:none;transition:left .1s linear;filter:drop-shadow(0 3px 3px #000b)}
+.caneta-tattoo svg{display:block;width:100%;height:100%;overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+ .caneta-tattoo svg{animation:vibracao-caneta .13s ease-in-out infinite alternate}
+ @keyframes vibracao-caneta{from{transform:translateY(0)}to{transform:translateY(1px)}}
+}
+@media(max-width:680px){.caneta-tattoo{width:42px;height:56px}#abertura .barra{margin-top:48px}}
+
+/* Tratamento visual da galeria. */
+.hero .hero-montagem img{filter:grayscale(.68) sepia(.05) contrast(1.06)}
+.palco{--foto-galeria:url('fotos/flor-grande.jpg');isolation:isolate}
+.palco:before{content:'';position:absolute;inset:-24px;z-index:-1;pointer-events:none;
+ background:linear-gradient(#07110bcc,#07110bdd),var(--foto-galeria) center/cover;filter:blur(16px) brightness(.7)}
+.palco img{position:relative;z-index:1}
+.sobre-foto{padding:0;overflow:hidden;min-height:0}
+.sobre-foto img{width:100%;max-width:none;height:clamp(260px,30vw,500px);object-fit:cover;object-position:65% 35%;filter:none}
+.mini{grid-template-columns:repeat(10,minmax(0,1fr))}
+.mini img{height:clamp(58px,7vw,125px)}
+@media(max-width:940px){.mini{grid-template-columns:repeat(5,minmax(0,1fr))}.mini img{height:clamp(58px,13vw,125px)}}
+@media(max-width:680px){.mini{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.mini img{height:17vw}.sobre-foto img{height:300px}}

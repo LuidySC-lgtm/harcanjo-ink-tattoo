@@ -2,11 +2,18 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harcanjo Ink Tattoo | Tatuagem em Joinville, SC</title>
 <meta name="description" content="Fine Line, Blackwork e Trash Polka em Joinville. Veja tatuagens, flashes e coberturas e converse com a Harcanjo Ink Tattoo.">
-<link rel="stylesheet" href="estilo.css?v=dourado31"></head>
+<link rel="stylesheet" href="estilo.css?v=fotos39"></head>
 <body id="inicio">
 <div id="abertura" hidden aria-hidden="true">
-<img class="abertura-fundo" src="obra1.jpg" alt="" fetchpriority="high">
-<div class="abertura-centro"><img class="abertura-logo" src="logo-harcanjo.png" width="1536" height="886" alt="" fetchpriority="high"><div class="barra"></div><div class="progresso-texto">Carregando <span>0%</span></div></div>
+<img class="abertura-fundo" src="logo-harcanjo.png" alt="" fetchpriority="high">
+<div class="abertura-centro"><div class="logo-luz"><img class="abertura-logo" src="logo-harcanjo.png" width="1536" height="886" alt="" fetchpriority="high"><span class="brilho-logo"></span></div>
+<div class="barra"><span class="caneta-tattoo"><svg viewBox="0 0 60 80" aria-hidden="true">
+<defs><linearGradient id="metal-caneta" x1="0" x2="1"><stop stop-color="#70501e"/><stop offset=".32" stop-color="#f7de8a"/><stop offset=".62" stop-color="#ad8133"/><stop offset="1" stop-color="#513813"/></linearGradient></defs>
+<g transform="rotate(20 30 42)" stroke="#38280f" stroke-width="1.2" stroke-linejoin="round">
+<rect x="23" y="3" width="14" height="8" rx="3" fill="#0b6840"/><rect x="19" y="9" width="22" height="32" rx="8" fill="url(#metal-caneta)"/>
+<path d="M22 15h16M22 19h16M22 23h16" stroke="#786025"/><rect x="18" y="37" width="24" height="21" rx="5" fill="#087442"/>
+<path d="M20 42h20M20 46h20M20 50h20M21 54h18" stroke="#69d59a"/><path d="M22 58h16l-6 10h-4z" fill="url(#metal-caneta)"/><path d="M30 68v10" stroke="#f4d581" stroke-width="1.5"/>
+</g></svg></span></div><div class="progresso-texto">Carregando <span>0%</span></div></div>
 </div>
 <script>
 (()=>{
@@ -17,7 +24,7 @@
  const finish=()=>{cancelAnimationFrame(quadro);layer.remove()};
  const animar=agora=>{
    if(!layer.isConnected)return;
-   const tempo=agora-inicio,percentual=carregou&&tempo>=1000?100:Math.min(92,Math.round(92*(1-Math.exp(-tempo/460))));
+   const tempo=agora-inicio,percentual=carregou&&tempo>=1450?100:Math.min(92,Math.round(92*(1-Math.exp(-tempo/680))));
    layer.style.setProperty('--progresso',percentual+'%');valor.textContent=percentual+'%';
    if(percentual===100||tempo>=2400){layer.classList.add('pronta');setTimeout(finish,280);return}
    quadro=requestAnimationFrame(animar);
@@ -35,31 +42,30 @@
 </script>
 <header><a class="marca" href="#inicio" aria-label="Harcanjo Ink Tattoo — Início"><img src="logo-harcanjo.png" width="1536" height="886" alt="Harcanjo Ink Tattoo"></a>
 <nav id="menu"><a href="#portfolio">Galeria</a><a href="#sobre">Estúdio</a><a href="#estudio">Processo</a><a href="#cuidados">Cuidados</a><a href="#localizacao">Localização</a></nav>
-<a class="cta" href="https://wa.me/message/HXRT2GVNMSYNC1">WhatsApp ↗</a><button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
+<button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>
 <section class="hero" aria-label="Destaques do estúdio">
-<div class="faixa hero-montagem" aria-hidden="true"><img class="hero-foto" src="obra1.jpg" alt="" fetchpriority="high"><img src="obra0.jpg" alt=""><img src="flor.jpg" alt=""><img src="obra3.jpg" alt=""><img src="obra2.jpg" alt=""><img src="caveira.jpg" alt=""></div>
+<div class="faixa hero-montagem" aria-hidden="true"><img class="hero-foto" fetchpriority="high" src="fotos/flor-grande.jpg" alt=""><img src="fotos/manga.jpg" alt=""><img src="fotos/rosa-cruz.jpg" alt=""><img src="fotos/ancora.jpg" alt=""><img src="fotos/obra1.jpg" alt=""><img src="fotos/caveira.jpg" alt=""></div>
 <div class="hero-conteudo"><h1>Da ideia <em>à pele.</em></h1><p class="sobretitulo">Harcanjo Ink Tattoo · Joinville, SC · Mais de 12 anos de experiência</p></div>
 <div class="hero-controle"><span id="hero-contagem" aria-live="polite">01 / 06</span><button id="hero-anterior" aria-label="Destaque anterior">‹</button><button id="hero-proximo" aria-label="Próximo destaque">›</button></div>
 </section>
 <section class="contatos-rapidos" aria-label="Contatos do estúdio"><h2><em>Entre em contato</em></h2><div class="cards">
-<a href="https://wa.me/message/HXRT2GVNMSYNC1"><strong>WhatsApp ↗</strong>Converse sobre sua tattoo</a>
 <a href="https://www.instagram.com/harcanjoink_tattoo/"><strong>Instagram ↗</strong>Acompanhe nosso trabalho</a>
 <a href="#localizacao"><strong>Localização ↓</strong>Encontre o estúdio</a></div>
 <div class="selos"><span>Joinville, SC</span><span>Mais de 12 anos de experiência</span><span>Projetos autorais</span></div></section>
 <section id="portfolio" aria-label="Galeria de tatuagens"><em>Galeria</em><h2>Trabalhos na pele</h2>
 <div class="linha">Fine Line &nbsp; ✦ &nbsp; Blackwork &nbsp; ✦ &nbsp; Trash Polka</div>
 <div class="palco" tabindex="0" role="group" aria-label="Use as setas para navegar entre as fotos">
-<button aria-label="Foto anterior">←</button><img alt="Caveira e rosas" src="obra1.jpg" draggable="false"><button aria-label="Próxima foto">→</button></div>
-<div class="mini"><button aria-label="Ver Caveira e rosas" aria-pressed="true" data-link="https://www.instagram.com/harcanjoink_tattoo/p/DZaxrCJgXI_/"><img alt="" src="obra1.jpg"></button><button aria-label="Ver Rosa dos ventos" aria-pressed="false" data-link="https://www.instagram.com/harcanjoink_tattoo/p/DgwLN7nFuou/"><img alt="" src="obra0.jpg"></button><button aria-label="Ver Pétalas em tinta preta" aria-pressed="false" data-link="https://www.instagram.com/harcanjoink_tattoo/reel/DfLcdV8A22i/"><img alt="" src="flor.jpg"></button><button aria-label="Ver Âncora e bússola" aria-pressed="false" data-link="https://www.instagram.com/harcanjoink_tattoo/p/DbOJEn5gAZh/"><img alt="" src="obra3.jpg"></button><button aria-label="Ver Flores em vermelho" aria-pressed="false" data-link="https://www.instagram.com/harcanjoink_tattoo/p/DZ_tvRNFlqN/"><img alt="" src="obra2.jpg"></button><button aria-label="Ver Caveira sombreada" aria-pressed="false" data-link="https://www.instagram.com/harcanjoink_tattoo/"><img alt="" src="caveira.jpg"></button></div>
-<div class="legenda sr-only" aria-live="polite" aria-atomic="true"><span>01 / 06 · Caveira e rosas</span></div></section>
+<button aria-label="Foto anterior">←</button><img alt="Flor com teia" src="fotos/flor-grande.jpg" draggable="false"><button aria-label="Próxima foto">→</button></div>
+<div class="mini"><button aria-label="Ver Flor com teia" aria-pressed="true"><img loading="lazy" src="fotos/flor-grande.jpg" alt=""></button><button aria-label="Ver Manga de inspiração egípcia" aria-pressed="false"><img loading="lazy" src="fotos/manga.jpg" alt=""></button><button aria-label="Ver Rosa e cruz" aria-pressed="false"><img loading="lazy" src="fotos/rosa-cruz.jpg" alt=""></button><button aria-label="Ver Âncora e bússola" aria-pressed="false"><img loading="lazy" src="fotos/ancora.jpg" alt=""></button><button aria-label="Ver Caveira e rosas" aria-pressed="false"><img loading="lazy" src="fotos/obra1.jpg" alt=""></button><button aria-label="Ver Manga de caveiras" aria-pressed="false"><img loading="lazy" src="fotos/caveira.jpg" alt=""></button><button aria-label="Ver Flor em preto e cinza" aria-pressed="false"><img loading="lazy" src="fotos/flor.jpg" alt=""></button><button aria-label="Ver Rosa dos ventos" aria-pressed="false"><img loading="lazy" src="fotos/obra0.jpg" alt=""></button><button aria-label="Ver Escrita e flores" aria-pressed="false"><img loading="lazy" src="fotos/obra2.jpg" alt=""></button><button aria-label="Ver Escrita nas costas" aria-pressed="false"><img loading="lazy" src="fotos/escrita.jpg" alt=""></button></div>
+<div class="legenda sr-only" aria-live="polite" aria-atomic="true"><span>01 / 10 · Flor com teia</span></div></section>
 <section id="estudio"><em>O processo</em><h2>Do primeiro traço<br> à cicatrização</h2>
-<div class="etapas"><article><img loading="lazy" src="obra0.jpg" alt="Rosa dos ventos"><h3>01. O projeto</h3><p>Traga uma referência ou descreva a ideia. Se for cobrir uma tattoo, mande também uma foto em luz natural.</p><a href="https://www.instagram.com/stories/highlights/17959085426941625/">Coberturas ↗</a></article>
-<article><img loading="lazy" src="flor.jpg" alt="Detalhe das pétalas"><h3>02. A sessão</h3><p>Antes de começar, confira o tamanho e a posição do desenho no corpo. Esse é o momento de pedir ajustes.</p><a href="https://www.instagram.com/stories/highlights/17946821192869829/">Sessões ↗</a></article>
-<article id="cuidados"><img loading="lazy" src="obra2.jpg" alt="Flores e borboleta"><h3>03. Os cuidados</h3><p>Siga as orientações recebidas no fim da sessão. Se tiver dúvidas sobre os cuidados em casa, fale com o estúdio.</p><a href="https://www.instagram.com/stories/highlights/17850401520155414/">Cicatrizações ↗</a></article></div></section>
+<div class="etapas"><article><img loading="lazy" src="fotos/obra0.jpg" alt="Rosa dos ventos"><h3>01. O projeto</h3><p>Traga uma referência ou descreva a ideia. Se for cobrir uma tattoo, mande também uma foto em luz natural.</p><a href="https://www.instagram.com/stories/highlights/17959085426941625/">Coberturas ↗</a></article>
+<article><img loading="lazy" src="fotos/flor.jpg" alt="Detalhe das pétalas"><h3>02. A sessão</h3><p>Antes de começar, confira o tamanho e a posição do desenho no corpo. Esse é o momento de pedir ajustes.</p><a href="https://www.instagram.com/stories/highlights/17946821192869829/">Sessões ↗</a></article>
+<article id="cuidados"><img loading="lazy" src="fotos/obra2.jpg" alt="Flores e borboleta"><h3>03. Os cuidados</h3><p>Siga as orientações recebidas no fim da sessão. Se tiver dúvidas sobre os cuidados em casa, fale com o estúdio.</p><a href="https://www.instagram.com/stories/highlights/17850401520155414/">Cicatrizações ↗</a></article></div></section>
 <section id="estilos" class="estilos"><em>Estilos</em><h2>Traços e técnicas</h2>
 <div class="lista-estilos"><article><span>01</span><h3>Fine Line</h3><p>Linhas delicadas e detalhes finos.</p></article><article><span>02</span><h3>Blackwork</h3><p>Contraste e presença do preto.</p></article><article><span>03</span><h3>Trash Polka</h3><p>Composição expressiva e contrastes marcantes.</p></article></div></section>
-<section class="sobre" id="sobre"><div class="sobre-logo"><img loading="lazy" src="logo-harcanjo.png" alt="Harcanjo Ink Tattoo"></div><div><em>O estúdio</em><h2>Harcanjo Ink Tattoo</h2><p>Em Joinville, com mais de 12 anos de experiência em tatuagem e projetos de cobertura.</p><a class="botao-contorno" href="https://www.instagram.com/harcanjoink_tattoo/">Ver Instagram ↗</a></div></section>
+<section class="sobre" id="sobre"><div class="sobre-logo sobre-foto"><img loading="lazy" src="fotos/sessao.jpg" alt="Artista durante uma sessão de tatuagem"></div><div><em>O estúdio</em><h2>Harcanjo Ink Tattoo</h2><p>Em Joinville, com mais de 12 anos de experiência em tatuagem e projetos de cobertura.</p><a class="botao-contorno" href="https://www.instagram.com/harcanjoink_tattoo/">Ver Instagram ↗</a></div></section>
 <section class="duvidas"><em>Orientações</em><h2>Antes e depois da sessão</h2>
 <details><summary>O que enviar para um projeto?</summary><p>Envie sua ideia, referências, região do corpo e tamanho aproximado pelo WhatsApp.</p></details>
 <details><summary>Como conversar sobre uma cobertura?</summary><p>Envie uma foto da tattoo atual em luz natural e conte o que deseja mudar.</p></details>
@@ -67,12 +73,12 @@
 <section id="localizacao"><em>Localização</em><h2>Visite o estúdio</h2><p>Harcanjo Ink Tattoo · Paranaguamirim, Joinville, SC</p>
 <div class="mapa"><iframe title="Mapa da região do estúdio em Joinville" src="https://www.openstreetmap.org/export/embed.html?bbox=-48.803%2C-26.349%2C-48.780%2C-26.335&amp;layer=mapnik&amp;marker=-26.3419524%2C-48.7914667" loading="lazy" allowfullscreen></iframe></div>
 <a class="botao-contorno" href="https://www.google.com/maps/dir/?api=1&amp;destination=Harcanjo%20Ink%20Tattoo%2C%20Joinville%2C%20SC">Como chegar ↗</a></section>
-<section id="contato"><em>Orçamento</em><h2>O que você quer tatuar?</h2><p>Envie sua ideia, o local no corpo e o tamanho em centímetros pelo WhatsApp.</p>
-<a class="cta" href="https://wa.me/message/HXRT2GVNMSYNC1">Pedir orçamento no WhatsApp ↗</a> <a href="https://ig.me/m/harcanjoink_tattoo">Instagram Direct ↗</a></section></main>
-<footer><a class="marca" href="#inicio"><img src="logo-harcanjo.png" alt="Harcanjo Ink Tattoo"></a><a href="https://www.instagram.com/harcanjoink_tattoo/">Instagram ↗</a> <a href="https://wa.me/message/HXRT2GVNMSYNC1">WhatsApp ↗</a> <a href="#localizacao">Localização</a></footer>
+<section id="contato"><em>Orçamento</em><h2>O que você quer tatuar?</h2><p>Para enviar sua ideia, o local no corpo e o tamanho em centímetros, toque no ícone do WhatsApp.</p>
+<a href="https://ig.me/m/harcanjoink_tattoo">Instagram Direct ↗</a></section></main>
+<footer><a class="marca" href="#inicio"><img src="logo-harcanjo.png" alt="Harcanjo Ink Tattoo"></a><a href="https://www.instagram.com/harcanjoink_tattoo/">Instagram ↗</a> <a href="#localizacao">Localização</a></footer>
 <script>
 const menu=document.querySelector('nav'),toggle=document.querySelector('#abrir');
-const destaques=['obra1.jpg','obra0.jpg','flor.jpg','obra3.jpg','obra2.jpg','caveira.jpg'];
+const destaques=["fotos/flor-grande.jpg","fotos/manga.jpg","fotos/rosa-cruz.jpg","fotos/ancora.jpg","fotos/obra1.jpg","fotos/caveira.jpg"];
 let destaque=0;
 function trocarDestaque(n){destaque=(n+destaques.length)%destaques.length;document.querySelectorAll('.hero-montagem img').forEach((img,i)=>img.src=destaques[(destaque+i)%destaques.length]);document.querySelector('#hero-contagem').textContent=String(destaque+1).padStart(2,'0')+' / 06'}
 document.querySelector('#hero-anterior').onclick=()=>trocarDestaque(destaque-1);
@@ -90,7 +96,8 @@ function show(n){
  const tab=tabs[index],title=tab.getAttribute('aria-label').slice(4);
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
  pic.src=tab.firstElementChild.src;pic.alt=title;
- gal.querySelector('span').textContent='0'+(index+1)+' / 06 · '+title;
+ gal.querySelector('.legenda span').textContent=String(index+1).padStart(2,'0')+' / '+String(tabs.length).padStart(2,'0')+' · '+title;
+ pic.parentElement.style.setProperty('--foto-galeria',`url('${tab.firstElementChild.src}')`);
 }
 tabs.forEach((b,i)=>b.onclick=()=>show(i));
 stage.firstElementChild.onclick=()=>show(index-1);
@@ -99,10 +106,20 @@ gal.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefaul
 stage.onpointerdown=e=>{if(e.target.tagName!=='BUTTON'){start=e.clientX;stage.setPointerCapture(e.pointerId)}};
 stage.onpointercancel=()=>start=undefined;
 stage.onpointerup=e=>{if(start===undefined)return;let delta=e.clientX-start;start=undefined;if(Math.abs(delta)>40)show(index+(delta<0?1:-1))};
-</script><a class="wa-flutuante" href="https://wa.me/message/HXRT2GVNMSYNC1" aria-label="Falar com a Harcanjo pelo WhatsApp">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="white">
-<path fill="none" stroke="white" stroke-width="2.2" d="M4.6 23A13 13 0 1 1 10 27.5L3 29Z"/>
-<path d="M11 9q-5 3 1 10t11 3l.5-2-5-2-1.7 2q-4-2-5-5l2-2-2-4Z"/>
+const movimento=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+document.querySelectorAll('.cards a,.etapas article,.lista-estilos article,.sobre-logo').forEach(painel=>{
+ painel.classList.add('painel-volume');
+ painel.addEventListener('pointermove',e=>{
+  if(!movimento.matches||e.pointerType!=='mouse')return;
+  const r=painel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  painel.style.setProperty('--giro-x',(-y*7)+'deg');painel.style.setProperty('--giro-y',(x*7)+'deg');
+ });
+ painel.addEventListener('pointerleave',()=>{painel.style.removeProperty('--giro-x');painel.style.removeProperty('--giro-y')});
+});
+</script><a class="wa-flutuante" href="https://wa.me/message/HXRT2GVNMSYNC1" aria-label="Entrar em contato pelo WhatsApp">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.884-.789-1.48-1.763-1.653-2.06-.173-.298-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.077 4.487.709.306 1.262.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.695.247-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
+<path d="M12.05 2a9.86 9.86 0 0 0-8.5 14.86L2.15 22l5.27-1.38A9.9 9.9 0 1 0 12.05 2zm0 18.1a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.13.82.84-3.05-.2-.32a8.15 8.15 0 1 1 6.95 3.87z"/>
 </svg></a>
 </body></html>
 
