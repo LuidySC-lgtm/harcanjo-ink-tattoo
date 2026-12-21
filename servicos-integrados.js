@@ -10,14 +10,12 @@
   const routes = {
     cadastro: '/htgestao/cadastro',
     sorteio: '/sorteio',
-    presente: '/vale-presente',
-    resgate: '/resgatar-voucher'
+    presente: '/vale-presente'
   };
   const labels = {
     cadastro: 'Pré-consulta',
     sorteio: 'Participar do sorteio',
-    presente: 'Vale-presente',
-    resgate: 'Resgatar voucher'
+    presente: 'Vale-presente'
   };
   function open(kind, trigger) {
     if (!routes[kind]) return;

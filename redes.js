@@ -38,7 +38,16 @@
     const play=document.createElement('span'); play.className='video-play'; play.setAttribute('aria-hidden','true');
     play.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 4v16l13-8z"/></svg>';
     capa.append(img,play);
-    if(item.destaque) { const selo=document.createElement("span"); selo.className="video-destaque"; selo.textContent="Em destaque"; capa.append(selo); }
+    if(item.destaque) {
+      const selo=document.createElement('button');
+      selo.type='button'; selo.className='video-destaque';
+      selo.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.1 6.7 1-4.9 4.7 1.2 6.7-6-3.2-6 3.2 1.2-6.7L2.3 9.1l6.7-1z"/></svg><span>Em destaque</span>';
+      selo.setAttribute('aria-label','Selecionar vídeo em destaque: '+item.titulo);
+      selo.setAttribute('aria-pressed','false');
+      if(copia) selo.tabIndex=-1;
+      selo.onclick=()=>irPara(indice,true);
+      cartao.append(selo);
+    }
     capa.onclick=()=>abrir(item,capa);
     const info=document.createElement('div'); info.className='video-info';
     const titulo=document.createElement('h4'); titulo.textContent=item.titulo;
@@ -84,7 +93,10 @@
     atual=Number(proximo.dataset.indice);
     const posicao=document.querySelector(".video-posicao"); const texto=(atual+1)+" / "+dados.length;
     if(posicao.textContent!==texto) posicao.textContent=texto;
-    slides.forEach(el=>el.classList.toggle('is-active',el===proximo));
+    slides.forEach(el=>{
+      el.classList.toggle('is-active',el===proximo);
+      el.querySelector('.video-destaque')?.setAttribute('aria-pressed',String(Number(el.dataset.indice)===atual));
+    });
     dots.forEach((b,i)=>b.setAttribute('aria-current',String(i===atual)));
   }
   function aoRolar() {
