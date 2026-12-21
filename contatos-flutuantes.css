@@ -1,0 +1,32 @@
+/* Botões flutuantes com o mesmo diâmetro. */
+:root { --flutuante-tamanho:60px; --flutuante-direita:19px; --flutuante-base:16px; --flutuante-intervalo:12px; }
+.wa-flutuante {
+  position:fixed; right:calc(var(--flutuante-direita) + env(safe-area-inset-right,0px));
+  bottom:calc(var(--flutuante-base) + env(safe-area-inset-bottom,0px));
+  width:var(--flutuante-tamanho); height:var(--flutuante-tamanho); min-height:0;
+  padding:0; border-radius:50%; display:grid; place-items:center;
+}
+.wa-flutuante svg { width:32px; height:32px; }
+.stories-flutuante {
+  right:calc(var(--flutuante-direita) + env(safe-area-inset-right,0px));
+  bottom:calc(var(--flutuante-base) + var(--flutuante-tamanho) + var(--flutuante-intervalo) + env(safe-area-inset-bottom,0px));
+  width:var(--flutuante-tamanho); height:var(--flutuante-tamanho);
+  padding:3px; border:1px solid #68716d;
+  background:linear-gradient(145deg,#606963,#262d29);
+  box-shadow:0 3px 0 #252b27,0 8px 20px #0006;
+}
+.stories-anel-flutuante { border:1px solid #a0a6a2; background:#333a35; }
+.stories-foto { filter:grayscale(1); }
+.stories-flutuante.tem-stories {
+  border-color:#e987b0;
+  background:linear-gradient(145deg,#833ab4,#c13584 38%,#e1306c 60%,#f77737 82%,#ffdc80);
+  box-shadow:0 3px 0 #652343,0 8px 20px #0008;
+}
+.stories-flutuante.tem-stories .stories-anel-flutuante { border:2px solid #fff; }
+.stories-flutuante.tem-stories .stories-foto { filter:none; }
+.stories-flutuante.tem-foto .stories-icone { visibility:hidden; }
+.stories-flutuante:focus-visible,.wa-flutuante:focus-visible { outline:3px solid var(--tema-vivo); outline-offset:4px; }
+@media(max-width:680px) {
+  :root { --flutuante-tamanho:54px; --flutuante-direita:18px; }
+  .wa-flutuante svg { width:29px; height:29px; }
+}

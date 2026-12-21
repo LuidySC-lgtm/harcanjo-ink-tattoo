@@ -75,9 +75,9 @@ jobs:
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
-  sincronizar-galeria-legacy:
+  sincronizar-instagram-legacy:
     needs: verificar
-    if: needs.verificar.outputs.modo == 'legacy' && needs.verificar.outputs.configurado == 'true'
+    if: needs.verificar.outputs.modo == 'legacy'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -87,9 +87,17 @@ jobs:
         with:
           ref: main
       - uses: actions/setup-python@v5
+        if: needs.verificar.outputs.configurado == 'true'
         with:
           python-version: '3.12'
+      - name: Atualizar foto e Stories do perfil
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
+        run: node scripts/sincronizar-perfil-legacy.mjs
       - name: Relacionar fotos da galeria
+        if: needs.verificar.outputs.configurado == 'true'
+        continue-on-error: true
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
@@ -100,10 +108,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- instagram-fotos.json; then exit 0; fi
+          git add -- instagram-perfil-publico.jpg instagram-status.json instagram-fotos.json
+          for arquivo in instagram-perfil.jpg instagram-perfil.png instagram-perfil.webp; do
+            if [ -f "$arquivo" ]; then git add -- "$arquivo"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add instagram-fotos.json
-          git commit -m "Atualizar links da galeria do Instagram"
+          git commit -m "Atualizar perfil e galeria do Instagram"
           git push origin HEAD:main
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
