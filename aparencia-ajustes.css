@@ -14,17 +14,26 @@
 :root[data-aparencia] .avaliacoes-google .festival-tempo b { color:var(--tema-texto); }
 :root[data-aparencia] .avaliacoes-google .festival-tempo small { color:var(--tema-suave); }
 
-:root[data-aparencia] #cuidados .processo-guia-link {
+/* Os três controles do processo compartilham o mesmo visual. */
+.etapas article { display:flex; flex-direction:column; }
+.etapas article > .processo-info,
+.etapas article > .processo-guia-link { margin: auto 18px 0; }
+:root[data-aparencia] #estudio .etapas article :is(.processo-info summary,.processo-guia-link) {
   display:inline-flex; align-items:center; justify-content:center;
-  min-height:44px; padding:10px 15px;
-  border:1px solid var(--controle-borda); border-radius:12px;
-  background:linear-gradient(155deg,var(--controle-inicio),var(--controle-fim));
-  color:var(--controle-ink)!important; text-decoration:none;
-  box-shadow:inset 0 1px #ffffff40,0 3px var(--controle-sombra),0 8px 15px #0003;
+  width:fit-content; max-width:100%; min-height:44px; padding:10px 15px;
+  border:1px solid var(--borda-ativa); border-radius:12px;
+  background:var(--superficie-elevada); color:var(--tema-texto)!important;
+  font:700 15px/1.4 var(--fonte-interface); text-decoration:none;
+  box-shadow:inset 0 1px #ffffff25,var(--sombra-painel); cursor:pointer;
 }
-:root[data-aparencia] #cuidados .processo-guia-link:is(:hover,:focus-visible) {
+:root[data-aparencia] #estudio .etapas article :is(.processo-info summary,.processo-guia-link):is(:hover,:focus-visible) {
   border-color:var(--tema-vivo); outline-color:var(--tema-vivo);
 }
+:root[data-aparencia] #estudio .etapas article .processo-info[open] summary {
+  border-color:var(--tema-vivo); box-shadow:inset 0 1px #ffffff25,0 2px var(--tema-borda);
+}
+.etapas article > .processo-guia-link { align-self:flex-start; }
+
 header #abrir-aparencia {
   width:44px; height:44px; min-height:44px; padding:0; border-radius:12px;
   color:var(--tema-ouro); background:var(--tema-superficie);
