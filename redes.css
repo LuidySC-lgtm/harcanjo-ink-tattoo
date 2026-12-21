@@ -93,3 +93,36 @@ header .marca img { transform-origin:45% 55%; }
   .video-navegar { width:36px; height:36px; font-size:27px; top:42%; }
   .video-voltar { left:-3px; } .video-avancar { right:-3px; }
 }
+
+/* Redes junto à galeria e vídeos em formato compacto */
+.portfolio-topo {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  flex-wrap:wrap; gap:18px 24px;
+}
+.portfolio-topo em { font-size:clamp(30px,3.4vw,66px); }
+.portfolio-topo .redes-links { width:auto; gap:14px; }
+.portfolio-topo .redes-link {
+  min-width:160px; min-height:56px; padding:13px 20px;
+  font-size:17px; border-radius:14px;
+}
+.portfolio-topo .redes-link svg { width:25px; height:25px; }
+#redes { padding:clamp(30px,4vw,64px) 6%; }
+.redes-topo-compacto h2 { font-size:clamp(28px,3.3vw,48px); margin:6px 0 0; }
+.redes-topo-compacto .redes-selo { color:#e4c477; font:700 12px/1.4 "Segoe UI",system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+.videos-cabecalho { margin:10px 0 0; }
+.videos-grade { --largura-slide:clamp(155px,16vw,220px); gap:clamp(12px,1.6vw,22px); padding-top:14px; padding-bottom:18px; }
+.video-cartao { border-radius:17px; }
+.video-capa { aspect-ratio:4/4.5; }
+.video-play { width:42px; height:42px; }
+.video-play svg { width:18px; height:18px; }
+.video-info { padding:11px 12px; }
+.video-info h4 { font:700 clamp(15px,1.2vw,19px)/1.25 Georgia,serif; margin:0 0 5px; }
+.video-views { margin:0; font-size:12px; }
+@media(max-width:680px) {
+  .portfolio-topo { display:block; }
+  .portfolio-topo .redes-links { width:100%; margin:18px 0 0; gap:10px; }
+  .portfolio-topo .redes-link { min-width:0; min-height:52px; padding:10px 8px; font-size:16px; }
+  #redes { padding:28px 5%; }
+  .videos-grade { --largura-slide:clamp(150px,52vw,210px); gap:12px; }
+  .video-cartao { border-radius:15px; }
+}

@@ -42,12 +42,10 @@
     capa.onclick=()=>abrir(item,capa);
     const info=document.createElement('div'); info.className='video-info';
     const titulo=document.createElement('h4'); titulo.textContent=item.titulo;
-    const externo=document.createElement('a'); externo.className='social-tiktok'; externo.href=url(item.id);
-    externo.target='_blank'; externo.rel='noopener noreferrer'; externo.append(marcaTikTok(),'TikTok');
-    if(copia) { capa.tabIndex=-1; externo.tabIndex=-1; }
+    if(copia) capa.tabIndex=-1;
     info.append(titulo);
     if(Number.isFinite(item.views)) { const views=document.createElement("p"); views.className="video-views"; views.textContent=item.views.toLocaleString("pt-BR")+" visualizações"; info.append(views); }
-    info.append(externo); cartao.append(capa,info);
+    cartao.append(capa,info);
     grade.append(cartao); slides.push(cartao);
   }
   criarSlide(dados[dados.length-1],dados.length-1,true);
