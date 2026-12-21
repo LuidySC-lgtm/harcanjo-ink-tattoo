@@ -1,0 +1,57 @@
+name: Publicar site com Stories
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,37 * * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-stories
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      configurado: ${{ steps.config.outputs.configurado }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: config
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          if [ -n "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            echo "configurado=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configurado=false" >> "$GITHUB_OUTPUT"
+            echo "Integração Instagram ainda não configurada."
+          fi
+      - uses: actions/configure-pages@v5
+        if: steps.config.outputs.configurado == 'true'
+      - name: Preparar site e consultar Stories
+        if: steps.config.outputs.configurado == 'true'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+          node scripts/buscar-stories.mjs _site/stories.json
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.config.outputs.configurado == 'true'
+        with:
+          path: _site
+  deploy:
+    needs: build
+    if: needs.build.outputs.configurado == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
