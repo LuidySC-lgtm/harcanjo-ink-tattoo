@@ -1,0 +1,24 @@
+/* Ações da galeria seguem a aparência escolhida. */
+#portfolio .galeria-instagram-link[hidden] { display:none !important; }
+#portfolio .galeria-instagram-link {
+  display:flex; width:fit-content; min-height:46px; margin:18px auto 8px;
+  padding:10px 18px; border-radius:12px; color:#fff;
+  font:700 15px/1.3 system-ui,sans-serif; text-decoration:none;
+}
+#portfolio .galeria-instagram-link svg { width:21px; height:21px; }
+#portfolio .galeria-instagram-link:focus-visible { outline:3px solid var(--tema-vivo); outline-offset:4px; }
+#video-dialogo {
+  color:var(--tema-texto); background:linear-gradient(145deg,var(--tema-superficie),var(--tema-fundo));
+  border-color:var(--tema-borda); box-shadow:0 18px 50px #0007;
+}
+#video-dialogo :is(#video-dialogo-titulo,.video-ajuda) { color:var(--tema-texto); }
+#video-dialogo :is(.video-seta,#video-fechar) {
+  color:#fff; border:1px solid var(--acao-borda);
+  background:linear-gradient(155deg,var(--acao-topo),var(--acao-base));
+  box-shadow:inset 0 1px #ffffff40,0 3px var(--acao-sombra),0 7px 12px #0004;
+}
+#video-dialogo :is(.video-seta,#video-fechar,.video-link):focus-visible {
+  outline:3px solid var(--tema-vivo); outline-offset:3px;
+}
+
+#portfolio .palco.tem-instagram img { cursor:pointer; }
