@@ -1,0 +1,59 @@
+#servicos.servicos-integrados {
+  margin: clamp(48px, 7vw, 112px) auto;
+  padding: 0 clamp(16px, 5.5vw, 88px);
+  max-width: 1600px;
+  color: var(--tema-texto);
+  scroll-margin-top: 130px;
+  box-sizing: border-box;
+}
+#servicos [hidden] { display: none !important; }
+#servicos .servicos-cabecalho { margin-bottom: 24px; }
+#servicos .servicos-cabecalho em { color: var(--tema-ouro); }
+#servicos .servicos-cabecalho h2 { margin: 6px 0; color: var(--tema-texto); }
+#servicos .servicos-cabecalho p, #servicos .servico-cartao span { color: var(--tema-suave); }
+#servicos .servicos-grade { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+#servicos .servico-cartao {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: center; gap: 6px; min-height: 112px; padding: 20px;
+  border: 1px solid var(--tema-borda); border-radius: 16px;
+  background: linear-gradient(135deg,var(--tema-superficie),var(--tema-fundo));
+  color: var(--tema-texto); text-align: left; text-decoration: none; font: inherit;
+  box-shadow: inset 0 1px #ffffff1c, 0 4px 0 var(--tema-borda), 0 12px 22px #0002;
+  cursor: pointer; box-sizing: border-box;
+}
+#servicos .servico-cartao::after { content: none; }
+#servicos .servico-cartao strong { color: var(--tema-ouro); font-size: 1.15rem; margin: 0; }
+#servicos .servico-cartao span { font-size: .94rem; }
+#servicos .servico-cartao:hover, #servicos .servico-cartao[aria-expanded=true] {
+  border-color: var(--tema-vivo);
+  box-shadow: inset 0 1px #ffffff22, 0 4px 0 var(--tema-cor), 0 12px 24px #0003;
+}
+#servicos .servico-cartao:focus-visible, #servicos-fechar:focus-visible {
+  outline: 3px solid var(--tema-vivo); outline-offset: 4px;
+}
+#servico-sorteio-arte { width: 100%; max-height: 180px; object-fit: cover; border-radius: 9px; }
+#servicos .servicos-formulario {
+  margin-top: 24px; border: 1px solid var(--tema-borda); border-radius: 18px;
+  background: var(--tema-superficie); overflow: hidden; scroll-margin-top: 130px;
+}
+#servicos .servicos-formulario-topo {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 18px; border-bottom: 1px solid var(--tema-borda);
+}
+#servicos .servicos-formulario-topo h3 { color: var(--tema-ouro); margin: 0; font-size: 1.15rem; }
+#servicos-fechar {
+  color: var(--tema-texto); background: var(--tema-fundo); border: 1px solid var(--tema-borda);
+  padding: 9px 14px; border-radius: 9px; cursor: pointer; font: inherit;
+}
+#servicos-frame { display: block; width: 100%; height: 720px; border: 0; }
+#servicos-status:empty { display: none; }
+#servicos-status { color: var(--tema-suave); font-size: .9rem; margin-top: 16px; }
+@media (max-width: 850px) {
+  #servicos .servicos-grade { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  #servicos.servicos-integrados { padding: 0 5%; scroll-margin-top: 90px; }
+  #servicos .servicos-grade { grid-template-columns: 1fr; gap: 12px; }
+  #servicos .servico-cartao { min-height: 84px; padding: 14px 16px; }
+  #servicos .servicos-formulario { scroll-margin-top: 90px; }
+}

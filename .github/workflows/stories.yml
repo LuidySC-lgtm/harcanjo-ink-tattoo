@@ -56,9 +56,54 @@ jobs:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
         run: node scripts/atualizar-instagram.mjs _site
+      - uses: actions/setup-python@v5
+        if: needs.verificar.outputs.configurado == 'true'
+        with:
+          python-version: '3.12'
+      - name: Relacionar fotos da galeria ao Instagram
+        if: needs.verificar.outputs.configurado == 'true'
+        continue-on-error: true
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
+        run: |
+          python -m pip install Pillow==11.3.0
+          python scripts/atualizar-links-galeria.py _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
+  sincronizar-galeria-legacy:
+    needs: verificar
+    if: needs.verificar.outputs.modo == 'legacy' && needs.verificar.outputs.configurado == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Relacionar fotos da galeria
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
+        run: |
+          python -m pip install Pillow==11.3.0
+          python scripts/atualizar-links-galeria.py .
+      - name: Publicar links alterados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- instagram-fotos.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add instagram-fotos.json
+          git commit -m "Atualizar links da galeria do Instagram"
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
