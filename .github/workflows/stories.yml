@@ -1,20 +1,23 @@
-name: Publicar site no GitHub Pages
+name: Atualizar Instagram e publicar site
 on:
   workflow_dispatch:
   push:
     branches: [main]
+  schedule:
+    - cron: '3,18,33,48 * * * *'
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages-site
+  group: pages-instagram
   cancel-in-progress: false
 jobs:
   verificar:
     runs-on: ubuntu-latest
     outputs:
       modo: ${{ steps.pages.outputs.modo }}
+      configurado: ${{ steps.config.outputs.configurado }}
     steps:
       - id: pages
         env:
@@ -22,9 +25,19 @@ jobs:
         run: |
           modo=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
           echo "modo=$modo" >> "$GITHUB_OUTPUT"
+      - id: config
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          if [ -n "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            echo "configurado=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configurado=false" >> "$GITHUB_OUTPUT"
+            echo "Configure INSTAGRAM_ACCESS_TOKEN para sincronizar a conta."
+          fi
   publicar:
     needs: verificar
-    if: needs.verificar.outputs.modo == 'workflow'
+    if: needs.verificar.outputs.modo == 'workflow' && (github.event_name != 'schedule' || needs.verificar.outputs.configurado == 'true')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -36,6 +49,13 @@ jobs:
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
+      - name: Atualizar foto e Stories
+        if: needs.verificar.outputs.configurado == 'true'
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
+        run: node scripts/atualizar-instagram.mjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
