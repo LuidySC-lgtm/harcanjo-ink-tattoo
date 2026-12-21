@@ -1,0 +1,89 @@
+/* Visualizador e controles seguem a paleta e a aparência. */
+:root {
+  --controle-inicio:var(--acao-topo);
+  --controle-fim:var(--acao-base);
+  --controle-ink:#fff;
+  --controle-borda:var(--acao-borda);
+  --controle-sombra:var(--acao-sombra);
+}
+:root[data-aparencia="claro"] {
+  --controle-inicio:color-mix(in srgb,var(--tema-cor) 17%,white);
+  --controle-fim:color-mix(in srgb,var(--tema-cor) 7%,white);
+  --controle-ink:var(--tema-texto);
+  --controle-borda:color-mix(in srgb,var(--tema-cor) 48%,var(--tema-borda));
+  --controle-sombra:var(--tema-borda);
+}
+#aparencia-dialogo fieldset:first-of-type .aparencia-opcoes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#aparencia-dialogo .aparencia-opcoes button {
+  color:var(--tema-texto); border-color:var(--tema-borda);
+  background:var(--tema-superficie);
+}
+#aparencia-dialogo .aparencia-opcoes button[aria-pressed="true"] {
+  background:color-mix(in srgb,var(--tema-cor) 18%,var(--tema-superficie));
+  border-color:var(--tema-vivo); box-shadow:inset 0 0 0 1px var(--tema-vivo);
+}
+#video-dialogo :is(.video-seta,#player-anterior,#player-proximo),
+#foto-dialogo .controle-tema, #servicos #servicos-fechar,
+#redes .video-navegar, #redes button.video-destaque,
+#portfolio .palco > button {
+  color:var(--controle-ink);
+  border:1px solid var(--controle-borda);
+  background:linear-gradient(155deg,var(--controle-inicio),var(--controle-fim));
+  box-shadow:inset 0 1px #ffffff40,0 3px var(--controle-sombra),0 8px 15px #0003;
+}
+#video-dialogo :is(#player-anterior,#player-proximo) { border-radius:12px; font-weight:700; }
+#video-dialogo :is(.video-seta,#player-anterior,#player-proximo):focus-visible,
+#foto-dialogo button:focus-visible, #foto-dialogo a:focus-visible,
+#portfolio .palco img:focus-visible {
+  outline:3px solid var(--tema-vivo); outline-offset:3px;
+}
+#portfolio .palco img[role="button"] { cursor:zoom-in; }
+#portfolio .palco img[role="button"]:focus-visible { outline-offset:-5px; }
+#foto-dialogo {
+  width:min(96vw,1200px); max-width:96vw; max-height:94dvh;
+  margin:auto; padding:clamp(12px,2.5vw,26px); overflow:auto;
+  border:1px solid var(--tema-borda); border-radius:20px;
+  background:linear-gradient(145deg,var(--tema-superficie),var(--tema-fundo));
+  color:var(--tema-texto); box-shadow:0 20px 60px #0006;
+}
+#foto-dialogo::backdrop { background:#050807cc; }
+.foto-dialogo-topo { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+#foto-dialogo-titulo { color:var(--tema-texto); font:700 clamp(18px,2.3vw,28px)/1.2 system-ui,sans-serif; }
+#foto-fechar { width:42px; height:42px; border-radius:50%; font-size:25px; flex:none; }
+.foto-dialogo-area {
+  display:grid; place-items:center; overflow:auto;
+  max-height:68dvh; min-height:100px; border-radius:12px;
+  background:var(--tema-fundo); border:1px solid var(--tema-borda);
+}
+#foto-dialogo-imagem {
+  display:block; width:auto; height:auto; max-width:100%; max-height:68dvh;
+  object-fit:contain;
+}
+.foto-dialogo-area.original { display:block; }
+.foto-dialogo-area.original #foto-dialogo-imagem { max-width:none; max-height:none; }
+.foto-dialogo-acoes { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:16px; }
+#foto-dialogo .controle-tema { font-weight:700; cursor:pointer; }
+#foto-dialogo .controle-tema:not(#foto-fechar) { padding:10px 15px; min-height:44px; border-radius:12px; }
+#foto-dialogo .foto-instagram-link[hidden] { display:none !important; }
+#foto-dialogo .foto-instagram-link { width:auto; min-height:44px; }
+#foto-dialogo .foto-instagram-link svg { width:21px; height:21px; }
+#foto-dialogo .foto-dialogo-posicao { color:var(--tema-suave); font:600 13px/1.4 system-ui,sans-serif; margin:10px 0 0; }
+@media(max-width:600px) {
+  #foto-dialogo { width:96vw; padding:12px; }
+  .foto-dialogo-acoes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #foto-dialogo :is(#foto-original,.foto-instagram-link) { grid-column:1/-1; width:100%; }
+}
+
+/* Ações do site mantêm contraste em todas as combinações. */
+:root[data-aparencia] :is(.botao-contorno:not(.instagram),.preconsulta-cta,
+  .avaliacoes-link,.localizacao-botao,.hero-controle button) {
+  color:var(--controle-ink);
+  border-color:var(--controle-borda);
+  background:linear-gradient(155deg,var(--controle-inicio),var(--controle-fim));
+  box-shadow:inset 0 1px #ffffff40,0 3px var(--controle-sombra),0 8px 15px #0003;
+}
+:root[data-aparencia="claro"] .avaliacoes-link span { color:var(--tema-ouro); }
+:root[data-aparencia] :is(.botao-contorno:not(.instagram),.preconsulta-cta,
+  .avaliacoes-link,.localizacao-botao,.hero-controle button):focus-visible {
+  outline:3px solid var(--tema-vivo); outline-offset:4px;
+}
