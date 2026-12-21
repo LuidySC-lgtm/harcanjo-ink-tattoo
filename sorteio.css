@@ -7,3 +7,8 @@
 #link-sorteio h2{margin:8px 0;color:inherit}
 #link-sorteio p{margin:8px 0 16px}
 @media(max-width:600px){#link-sorteio{flex-direction:column;align-items:stretch;gap:0}#link-sorteio img{width:100%}#link-sorteio div{padding:16px}}
+#vale-presente-site[hidden]{display:none!important}
+#vale-presente-site{margin:clamp(20px,4vw,60px) auto;padding:clamp(20px,4vw,44px);max-width:1100px;border:1px solid #a98d53;border-radius:20px;background:linear-gradient(125deg,#122c26,#1b3c34);color:#f1f5eb;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 8px 24px #0003}
+#vale-presente-site span{color:#e3c477}
+#vale-presente-site h2,#vale-presente-site p{margin:6px 0}
+#vale-presente-site a{padding:12px 20px;border-radius:10px;background:#e3c477;color:#17271f;font-weight:700;text-decoration:none}
