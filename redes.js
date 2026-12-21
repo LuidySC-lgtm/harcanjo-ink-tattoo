@@ -1,9 +1,6 @@
 (() => {
-  const dados = [
-    { id:'7536737204677266693', titulo:'Trash Polka · uma história na pele', capa:'fotos/tiktok-trash-polka.jpg' },
-    { id:'7508605736151190840', titulo:'Flor de lótus na costela', capa:'fotos/tiktok-lotus.jpg' },
-    { id:'7512092150708899077', titulo:'Resumo dos trabalhos de maio', capa:'fotos/tiktok-maio.jpg' }
-  ];
+  const dados = window.HarcanjoVideos || [];
+  if (!dados.length) return;
   const grade=document.querySelector('.videos-grade');
   const indicadores=document.querySelector('.video-indicadores');
   const dialogo=document.querySelector('#video-dialogo');
@@ -41,19 +38,22 @@
     const play=document.createElement('span'); play.className='video-play'; play.setAttribute('aria-hidden','true');
     play.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 4v16l13-8z"/></svg>';
     capa.append(img,play);
+    if(item.destaque) { const selo=document.createElement("span"); selo.className="video-destaque"; selo.textContent="Em destaque"; capa.append(selo); }
     capa.onclick=()=>abrir(item,capa);
     const info=document.createElement('div'); info.className='video-info';
     const titulo=document.createElement('h4'); titulo.textContent=item.titulo;
     const externo=document.createElement('a'); externo.className='social-tiktok'; externo.href=url(item.id);
     externo.target='_blank'; externo.rel='noopener noreferrer'; externo.append(marcaTikTok(),'TikTok');
     if(copia) { capa.tabIndex=-1; externo.tabIndex=-1; }
-    info.append(titulo,externo); cartao.append(capa,info);
+    info.append(titulo);
+    if(Number.isFinite(item.views)) { const views=document.createElement("p"); views.className="video-views"; views.textContent=item.views.toLocaleString("pt-BR")+" visualizações"; info.append(views); }
+    info.append(externo); cartao.append(capa,info);
     grade.append(cartao); slides.push(cartao);
   }
   criarSlide(dados[dados.length-1],dados.length-1,true);
   dados.forEach((item,i)=>criarSlide(item,i));
   criarSlide(dados[0],0,true);
-  const dots=dados.map((item,i)=>{
+  const dots=dados.length>10 ? [] : dados.map((item,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='video-indicador';
     b.setAttribute('aria-label','Selecionar '+item.titulo);
     b.onclick=()=>irPara(i,true); indicadores.append(b); return b;
@@ -66,18 +66,26 @@
     grade.scrollTo({left:grade.scrollLeft+centro(el),behavior:suave&&!movimento.matches?'smooth':'instant'});
   }
   function irPara(i,suave) { posicionar(slides[i+1],suave); }
+  function navegar(direcao) {
+    if(atual===0 && direcao<0) { posicionar(slides[0],true); return; }
+    if(atual===dados.length-1 && direcao>0) { posicionar(slides[slides.length-1],true); return; }
+    irPara(atual+direcao,true);
+  }
   function atualizar() {
     quadro=0;
     let menor=Infinity, proximo=slides[1];
     const largura=slides[1].offsetWidth||1;
-    slides.forEach(el=>{
-      const distancia=Math.abs(centro(el));
+    const distancias=slides.map(el=>Math.abs(centro(el)));
+    slides.forEach((el,i)=>{
+      const distancia=distancias[i];
       const perto=Math.max(0,1-distancia/(largura*.95));
       el.style.setProperty('--visibilidade',String(.48+.52*perto));
       el.style.setProperty('--escala',String(movimento.matches?1:.94+.06*perto));
       if(distancia<menor) { menor=distancia; proximo=el; }
     });
     atual=Number(proximo.dataset.indice);
+    const posicao=document.querySelector(".video-posicao"); const texto=(atual+1)+" / "+dados.length;
+    if(posicao.textContent!==texto) posicao.textContent=texto;
     slides.forEach(el=>el.classList.toggle('is-active',el===proximo));
     dots.forEach((b,i)=>b.setAttribute('aria-current',String(i===atual)));
   }
@@ -90,10 +98,12 @@
       else if(Math.abs(centro(ultimo))<3) { posicionar(slides[1],false); atualizar(); }
     },180);
   }
+  document.querySelector('.video-voltar').onclick=()=>navegar(-1);
+  document.querySelector('.video-avancar').onclick=()=>navegar(1);
   grade.addEventListener('scroll',aoRolar,{passive:true});
   grade.addEventListener('keydown',e=>{
     if(e.key==='ArrowLeft'||e.key==='ArrowRight') {
-      e.preventDefault(); irPara((atual+(e.key==='ArrowRight'?1:-1)+dados.length)%dados.length,true);
+      e.preventDefault(); navegar(e.key==='ArrowRight'?1:-1);
     }
   });
   grade.addEventListener('pointerdown',e=>{

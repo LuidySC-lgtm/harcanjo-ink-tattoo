@@ -111,3 +111,9 @@ footer { flex-wrap:wrap; }
 @media(max-width:680px) {
   .sobre > .sobre-foto { position:relative; top:auto; }
 }
+
+@media(min-width:941px) and (max-width:1200px) {
+  header nav { gap:4px; margin-right:0; }
+  header nav a { padding-inline:6px; }
+  header .marca { width:clamp(160px,17vw,210px); }
+}

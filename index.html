@@ -48,7 +48,7 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 })();
 </script>
 <link rel="stylesheet" href="estilo.css?v=servicos53" media="print" onload="this.onload=null;this.media='all';window.estiloPronto=true" onerror="window.estiloPronto=true">
-<noscript><link rel="stylesheet" href="estilo.css?v=servicos53"></noscript><link rel="stylesheet" href="redes.css?v=2"><link rel="stylesheet" href="botoes.css?v=4"><link rel="stylesheet" href="processo.css?v=3"></head>
+<noscript><link rel="stylesheet" href="estilo.css?v=servicos53"></noscript><link rel="stylesheet" href="redes.css?v=3"><link rel="stylesheet" href="botoes.css?v=5"><link rel="stylesheet" href="processo.css?v=4"></head>
 <body id="inicio">
 <div id="abertura" hidden aria-hidden="true">
 <img class="abertura-fundo" src="logo-harcanjo.png" alt="" fetchpriority="high">
@@ -62,7 +62,7 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 </g></svg></span></div><div class="progresso-texto">Carregando <span>0%</span></div></div>
 </div>
 <header><a class="marca" href="#inicio" aria-label="Harcanjo Ink Tattoo — Início"><img src="logo-harcanjo.png" width="1536" height="886" alt="Harcanjo Ink Tattoo"></a>
-<nav id="menu"><a href="#portfolio">Galeria</a><a href="#sobre">Estúdio</a><a href="#redes">Siga-nos</a><a href="#estudio">Processo</a><a href="#cuidados">Cuidados</a><a href="#localizacao">Localização</a></nav>
+<nav id="menu"><a href="#portfolio">Galeria</a><a href="#sobre">Estúdio</a><a href="#redes">Siga-nos</a><a href="#estudio">Processo</a><a href="#cuidados">Cuidados</a><a href="#guia-cicatrizacao">Cicatrização</a><a href="#localizacao">Localização</a></nav>
 <button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>
 <section class="hero" aria-label="Destaques do estúdio">
@@ -126,14 +126,19 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
     </a>
   </div>
 </div>
-<div class="videos-cabecalho"><h3>Vídeos em destaque</h3><p>Deslize para explorar os vídeos.</p></div>
-<div class="videos-grade" tabindex="0" role="region" aria-label="Vídeos do TikTok. Deslize ou use as teclas de direção para navegar."></div>
+<div class="videos-cabecalho"><h3>Vídeos em destaque</h3><p>Use as setas ou deslize para explorar os vídeos.</p></div>
+<div class="videos-carrossel">
+  <button type="button" class="video-navegar video-voltar" aria-label="Vídeo anterior">‹</button>
+  <div class="videos-grade" tabindex="0" role="region" aria-label="Vídeos do TikTok. Deslize ou use as teclas de direção para navegar."></div>
+  <button type="button" class="video-navegar video-avancar" aria-label="Próximo vídeo">›</button>
+</div>
+<p class="video-posicao" aria-live="polite"></p>
 <div class="video-indicadores" aria-label="Selecionar vídeo"></div>
 <noscript><p><a href="https://www.tiktok.com/@harcanjoink.tattoo">Ver vídeos no TikTok</a></p></noscript>
 <dialog id="video-dialogo" aria-labelledby="video-dialogo-titulo">
   <div class="video-dialogo-topo"><strong id="video-dialogo-titulo"></strong><button class="video-seta" id="video-fechar" aria-label="Fechar vídeo">×</button></div>
   <div class="video-player"></div>
-  <div class="video-dialogo-acoes"><button class="video-acao" id="player-anterior">Anterior</button><button class="video-acao" id="player-proximo">Próximo</button><a class="video-acao video-link" target="_blank" rel="noopener noreferrer">Abrir no TikTok</a></div>
+  <div class="video-dialogo-acoes"><button class="video-acao" id="player-anterior">‹ Anterior</button><button class="video-acao" id="player-proximo">Próximo ›</button><a class="video-acao video-link" target="_blank" rel="noopener noreferrer">Abrir no TikTok</a></div>
   <p class="video-ajuda">Se o player estiver indisponível, abra o vídeo no TikTok.</p>
 </dialog>
 </section>
@@ -162,9 +167,7 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
     <img loading="lazy" src="fotos/obra2.jpg" alt="Flores e borboleta">
     <h3>03. Os cuidados</h3>
     <p>Siga as orientações recebidas no fim da sessão. Se tiver dúvidas sobre os cuidados em casa, fale com o estúdio.</p>
-    <details class="processo-info"><summary>Entender a cicatrização</summary>
-      <p>A pele passa por uma recuperação após a tattoo. A aparência pode mudar durante esse período. Siga as orientações de cuidado recebidas na sessão e procure atendimento de saúde se notar sinais preocupantes.</p>
-    </details>
+    <a class="processo-guia-link" href="#guia-cicatrizacao">Abrir guia de cicatrização</a>
   </article></div></section>
 <section id="estilos" class="estilos"><em>Estilos</em><h2>Traços e técnicas</h2>
 <div class="lista-estilos"><article><span>01</span><h3>Fine Line</h3><p>Linhas delicadas e detalhes finos.</p></article><article><span>02</span><h3>Blackwork</h3><p>Contraste e presença do preto.</p></article><article><span>03</span><h3>Trash Polka</h3><p>Composição expressiva e contrastes marcantes.</p></article></div></section>
@@ -181,7 +184,26 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 <section class="duvidas"><em>Orientações</em><h2>Antes e depois da sessão</h2>
 <details><summary>O que enviar para um projeto?</summary><p>Envie sua ideia, referências, região do corpo e tamanho aproximado pelo WhatsApp.</p></details>
 
-<details><summary>Tenho dúvidas sobre a cicatrização</summary><p>Consulte as orientações recebidas na sessão e entre em contato com o estúdio se precisar.</p></details></section>
+<details id="cicatrizacao-faq">
+  <summary>Tenho dúvidas sobre a cicatrização</summary>
+  <div id="guia-cicatrizacao" class="guia-cicatrizacao">
+    <h3>Guia de cuidados pós-tatuagem</h3>
+    <ol>
+      <li>Lave as mãos antes de tocar na tatuagem. Higienize delicadamente com água e sabonete suave, sem esfregar. Seque com papel limpo, dando leves toques.</li>
+      <li>Siga a orientação recebida sobre o curativo e a hidratação. Use produtos adequados à pele em cicatrização, em camada fina, conforme orientação profissional.</li>
+      <li>Não coce, esfregue ou retire as crostas. Deixe a pele descamar naturalmente.</li>
+      <li>Use roupas limpas e leves para reduzir o atrito. Evite atividades que irritem a região.</li>
+      <li>Evite sol direto, piscina, mar, banheira e sauna durante a cicatrização. Após cicatrizar, proteja a tatuagem do sol com protetor de amplo espectro.</li>
+      <li>Mantenha boa hidratação e alimentação equilibrada. Se a dor ou a vermelhidão aumentar, houver pus, febre ou calor intenso, procure atendimento médico.</li>
+    </ol>
+    <h3>Sobre o Cicaplast Baume B5+</h3>
+    <p>É um hidratante para pele íntegra. Evite aplicar na pele aberta e consulte um profissional de saúde sobre o uso durante a cicatrização. Suspenda se houver reação.</p>
+    <p><a href="https://www.laroche-posay.com.br/cicaplast/baume-b5-plus" target="_blank" rel="noopener noreferrer">Consultar o produto</a></p>
+    <h3>Conte como foi</h3>
+    <p>Se puder, deixe uma avaliação no Google. Sua opinião ajuda o estúdio. Se postar a tattoo, marque a gente.</p>
+    <p><a href="https://g.page/r/Cem2qILdBerQEAE/review" target="_blank" rel="noopener noreferrer">Avaliar no Google</a></p>
+  </div>
+</details></section>
 <section id="contato"><em>Orçamento</em><h2>O que você quer tatuar?</h2><p>Para enviar sua ideia, o local no corpo e o tamanho em centímetros, toque no ícone do WhatsApp.</p>
 <a class="direct-instagram" href="https://ig.me/m/harcanjoink_tattoo" target="_blank" rel="noopener noreferrer">Enviar mensagem no Direct</a></section></main>
 <footer class="rodape-creditos"><p class="credito-rodape"><span>Desenvolvedor</span><strong>Luid</strong><span>Joinville, SC</span></p></footer>
@@ -229,11 +251,24 @@ document.querySelectorAll('.cards a,.etapas article,.lista-estilos article,.sobr
  });
  painel.addEventListener('pointerleave',()=>{painel.style.removeProperty('--giro-x');painel.style.removeProperty('--giro-y')});
 });
-</script><script src="redes.js?v=2" defer></script><script src="avaliacoes.js?v=49" defer></script><a class="wa-flutuante" href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20estou%20vindo%20do%20site%20e%20vi%20o%20seu%20site%2C%20gostei%20dos%20seus%20trabalhos%20e%20estou%20a%20fim%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">
+</script><script src="tiktok-videos.js?v=1" defer></script><script src="redes.js?v=3" defer></script><script src="avaliacoes.js?v=49" defer></script><a class="wa-flutuante" href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20estou%20vindo%20do%20site%20e%20vi%20o%20seu%20site%2C%20gostei%20dos%20seus%20trabalhos%20e%20estou%20a%20fim%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">
 <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.884-.789-1.48-1.763-1.653-2.06-.173-.298-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.077 4.487.709.306 1.262.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.695.247-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
 <path d="M12.05 2a9.86 9.86 0 0 0-8.5 14.86L2.15 22l5.27-1.38A9.9 9.9 0 1 0 12.05 2zm0 18.1a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.13.82.84-3.05-.2-.32a8.15 8.15 0 1 1 6.95 3.87z"/>
 </svg></a>
-<script src="botoes.js?v=2" defer></script></body></html>
+<script src="botoes.js?v=2" defer></script><script>
+function abrirGuia() {
+  if (location.hash === "#guia-cicatrizacao") {
+    document.getElementById("cicatrizacao-faq").open = true;
+    document.getElementById("guia-cicatrizacao").scrollIntoView();
+  }
+}
+window.addEventListener("hashchange", abrirGuia);
+document.querySelectorAll('a[href="#guia-cicatrizacao"]').forEach(a => a.addEventListener("click", () => {
+  document.getElementById("cicatrizacao-faq").open = true;
+  requestAnimationFrame(abrirGuia);
+}));
+abrirGuia();
+</script></body></html>
 
 
