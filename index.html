@@ -54,7 +54,7 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 <link rel="apple-touch-icon" href="icone-180.png" sizes="180x180">
 <link rel="icon" type="image/png" href="icone-192.png" sizes="192x192">
 <link rel="icon" type="image/png" href="icone-512.png" sizes="512x512"><link rel="stylesheet" href="stories.css?v=2">
-</head>
+<style>#direct-mensagem:not([hidden]){display:block;width:min(100%,560px);min-height:110px;margin:12px auto;padding:12px;border-radius:10px;font:16px/1.4 Arial,sans-serif}#direct-status:empty{display:none}#direct-instrucao,#direct-status{font-size:14px}</style></head>
 <body id="inicio">
 <div id="abertura" hidden aria-hidden="true">
 <img class="abertura-fundo" src="logo-harcanjo.png" alt="" fetchpriority="high">
@@ -93,7 +93,7 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 <div class="hero-controle"><span id="hero-contagem" aria-live="polite">01 / 06</span><button id="hero-anterior" aria-label="Destaque anterior">‹</button><button id="hero-proximo" aria-label="Próximo destaque">›</button></div>
 </section>
 <section class="contatos-rapidos servicos" id="servicos" aria-label="Serviços do estúdio"><h2><em>Reserve um serviço</em></h2><div class="cards">
-<a class="servico-principal" href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20estou%20vindo%20do%20site%20e%20vi%20o%20seu%20site%2C%20gostei%20dos%20seus%20trabalhos%20e%20estou%20a%20fim%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"><strong>Agende sua tatuagem</strong><span>Entre em contato pelo WhatsApp.</span></a>
+<a class="servico-principal" href="https://wa.me/554792325940?text=Oi%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20da%20Harcanjo%20Ink%20Tattoo%20e%20curti%20muito%20o%20teu%20trabalho%21%20T%C3%B4%20pensando%20em%20fazer%20uma%20tattoo%20e%20queria%20te%20contar%20minha%20ideia%20pra%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"><strong>Agende sua tatuagem</strong><span>Entre em contato pelo WhatsApp.</span></a>
 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Harcanjo%20Ink%20Tattoo&amp;destination_place_id=ChIJnyHkeQ-03pQR6baogt0F6tA" target="_blank" rel="noopener noreferrer"><strong>Como chegar</strong><span>Veja a rota até o estúdio.</span></a>
 <a href="https://studio-verde-tatuagens-18dez.roanbramble2048.chatgpt.site/htgestao/cadastro"><strong>Pré-consulta</strong><span>Preencha o cadastro do cliente.</span></a></div></section>
 <section class="avaliacoes-google" aria-labelledby="titulo-avaliacoes">
@@ -253,7 +253,10 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
   </div>
 </details></section>
 <section id="contato"><em>Orçamento</em><h2>O que você quer tatuar?</h2><p>Para enviar sua ideia, o local no corpo e o tamanho em centímetros, toque no ícone do WhatsApp.</p>
-<a class="direct-instagram" href="https://ig.me/m/harcanjoink_tattoo" target="_blank" rel="noopener noreferrer">Enviar mensagem no Direct</a></section></main>
+<a class="direct-instagram" id="abrir-direct" href="https://ig.me/m/harcanjoink_tattoo" target="_blank" rel="noopener noreferrer">Copiar mensagem e abrir Direct</a>
+ <p id="direct-instrucao">Ao tocar, copie a mensagem e cole no Direct do Instagram.</p>
+ <p id="direct-status" role="status" aria-live="polite"></p>
+ <textarea id="direct-mensagem" aria-label="Mensagem para copiar no Direct" readonly hidden></textarea></section></main>
 <footer class="rodape-creditos"><p class="credito-rodape"><span>Desenvolvedor</span><strong>Luidy</strong><span>Joinville, SC</span></p></footer>
 <script>
 const menu=document.querySelector('nav'),toggle=document.querySelector('#abrir');
@@ -298,7 +301,7 @@ document.querySelectorAll('.cards a,.etapas article,.lista-estilos article,.sobr
  });
  painel.addEventListener('pointerleave',()=>{painel.style.removeProperty('--giro-x');painel.style.removeProperty('--giro-y')});
 });
-</script><script src="tiktok-videos.js?v=2" defer></script><script src="redes.js?v=4" defer></script><script src="avaliacoes.js?v=49" defer></script><a class="wa-flutuante" href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20estou%20vindo%20do%20site%20e%20vi%20o%20seu%20site%2C%20gostei%20dos%20seus%20trabalhos%20e%20estou%20a%20fim%20de%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">
+</script><script src="tiktok-videos.js?v=2" defer></script><script src="redes.js?v=4" defer></script><script src="avaliacoes.js?v=49" defer></script><a class="wa-flutuante" href="https://wa.me/554792325940?text=Oi%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20da%20Harcanjo%20Ink%20Tattoo%20e%20curti%20muito%20o%20teu%20trabalho%21%20T%C3%B4%20pensando%20em%20fazer%20uma%20tattoo%20e%20queria%20te%20contar%20minha%20ideia%20pra%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">
 <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.884-.789-1.48-1.763-1.653-2.06-.173-.298-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.077 4.487.709.306 1.262.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.695.247-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
 <path d="M12.05 2a9.86 9.86 0 0 0-8.5 14.86L2.15 22l5.27-1.38A9.9 9.9 0 1 0 12.05 2zm0 18.1a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.13.82.84-3.05-.2-.32a8.15 8.15 0 1 1 6.95 3.87z"/>
@@ -316,6 +319,6 @@ document.querySelectorAll('a[href="#guia-cicatrizacao"]').forEach(a => a.addEven
   requestAnimationFrame(abrirGuia);
 }));
 abrirGuia();
-</script><script src="stories.js?v=2" defer></script></body></html>
+</script><script src="stories.js?v=2" defer></script><script src="contato-mensagem.js?v=1" defer></script></body></html>
 
 
