@@ -28,3 +28,9 @@ O token pode expirar ou ser revogado. Renove-o antes de vencer e atualize o segr
 - https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started
 - https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login
 - https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/stories
+
+## Segurança e próximos passos
+
+O site mostra uma bolha por Story disponível. Sem conexão ou sem Stories ativos, a bolha abre o perfil do Instagram. O texto de atualização aparece quando a consulta retorna Stories ativos.
+
+Faça a geração do token na Meta e o cadastro do segredo diretamente no GitHub. Não envie o token, senha, código de autenticação ou capturas que mostrem esses dados pelo chat. Depois de salvar o segredo e executar o workflow, você pode compartilhar apenas o resultado ou o link da execução para conferirmos a conexão.

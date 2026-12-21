@@ -12,7 +12,10 @@
     const img=document.createElement('img'); img.alt=''; img.src=item.thumbnail||item.url;
     if(item.tipo==='VIDEO'&&!item.thumbnail) img.src='icone-192.png';
     img.onerror=()=>{img.onerror=null;img.src='icone-192.png'};
-    anel.append(img); b.append(anel,document.createTextNode('Story '+(indice+1)));
+    const selo=document.createElement('span'); selo.className='stories-selo-icone'; selo.setAttribute('aria-hidden','true');
+    selo.append(document.getElementById('stories-icone').content.cloneNode(true));
+    const nome=document.createElement('span'); nome.textContent='Story '+(indice+1);
+    anel.append(img,selo); b.append(anel,nome);
     b.onclick=()=>{origem=b; mostrar(indice); if(!player.open)player.showModal()};
     return b;
   }
@@ -74,6 +77,9 @@
     itens=(Array.isArray(d.stories)?d.stories:[]).filter(s=>
       /^https:\/\//.test(s.url||'')&&['IMAGE','VIDEO'].includes(s.tipo)&&
       Date.parse(s.timestamp)<=agora+60000&&Date.parse(s.timestamp)>agora-24*3600*1000);
-    if(itens.length)lista.replaceChildren(...itens.map(bolha));
+    if(itens.length){
+      lista.replaceChildren(...itens.map(bolha));
+      document.getElementById('stories-status').textContent='Stories atualizados automaticamente a cada 30 minutos.';
+    }
   }).catch(()=>{});
 })();
