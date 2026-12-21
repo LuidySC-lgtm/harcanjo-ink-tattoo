@@ -17,6 +17,44 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 #abertura .caneta-tattoo{position:absolute;left:var(--progresso,0%);bottom:2px;width:51px;height:68px;transform:translateX(-30%);pointer-events:none}
 #abertura .caneta-tattoo svg{width:100%;height:100%}
 #abertura .progresso-texto{color:#ead18d;font:bold 11px/1.5 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+/* Abertura acompanha a aparência desde o primeiro quadro. */
+:root {
+  --abertura-fundo:#040605;--abertura-centro:#102619;--abertura-meio:#080c09;
+  --abertura-cor:#13854e;--abertura-luz:#e5c36b;--abertura-texto:#ead18d;
+  --abertura-trilho:#ffffff32;--abertura-metal:#ad8133;--abertura-logo:url("logo-harcanjo.png");
+}
+:root[data-paleta="dourado"] {
+  --abertura-centro:#30220e;--abertura-meio:#140e06;--abertura-logo:url("logo-harcanjo-dourado.png");
+  --abertura-cor:#a87520;--abertura-luz:#f1cf82;--abertura-texto:#f1cf82;--abertura-metal:#b48632;
+}
+:root[data-paleta="jade"] {
+  --abertura-centro:#0b292b;--abertura-meio:#061416;--abertura-logo:url("logo-harcanjo-jade.png");
+  --abertura-cor:#098b8d;--abertura-luz:#80d9d5;--abertura-texto:#9ce3dd;--abertura-metal:#098b8d;
+}
+:root[data-aparencia="claro"] {
+  --abertura-logo:url("logo-harcanjo.png");--abertura-fundo:#dce5de;--abertura-centro:#f2f5f0;--abertura-meio:#e8eee9;
+  --abertura-cor:#176b43;--abertura-luz:#a87520;--abertura-texto:#415548;--abertura-trilho:#a7bbad;
+}
+:root[data-aparencia="claro"][data-paleta="dourado"] {
+  --abertura-fundo:#e2d8c3;--abertura-centro:#f6f0e3;--abertura-meio:#eee8dc;
+  --abertura-cor:#845b13;--abertura-texto:#5c4c33;--abertura-trilho:#c9b994;
+}
+:root[data-aparencia="claro"][data-paleta="jade"] {
+  --abertura-fundo:#cedfdb;--abertura-centro:#edf4f1;--abertura-meio:#e2edeb;
+  --abertura-cor:#006a70;--abertura-texto:#375458;--abertura-trilho:#a5c3be;
+}
+html.intro-ativa #abertura:not([hidden]) {
+  background:radial-gradient(ellipse at 48% 50%,var(--abertura-centro),var(--abertura-meio) 65%,var(--abertura-fundo));
+}
+#abertura :is(.abertura-logo,.abertura-fundo) {content:var(--abertura-logo)}
+#abertura .barra {background:var(--abertura-trilho)}
+#abertura .barra:before {background:linear-gradient(90deg,var(--abertura-cor),var(--abertura-luz))}
+#abertura .progresso-texto {color:var(--abertura-texto)}
+#abertura #metal-caneta stop:nth-child(3) {stop-color:var(--abertura-metal)}
+#abertura .caneta-tattoo rect[fill="#0b6840"],
+#abertura .caneta-tattoo rect[fill="#087442"] {fill:var(--abertura-cor)}
+#abertura .caneta-tattoo path[stroke="#69d59a"] {stroke:var(--abertura-luz)}
+:root[data-aparencia="claro"] #abertura .abertura-fundo {opacity:.055}
 </style>
 <script>
 (()=>{
@@ -56,11 +94,49 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 <link rel="apple-touch-icon" href="icone-180.png" sizes="180x180">
 <link rel="icon" type="image/png" href="icone-192.png" sizes="192x192">
 <link rel="icon" type="image/png" href="icone-512.png" sizes="512x512"><link rel="stylesheet" href="stories.css?v=4">
-<style>#direct-mensagem:not([hidden]){display:block;width:min(100%,560px);min-height:110px;margin:12px auto;padding:12px;border-radius:10px;font:16px/1.4 Arial,sans-serif}#direct-status:empty{display:none}#direct-instrucao,#direct-status{font-size:14px}</style><link rel="stylesheet" href="videos-selecao.css?v=1">
+<style>#direct-mensagem:not([hidden]){display:block;width:min(100%,560px);min-height:110px;margin:12px auto;padding:12px;border-radius:10px;font:16px/1.4 Arial,sans-serif}#direct-status:empty{display:none}#direct-instrucao,#direct-status{font-size:14px}/* Abertura acompanha a aparência desde o primeiro quadro. */
+:root {
+  --abertura-fundo:#040605;--abertura-centro:#102619;--abertura-meio:#080c09;
+  --abertura-cor:#13854e;--abertura-luz:#e5c36b;--abertura-texto:#ead18d;
+  --abertura-trilho:#ffffff32;--abertura-metal:#ad8133;--abertura-logo:url("logo-harcanjo.png");
+}
+:root[data-paleta="dourado"] {
+  --abertura-centro:#30220e;--abertura-meio:#140e06;--abertura-logo:url("logo-harcanjo-dourado.png");
+  --abertura-cor:#a87520;--abertura-luz:#f1cf82;--abertura-texto:#f1cf82;--abertura-metal:#b48632;
+}
+:root[data-paleta="jade"] {
+  --abertura-centro:#0b292b;--abertura-meio:#061416;--abertura-logo:url("logo-harcanjo-jade.png");
+  --abertura-cor:#098b8d;--abertura-luz:#80d9d5;--abertura-texto:#9ce3dd;--abertura-metal:#098b8d;
+}
+:root[data-aparencia="claro"] {
+  --abertura-logo:url("logo-harcanjo.png");--abertura-fundo:#dce5de;--abertura-centro:#f2f5f0;--abertura-meio:#e8eee9;
+  --abertura-cor:#176b43;--abertura-luz:#a87520;--abertura-texto:#415548;--abertura-trilho:#a7bbad;
+}
+:root[data-aparencia="claro"][data-paleta="dourado"] {
+  --abertura-fundo:#e2d8c3;--abertura-centro:#f6f0e3;--abertura-meio:#eee8dc;
+  --abertura-cor:#845b13;--abertura-texto:#5c4c33;--abertura-trilho:#c9b994;
+}
+:root[data-aparencia="claro"][data-paleta="jade"] {
+  --abertura-fundo:#cedfdb;--abertura-centro:#edf4f1;--abertura-meio:#e2edeb;
+  --abertura-cor:#006a70;--abertura-texto:#375458;--abertura-trilho:#a5c3be;
+}
+html.intro-ativa #abertura:not([hidden]) {
+  background:radial-gradient(ellipse at 48% 50%,var(--abertura-centro),var(--abertura-meio) 65%,var(--abertura-fundo));
+}
+#abertura :is(.abertura-logo,.abertura-fundo) {content:var(--abertura-logo)}
+#abertura .barra {background:var(--abertura-trilho)}
+#abertura .barra:before {background:linear-gradient(90deg,var(--abertura-cor),var(--abertura-luz))}
+#abertura .progresso-texto {color:var(--abertura-texto)}
+#abertura #metal-caneta stop:nth-child(3) {stop-color:var(--abertura-metal)}
+#abertura .caneta-tattoo rect[fill="#0b6840"],
+#abertura .caneta-tattoo rect[fill="#087442"] {fill:var(--abertura-cor)}
+#abertura .caneta-tattoo path[stroke="#69d59a"] {stroke:var(--abertura-luz)}
+:root[data-aparencia="claro"] #abertura .abertura-fundo {opacity:.055}
+</style><link rel="stylesheet" href="videos-selecao.css?v=1">
 <link rel="stylesheet" href="galeria-instagram.css?v=1">
 <link rel="stylesheet" href="padrao-cores.css?v=1">
 <link rel="stylesheet" href="visualizador-fotos.css?v=1">
-<link rel="stylesheet" href="contatos-flutuantes.css?v=1">
+<link rel="stylesheet" href="contatos-flutuantes.css?v=2"><link rel="stylesheet" href="claro-suave.css?v=1">
 <link rel="stylesheet" href="aparencia-ajustes.css?v=2">
 </head>
 <body id="inicio">

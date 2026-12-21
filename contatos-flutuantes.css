@@ -30,3 +30,27 @@
   :root { --flutuante-tamanho:54px; --flutuante-direita:18px; }
   .wa-flutuante svg { width:29px; height:29px; }
 }
+
+/* Destaque individual dos atalhos flutuantes. */
+:root .stories-flutuante,
+:root .wa-flutuante {
+  transform:scale(1);
+  transform-origin:center;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  :root .stories-flutuante:hover,
+  :root .wa-flutuante:hover {
+    transform:scale(1.09);
+  }
+}
+:root .stories-flutuante:focus-visible,
+:root .wa-flutuante:focus-visible,
+:root .stories-flutuante:active,
+:root .wa-flutuante:active {
+  transform:scale(1.09);
+}
+@media (prefers-reduced-motion:reduce) {
+  :root .stories-flutuante,
+  :root .wa-flutuante { transition:none; }
+}

@@ -1,0 +1,39 @@
+/* Tons suaves e profundidade na aparência clara. */
+:root[data-aparencia="claro"] {
+  --tema-fundo:#e8eee9;
+  --tema-superficie:#f2f5f0;
+  --tema-borda:#b7cbbd;
+}
+:root[data-aparencia="claro"][data-paleta="dourado"] {
+  --tema-fundo:#eee8dc;
+  --tema-superficie:#f6f0e3;
+  --tema-borda:#cbbd9d;
+}
+:root[data-aparencia="claro"][data-paleta="jade"] {
+  --tema-fundo:#e2edeb;
+  --tema-superficie:#edf4f1;
+  --tema-borda:#adc7c4;
+}
+:root[data-aparencia="claro"] body {
+  background:var(--tema-fundo);
+}
+:root[data-aparencia="claro"] header {
+  background:linear-gradient(115deg,var(--tema-superficie),var(--tema-fundo));
+  box-shadow:0 3px 14px color-mix(in srgb,var(--tema-texto) 12%,transparent),inset 0 -1px var(--tema-borda);
+}
+:root[data-aparencia="claro"] .hero {
+  background:radial-gradient(ellipse at 50% 85%,var(--tema-superficie),transparent 65%),var(--tema-fundo);
+}
+:root[data-aparencia="claro"] .hero .hero-montagem {
+  filter:drop-shadow(0 8px 10px color-mix(in srgb,var(--tema-texto) 20%,transparent));
+}
+:root[data-aparencia="claro"] .hero h1 em {
+  filter:none;
+  text-shadow:0 2px 2px color-mix(in srgb,var(--tema-texto) 12%,transparent);
+}
+:root[data-aparencia="claro"] :is(.lista-estilos article,.etapas article,.duvidas .duvidas-grade > details,.avaliacoes-painel,.localizacao-painel,.cards a) {
+  box-shadow:inset 0 1px color-mix(in srgb,white 55%,transparent),0 4px var(--tema-borda),0 10px 22px color-mix(in srgb,var(--tema-texto) 10%,transparent);
+}
+:root[data-aparencia="claro"] :is(section > em,.hero h1 em) {
+  text-decoration-color:var(--tema-cor);
+}
