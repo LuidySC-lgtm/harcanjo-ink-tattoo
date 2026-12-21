@@ -61,6 +61,7 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 <link rel="stylesheet" href="padrao-cores.css?v=1">
 <link rel="stylesheet" href="visualizador-fotos.css?v=1">
 <link rel="stylesheet" href="contatos-flutuantes.css?v=1">
+<link rel="stylesheet" href="aparencia-ajustes.css?v=1">
 </head>
 <body id="inicio">
 <div id="abertura" hidden aria-hidden="true">
@@ -76,8 +77,10 @@ html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;dis
 </div>
 <header><a class="marca" href="#inicio" aria-label="Harcanjo Ink Tattoo — Início"><img src="logo-harcanjo.png" width="1536" height="886" alt="Harcanjo Ink Tattoo"></a>
 <nav id="menu"><a href="#servicos">Serviços</a><a href="#portfolio">Galeria</a><a href="#sobre">Estúdio</a><a href="#redes">Siga-nos</a><a href="#estudio">Processo</a><a href="#cuidados">Cuidados</a><a href="#guia-cicatrizacao">Cicatrização</a><a href="#localizacao">Localização</a><a id="menu-sorteio" href="#servico-sorteio" hidden>Sorteio</a></nav>
-<button id="abrir-aparencia" class="abrir-aparencia" type="button" aria-label="Escolher aparência" aria-haspopup="dialog">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span>Aparência</span></button>
+<button id="abrir-aparencia" class="abrir-aparencia" type="button" aria-label="Personalizar aparência" title="Personalizar aparência" aria-haspopup="dialog">
+<svg class="icone-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
+<svg class="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.5A9 9 0 0 1 8.5 3.5a9 9 0 1 0 12 12Z"/></svg>
+</button>
 <button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <dialog id="aparencia-dialogo" aria-labelledby="aparencia-titulo">
 <div class="aparencia-cabecalho"><h2 id="aparencia-titulo">Personalizar site</h2><button type="button" id="fechar-aparencia" aria-label="Fechar aparência">×</button></div>

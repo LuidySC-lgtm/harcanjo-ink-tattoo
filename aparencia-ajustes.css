@@ -1,0 +1,34 @@
+/* Contagem, cuidados e seletor de aparência */
+:root[data-aparencia] .avaliacoes-google .festival-contagem {
+  background:linear-gradient(150deg,var(--superficie-elevada),var(--tema-superficie));
+  border-color:var(--borda-ativa);
+  box-shadow:inset 0 1px #ffffff30,0 4px var(--tema-borda),0 10px 18px #0002;
+}
+:root[data-aparencia] .avaliacoes-google .festival-titulo {
+  color:var(--tema-ouro)!important;
+}
+:root[data-aparencia] .avaliacoes-google .festival-tempo span {
+  background:var(--tema-fundo); border-color:var(--borda-ativa);
+  box-shadow:inset 0 1px #ffffff20,0 3px var(--tema-borda);
+}
+:root[data-aparencia] .avaliacoes-google .festival-tempo b { color:var(--tema-texto); }
+:root[data-aparencia] .avaliacoes-google .festival-tempo small { color:var(--tema-suave); }
+
+:root[data-aparencia] #cuidados .processo-guia-link {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding:10px 15px;
+  border:1px solid var(--controle-borda); border-radius:12px;
+  background:linear-gradient(155deg,var(--controle-inicio),var(--controle-fim));
+  color:var(--controle-ink)!important; text-decoration:none;
+  box-shadow:inset 0 1px #ffffff40,0 3px var(--controle-sombra),0 8px 15px #0003;
+}
+:root[data-aparencia] #cuidados .processo-guia-link:is(:hover,:focus-visible) {
+  border-color:var(--tema-vivo); outline-color:var(--tema-vivo);
+}
+header #abrir-aparencia {
+  width:44px; height:44px; min-height:44px; padding:0; border-radius:12px;
+  color:var(--tema-ouro); background:var(--tema-superficie);
+}
+#abrir-aparencia .icone-sol, #abrir-aparencia .icone-lua { width:22px; height:22px; }
+:root[data-aparencia="claro"] #abrir-aparencia .icone-lua,
+:root[data-aparencia="escuro"] #abrir-aparencia .icone-sol { display:none; }
