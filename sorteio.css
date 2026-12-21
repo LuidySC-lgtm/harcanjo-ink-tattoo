@@ -1,0 +1,9 @@
+#menu-sorteio[hidden],#destaque-sorteio[hidden],#arte-sorteio[hidden]{display:none!important}
+#destaque-sorteio{padding:16px clamp(16px,4vw,64px)}
+#link-sorteio{display:flex;align-items:center;gap:clamp(16px,3vw,40px);overflow:hidden;border:1px solid #a98d53;border-radius:20px;background:linear-gradient(125deg,#122c26,#1b3c34);color:#f1f5eb;text-decoration:none;box-shadow:0 8px 24px #0003}
+#link-sorteio img{width:min(42%,520px);height:auto;display:block}
+#link-sorteio div{padding:20px}
+#link-sorteio span,#link-sorteio strong{color:#e3c477}
+#link-sorteio h2{margin:8px 0;color:inherit}
+#link-sorteio p{margin:8px 0 16px}
+@media(max-width:600px){#link-sorteio{flex-direction:column;align-items:stretch;gap:0}#link-sorteio img{width:100%}#link-sorteio div{padding:16px}}
