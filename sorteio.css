@@ -12,3 +12,10 @@
 #vale-presente-site span{color:#e3c477}
 #vale-presente-site h2,#vale-presente-site p{margin:6px 0}
 #vale-presente-site a{padding:12px 20px;border-radius:10px;background:#e3c477;color:#17271f;font-weight:700;text-decoration:none}
+.formulario-integrado[hidden]{display:none!important}
+.formulario-integrado{scroll-margin-top:110px;padding:clamp(12px,3vw,32px);background:var(--tema-fundo);color:var(--tema-texto)}
+.formulario-integrado iframe{display:block;width:100%;max-width:800px;height:480px;margin:auto;border:0;border-radius:20px;background:var(--tema-superficie)}
+#link-sorteio,#vale-presente-site{background:linear-gradient(135deg,color-mix(in srgb,var(--tema-cor) 17%,var(--tema-superficie)),var(--tema-superficie));border-color:var(--tema-borda);color:var(--tema-texto)}
+#link-sorteio span,#link-sorteio strong,#vale-presente-site span{color:var(--tema-ouro)}
+#link-sorteio p,#vale-presente-site p{color:var(--tema-suave)}
+#vale-presente-site a{background:var(--tema-cor);color:#fff}
