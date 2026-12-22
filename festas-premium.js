@@ -4,6 +4,7 @@ const festive = {
   pascoa: ['Páscoa no Harcanjo Ink Tattoo','Uma edição especial com arte inspirada na Páscoa.','coelho-tatuado.png'],
   carnaval: ['Carnaval','Cor, expressão e identidade em edição especial.','carnaval-tattoo.svg'],
   maes: ['Dia das Mães','Uma homenagem às histórias que carregamos conosco.','maes-tattoo.svg'],
+  tatuador: ['Dia do Tatuador e da Amizade','Uma homenagem a quem transforma histórias em arte e às amizades que a tatuagem aproxima.','tatuador-tattoo.svg'],
   pais: ['Dia dos Pais','Uma homenagem às conexões que ficam na pele.','pais-tattoo.svg'],
   namorados: ['Dia dos Namorados','Uma edição dedicada às histórias a dois.','namorados-tattoo.svg'],
   'sao-joao': ['São João','Uma celebração da cultura e da arte popular.','sao-joao-tattoo.svg'],

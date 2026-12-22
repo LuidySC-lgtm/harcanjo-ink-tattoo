@@ -21,6 +21,7 @@
       {id:'maes',nome:'Dia das Mães',data:domingo(ano,5,2),antes:7,depois:0,arte:'maes-tattoo.svg'},
       {id:'namorados',nome:'Dia dos Namorados',data:dataUTC(ano,6,12),antes:7,depois:0,arte:'namorados-tattoo.svg'},
       {id:'sao-joao',nome:'São João',data:dataUTC(ano,6,24),antes:7,depois:0,arte:'sao-joao-tattoo.svg'},
+      {id:'tatuador',nome:'Dia do Tatuador e da Amizade',data:dataUTC(ano,7,20),antes:7,depois:0,arte:'tatuador-tattoo.svg'},
       {id:'pais',nome:'Dia dos Pais',data:domingo(ano,8,2),antes:7,depois:0,arte:'pais-tattoo.svg'},
       {id:'halloween',nome:'Halloween',data:dataUTC(ano,10,31),antes:14,depois:0,arte:'halloween-tattoo.svg'},
       {id:'natal',nome:'Natal',data:dataUTC(ano,12,25),antes:24,depois:0,arte:'papai-noel-tattoo.png'},

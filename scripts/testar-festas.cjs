@@ -10,7 +10,14 @@ assert.equal(festa('2027-01-06T15:00:00Z'),'');
 assert.equal(festa('2027-03-28T15:00:00Z'),'pascoa');
 assert.equal(festa('2027-05-09T15:00:00Z'),'maes');
 assert.equal(festa('2027-06-12T15:00:00Z'),'namorados');
+assert.equal(festa('2027-07-13T15:00:00Z'),'tatuador');
+assert.equal(festa('2027-07-20T15:00:00Z'),'tatuador');
+assert.equal(festa('2027-07-21T15:00:00Z'),'');
 assert.equal(festa('2027-08-08T15:00:00Z'),'pais');
 assert.equal(festa('2027-10-31T15:00:00Z'),'halloween');
 for(const f of calendario(2027))assert.ok(require('node:fs').existsSync(require('node:path').join(__dirname,'..',f.arte)));
 console.log('Calendário e artes festivas conferidos.');
+
+const home=require('../calendario.js');
+assert.equal(home.atual(new Date('2027-07-20T15:00:00Z'))?.id,'tatuador');
+for(const f of home.calendario(2027))assert.ok(require('node:fs').existsSync(require('node:path').join(__dirname,'..','assets',f.arte === 'papai-noel-tattoo.png' ? 'papai-noel-tatuado.png' : f.arte === 'pascoa-tattoo.svg' ? 'coelho-tatuado.png' : f.arte)));

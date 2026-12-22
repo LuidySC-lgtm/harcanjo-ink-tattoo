@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 310" role="img" aria-label="Máquina de tatuagem em dourado e jade">
+<defs>
+ <linearGradient id="g" x2=".9" y2="1"><stop stop-color="#fff2bd"/><stop offset=".25" stop-color="#b17a30"/><stop offset=".48" stop-color="#ffe3a0"/><stop offset=".72" stop-color="#956124"/><stop offset="1" stop-color="#e8bb66"/></linearGradient>
+ <linearGradient id="j" x2="1" y2="1"><stop stop-color="#67d9bc"/><stop offset=".5" stop-color="#176650"/><stop offset="1" stop-color="#0c302a"/></linearGradient>
+</defs>
+<g fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round">
+ <path d="M22 170q32-43 67-18 18 15-3 26-15 8-21-5-5-11 7-14 M22 170q27 44 70 44 M378 170q-32-43-67-18-18 15 3 26 15 8 21-5 5-11-7-14 M378 170q-27 44-70 44"/>
+ <circle cx="200" cy="155" r="108" stroke-opacity=".45" stroke-dasharray="2 8"/>
+</g>
+<g transform="rotate(32 200 155)" stroke="url(#g)" stroke-width="4" stroke-linejoin="round">
+ <path d="M157 55h81l17 23-13 20h-24l-8 39h-46l-15-23 16-25-21-14z" fill="#142b25"/>
+ <path d="M169 59h65l12 17-10 12h-59l-13 23 8 14h35l9-28" fill="url(#j)"/>
+ <path d="M176 90h38l-10 33h-35z" fill="#142b25"/>
+ <path d="M179 96h29m-32 7h30m-33 7h31m-34 7h31" fill="none" stroke-width="2"/>
+ <rect x="170" y="133" width="39" height="65" rx="8" fill="url(#j)"/>
+ <path d="M172 143h35m-36 9h37m-37 9h37m-37 9h37m-36 9h35m-33 9h31" fill="none" stroke-width="2"/>
+ <path d="M177 198h25l-7 21h-12z" fill="url(#g)"/>
+ <path d="m187 219 3 25 3-25" fill="url(#g)" stroke-width="2"/>
+ <circle cx="164" cy="72" r="5" fill="url(#g)"/><circle cx="231" cy="75" r="5" fill="url(#g)"/>
+</g>
+<g fill="url(#g)"><path d="m88 49 3 11 11 3-11 3-3 11-3-11-11-3 11-3z M310 52l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/></g>
+</svg>
