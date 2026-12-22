@@ -51,27 +51,18 @@
     const abrir = document.getElementById('abrir-aparencia');
     if (!dialogo || !abrir) return;
     aplicar();
-    const posicionar=()=>{
-      if(!dialogo.open)return;
-      const r=abrir.getBoundingClientRect(), largura=dialogo.offsetWidth;
-      dialogo.style.left=Math.max(10,Math.min(innerWidth-largura-10,r.right-largura))+'px';
-      dialogo.style.top=Math.min(Math.max(10,r.bottom+8),Math.max(10,innerHeight-dialogo.offsetHeight-10))+'px';
+    const fechar=(retornar=false)=>{
+      dialogo.hidden=true;abrir.setAttribute('aria-expanded','false');
+      if(retornar)abrir.focus({preventScroll:true});
     };
     abrir.addEventListener('click', () => {
-      if(dialogo.open){dialogo.close();return;}
-      dialogo.show();abrir.setAttribute('aria-expanded','true');posicionar();
+      if(!dialogo.hidden){fechar();return;}
+      dialogo.hidden=false;abrir.setAttribute('aria-expanded','true');
     });
-    addEventListener('resize',posicionar);addEventListener('scroll',posicionar,{passive:true});
-    document.addEventListener('pointerdown',e=>{if(dialogo.open&&!dialogo.contains(e.target)&&!abrir.contains(e.target))dialogo.close();});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialogo.open)dialogo.close();});
-    document.getElementById('fechar-aparencia').addEventListener('click', () => dialogo.close());
-    dialogo.addEventListener('close', () => {abrir.setAttribute('aria-expanded','false');abrir.focus({preventScroll:true});});
+    document.addEventListener('pointerdown',e=>{if(!dialogo.hidden&&!dialogo.contains(e.target)&&!abrir.contains(e.target))fechar();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialogo.hidden)fechar(true);});
+    document.getElementById('fechar-aparencia').addEventListener('click', () => fechar(true));
     dialogo.addEventListener('click', evento => {
-      if (evento.target === dialogo) {
-        const r = dialogo.getBoundingClientRect();
-        if (evento.clientX < r.left || evento.clientX > r.right ||
-            evento.clientY < r.top || evento.clientY > r.bottom) dialogo.close();
-      }
       const botao = evento.target.closest('button[data-modo], button[data-paleta]');
       if (!botao) return;
       if (botao.dataset.modo) escolhas.modo = botao.dataset.modo;

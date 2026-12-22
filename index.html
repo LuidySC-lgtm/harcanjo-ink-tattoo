@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harcanjo Ink Tattoo | Tatuagem em Joinville, SC</title>
-<script src="aparencia.js?v=4"></script>
+<script src="aparencia.js?v=5"></script>
 <script src="festas.js?v=1" defer></script>
 <script src="servicos-integrados.js?v=4" defer></script>
 <link rel="stylesheet" href="servicos-integrados.css?v=1">
@@ -144,6 +144,8 @@ html.intro-ativa #abertura:not([hidden]) {
 <link rel="stylesheet" href="padrao-cores.css?v=1">
 <link rel="stylesheet" href="visualizador-fotos.css?v=1">
 <link rel="stylesheet" href="contatos-flutuantes.css?v=2"><link rel="stylesheet" href="claro-suave.css?v=1">
+<link rel="stylesheet" href="interacoes-galeria.css?v=1">
+<script src="atalhos-sociais.js?v=1" defer></script>
 <link rel="stylesheet" href="aparencia-ajustes.css?v=2">
 <link rel="stylesheet" href="festas-aparencia.css?v=1">
 </head>
@@ -161,12 +163,12 @@ html.intro-ativa #abertura:not([hidden]) {
 </div>
 <header><a class="marca" href="#inicio" aria-label="Harcanjo Ink Tattoo — Início"><img src="logo-harcanjo.png" width="1536" height="886" alt="Harcanjo Ink Tattoo"></a>
 <nav id="menu"><a href="#servicos">Serviços</a><a href="#portfolio">Galeria</a><a href="#sobre">Estúdio</a><a href="#redes">Siga-nos</a><a href="#estudio">Processo</a><a href="#cuidados">Cuidados</a><a href="#guia-cicatrizacao">Cicatrização</a><a href="#localizacao">Localização</a><a id="menu-sorteio" href="#servico-sorteio" hidden>Sorteio</a></nav>
-<button id="abrir-aparencia" class="abrir-aparencia" type="button" aria-label="Personalizar aparência" title="Personalizar aparência" aria-haspopup="dialog" aria-expanded="false" aria-controls="aparencia-dialogo">
+<button id="abrir-aparencia" class="abrir-aparencia" type="button" aria-label="Personalizar aparência" title="Personalizar aparência" aria-expanded="false" aria-controls="aparencia-dialogo">
 <svg class="icone-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
 <svg class="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.5A9 9 0 0 1 8.5 3.5a9 9 0 1 0 12 12Z"/></svg>
 </button>
 <button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></header>
-<dialog id="aparencia-dialogo" aria-labelledby="aparencia-titulo">
+<section id="aparencia-dialogo" class="aparencia-barra" aria-labelledby="aparencia-titulo" hidden>
 <div class="aparencia-cabecalho"><h2 id="aparencia-titulo">Personalizar site</h2><button type="button" id="fechar-aparencia" aria-label="Fechar aparência">×</button></div>
 <p>Escolha como deseja ver o estúdio.</p>
 <fieldset><legend>Aparência</legend><div class="aparencia-opcoes">
@@ -179,7 +181,7 @@ html.intro-ativa #abertura:not([hidden]) {
 <button type="button" data-paleta="dourado" aria-pressed="false"><span class="amostra-paleta" aria-hidden="true"></span>Dourado</button>
 <button type="button" data-paleta="jade" aria-pressed="false"><span class="amostra-paleta" aria-hidden="true"></span>Jade</button>
 </div></fieldset>
-</dialog>
+</section>
 <main>
 <section class="hero" aria-label="Destaques do estúdio">
 <div class="faixa hero-montagem" aria-hidden="true"><img class="hero-foto" fetchpriority="high" src="fotos/flor-grande.jpg" alt=""><img src="fotos/manga.jpg" alt=""><img src="fotos/rosa-cruz.jpg" alt=""><img src="fotos/ancora.jpg" alt=""><img src="fotos/obra1.jpg" alt=""><img src="fotos/caveira.jpg" alt=""></div>
@@ -244,7 +246,7 @@ html.intro-ativa #abertura:not([hidden]) {
   </div></div>
 <div class="linha">Fine Line &nbsp; ✦ &nbsp; Blackwork &nbsp; ✦ &nbsp; Trash Polka</div>
 <div class="palco" tabindex="0" role="group" aria-label="Use as setas para navegar entre as fotos">
-<button aria-label="Foto anterior">←</button><img alt="Flor com teia" src="fotos/flor-grande.jpg" draggable="false"><button aria-label="Próxima foto">→</button></div>
+<button type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><img alt="Flor com teia" src="fotos/flor-grande.jpg" draggable="false"><button type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div>
 <div class="mini"><button aria-label="Ver Flor com teia" aria-pressed="true"><img loading="lazy" src="fotos/flor-grande.jpg" alt=""></button><button aria-label="Ver Manga de inspiração egípcia" aria-pressed="false"><img loading="lazy" src="fotos/manga.jpg" alt=""></button><button aria-label="Ver Rosa e cruz" aria-pressed="false"><img loading="lazy" src="fotos/rosa-cruz.jpg" alt=""></button><button aria-label="Ver Âncora e bússola" aria-pressed="false"><img loading="lazy" src="fotos/ancora.jpg" alt=""></button><button aria-label="Ver Caveira e rosas" aria-pressed="false"><img loading="lazy" src="fotos/obra1.jpg" alt=""></button><button aria-label="Ver Manga de caveiras" aria-pressed="false"><img loading="lazy" src="fotos/caveira.jpg" alt=""></button><button aria-label="Ver Flor em preto e cinza" aria-pressed="false"><img loading="lazy" src="fotos/flor.jpg" alt=""></button><button aria-label="Ver Rosa dos ventos" aria-pressed="false"><img loading="lazy" src="fotos/obra0.jpg" alt=""></button><button aria-label="Ver Escrita e flores" aria-pressed="false"><img loading="lazy" src="fotos/obra2.jpg" alt=""></button><button aria-label="Ver Escrita nas costas" aria-pressed="false"><img loading="lazy" src="fotos/escrita.jpg" alt=""></button></div>
 <div class="legenda sr-only" aria-live="polite" aria-atomic="true"><span>01 / 10 · Flor com teia</span></div></section>
 <section class="servicos-integrados" id="servicos" aria-labelledby="servicos-titulo">
