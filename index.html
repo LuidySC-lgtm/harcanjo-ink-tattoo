@@ -10,11 +10,16 @@
   <link rel="stylesheet" href="portfolio-home-sync.css?v=2">
   <link rel="stylesheet" href="redes-flutuantes.css?v=1">
   <link rel="stylesheet" href="avaliacoes-premium.css?v=1">
+  <link rel="stylesheet" href="midia-servicos.css?v=1">
   <script src="orcamento-guiado.js?v=3" defer></script>
   <script src="app.js?v=3" defer></script>
   <script src="portfolio-home-sync.js?v=2" defer></script>
   <script src="calendario.js" defer></script>
   <script src="festas-premium.js?v=1" defer></script>
+  <script src="tiktok-videos.js" defer></script>
+  <script src="midia-servicos.js?v=1" defer></script>
+  <script src="servicos-integrados.js?v=6" defer></script>
+  <script src="google-avaliacoes.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -25,7 +30,7 @@
       </a>
       <nav id="nav" aria-label="Navegação principal">
         <a class="active" href="#inicio">Início</a><a href="#portfolio">Portfólio</a>
-        <a href="#estudio">O estúdio</a><a href="#processo">Atendimento</a><a href="estudio.html">Mais do estúdio</a>
+        <a href="#estudio">O estúdio</a><a href="#processo">Atendimento</a><a href="#servicos">Serviços</a>
       </nav>
       <div class="header-actions">
         <button class="appearance" id="appearance" aria-label="Escolher aparência" aria-expanded="false" aria-controls="themes" title="Aparência">
@@ -134,6 +139,38 @@
       </div>
     </section>
 
+    <section class="section wrap media-section" id="videos-processo" aria-labelledby="titulo-videos">
+      <div class="section-kicker"><span class="line"></span> VÍDEOS DO ESTÚDIO</div>
+      <div class="section-head"><div><h2 id="titulo-videos">Tatuagens em <em>vídeo.</em></h2><p>Explore os vídeos do estúdio e conheça os detalhes de cada trabalho.</p></div>
+        <div class="media-controls"><button type="button" id="video-prev" aria-label="Vídeo anterior">←</button><button type="button" id="video-next" aria-label="Próximo vídeo">→</button></div>
+      </div>
+      <div class="media-track" id="media-track" tabindex="0" aria-label="Galeria de vídeos"></div>
+      <p class="media-position" id="media-position" aria-live="polite"></p>
+      <a class="reviews-write" href="#processo">Conhecer o processo ↗</a>
+      <a class="reviews-write" href="https://www.tiktok.com/@harcanjoink.tattoo" target="_blank" rel="noopener noreferrer">Ver perfil no TikTok ↗</a>
+      <dialog id="media-dialog" class="media-dialog" aria-labelledby="media-title">
+        <div class="media-dialog-head"><strong id="media-title"></strong><button type="button" id="media-close" aria-label="Fechar vídeo">×</button></div>
+        <div id="media-player"></div>
+        <a id="media-external" class="reviews-write" target="_blank" rel="noopener noreferrer">Abrir no TikTok ↗</a>
+      </dialog>
+    </section>
+    <section class="section wrap services-new" id="servicos" aria-labelledby="titulo-servicos">
+      <div class="section-kicker"><span class="line"></span> SERVIÇOS DO ESTÚDIO</div>
+      <h2 id="titulo-servicos">Serviços e <em>sorteios.</em></h2>
+      <p>Escolha como começar seu atendimento ou participe de uma campanha ativa.</p>
+      <div class="services-grid">
+        <button type="button" class="service-tile" data-quote><strong>Solicitar orçamento</strong><span>Conte sua ideia e envie ao estúdio. ↗</span></button>
+        <button type="button" class="service-tile" data-servico="cadastro" aria-expanded="false" aria-controls="servicos-formulario"><strong>Pré-consulta</strong><span>Preencha seu cadastro no HT Gestão.</span></button>
+        <a class="service-tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Harcanjo%20Ink%20Tattoo&amp;destination_place_id=ChIJnyHkeQ-03pQR6baogt0F6tA" target="_blank" rel="noopener noreferrer"><strong>Como chegar</strong><span>Abra a rota no Google Maps. ↗</span></a>
+        <button type="button" class="service-tile" id="servico-sorteio" data-servico="sorteio" aria-expanded="false" aria-controls="servicos-formulario" hidden><img id="servico-sorteio-arte" alt="" hidden><strong id="servico-sorteio-titulo">Sorteio do estúdio</strong><span id="servico-sorteio-premio">Participar do sorteio</span></button>
+      </div>
+      <p id="servicos-status" role="status"></p>
+      <div id="servicos-formulario" class="service-form" hidden>
+        <div class="media-dialog-head"><h3 id="servicos-form-titulo"></h3><button id="servicos-fechar" type="button" aria-label="Fechar formulário">×</button></div>
+        <iframe id="servicos-frame" title="Formulário do HT Gestão" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <a id="menu-sorteio" href="#servicos" hidden>Sorteio</a>
+    </section>
     <section class="section wrap reviews-section" id="avaliacoes" aria-labelledby="titulo-avaliacoes">
       <div class="reviews-card">
         <div class="reviews-mark" aria-hidden="true">G</div>
@@ -144,12 +181,15 @@
           <div class="reviews-actions">
             <a class="button" href="https://www.google.com/maps/place/?q=place_id:ChIJnyHkeQ-03pQR6baogt0F6tA" target="_blank" rel="noopener noreferrer">Ver avaliações ↗</a>
             <a class="reviews-write" href="https://search.google.com/local/writereview?placeid=ChIJnyHkeQ-03pQR6baogt0F6tA" target="_blank" rel="noopener noreferrer">Escrever avaliação ↗</a>
+            <button class="reviews-write" id="google-map-toggle" type="button" aria-expanded="false" aria-controls="google-map">Ver ficha no mapa aqui</button>
           </div>
+          <div id="google-reviews" hidden></div>
+          <div id="google-map" hidden></div>
         </div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><strong>Harcanjo Ink Tattoo</strong><span>Joinville, SC</span><a href="estudio.html#servicos">Serviços e sorteios</a><a href="estudio.html#redes">Redes e contato</a><a href="estudio.html#estudio">Vídeos e processo</a><a href="#titulo-avaliacoes">Avaliações</a><a href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20Harcanjo%20Ink%20Tattoo%21%20Gostaria%20de%20conversar%20sobre%20uma%20tatuagem." target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/harcanjoink_tattoo/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="#inicio">Voltar ao início ↑</a>
+  <footer><div class="wrap"><strong>Harcanjo Ink Tattoo</strong><span>Joinville, SC</span><a href="#servicos">Serviços e sorteios</a><a href="#contato">Redes e contato</a><a href="#videos-processo">Vídeos e processo</a><a href="#titulo-avaliacoes">Avaliações</a><a href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20Harcanjo%20Ink%20Tattoo%21%20Gostaria%20de%20conversar%20sobre%20uma%20tatuagem." target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/harcanjoink_tattoo/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="#inicio">Voltar ao início ↑</a>
 
   </div></footer>
   <dialog id="work-dialog" class="work-dialog">
@@ -161,7 +201,7 @@
     </div>
   </dialog>
 
-  <nav class="social-dock" aria-label="Redes sociais e contato">
+  <nav id="contato" class="social-dock" aria-label="Redes sociais e contato">
     <a class="social-whatsapp" href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20Harcanjo%20Ink%20Tattoo%21%20Conheci%20o%20est%C3%BAdio%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20tatuagem." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp" title="WhatsApp">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.4 7.6c.3-.3.8-.3 1 .1l1 2c.2.3.1.6-.2.9l-.6.6c.7 1.4 1.8 2.5 3.3 3.2l.7-.7c.3-.3.6-.3.9-.2l1.9.9c.4.2.5.6.3 1-.4.9-1.1 1.4-2.2 1.2-3.8-.8-6.9-3.8-7.7-7.4-.2-.7.6-1.3 1.6-1.6Z"/></svg>
     </a>
