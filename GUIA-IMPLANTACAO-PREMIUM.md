@@ -4,6 +4,8 @@
 
 O site público usa `index.html` como entrada e arquivos relativos à pasta do GitHub Pages. A prévia em `harcanjo-sites-publicacao` deve ser comparada com a versão pública antes da substituição. Manter os recursos existentes junto da nova entrada.
 
+Na página inicial, **Portfólio selecionado** usa a seleção editorial em `app.js` e as imagens de `assets/`. A seção **Trabalhos publicados** é sincronizada com o HT Gestão e respeita a opção Publicar no site. Editar ou retirar uma foto da seleção editorial exige alterar a lista local do site.
+
 ## Conferência funcional
 
 - Aparência e paletas em `aparencia.js`, `aparencia-painel.css` e folhas de cores. Preservar armazenamento local, modo Sistema e sincronização com HT Gestão.

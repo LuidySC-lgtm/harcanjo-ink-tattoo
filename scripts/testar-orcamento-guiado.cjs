@@ -28,6 +28,11 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     const evaluate=async expression=>{const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw Error(result.exceptionDetails.text);return result.result.value;};
     await send('Page.enable');await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'});
     for(let i=0;i<120;i++){if(await evaluate("!!document.querySelector('.orcamento-guiado')"))break;await delay(100);}
+    assert.equal(await evaluate("document.querySelectorAll('#gallery .work-card').length"),8);
+    await evaluate(`window.fetch=async()=>({ok:true,json:async()=>({items:[{id:'123e4567-e89b-42d3-a456-426614174000',title:'Publicado',style:'Blackwork',image:'https://studio-verde-tatuagens-18dez.roanbramble2048.chatgpt.site/portfolio-image/123e4567-e89b-42d3-a456-426614174000'}]})});document.dispatchEvent(new Event('visibilitychange'))`);
+    await delay(150);
+    assert.equal(await evaluate("document.querySelectorAll('#gallery .work-card').length"),8);
+    assert.equal(await evaluate("document.querySelectorAll('#gallery-published .work-card').length"),1);
     await evaluate(`window.testCalls=[];window.testOpened=[];window.fetch=async (url,options)=>{window.testCalls.push({url,body:JSON.parse(options.body)});if(window.testFail){window.testFail=false;throw Error('offline')}return {ok:true,json:async()=>({ok:true,id:'test'})}};window.open=(url)=>{window.testOpened.push(url);return null};document.querySelector('[data-quote]').click()`);
     assert.equal(await evaluate("document.querySelector('.orcamento-guiado').open"),true);
     await evaluate(`(()=>{const f=document.querySelector('.orcamento-guiado form');for(const [name,value] of Object.entries({nome:'Cliente Teste',whatsapp:'47999999999',local:'Antebraço',ideia:'Rosa com folhas',tamanho:'20 cm'}))f.elements.namedItem(name).value=value;f.elements.namedItem('consent').checked=true;window.testFail=true;f.requestSubmit()})()`);

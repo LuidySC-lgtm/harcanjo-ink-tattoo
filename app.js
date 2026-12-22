@@ -120,20 +120,11 @@ function openWork(work) {
   $('#work-style').textContent = 'Estilo de referência · ' + work.style;
   workDialog.showModal();
 }
+window.htOpenPortfolioWork = openWork;
 $('#work-quote').addEventListener('click', () => {
   workDialog.close();
   window.harcanjoOrcamentoProjeto?.(currentWork,document.querySelector('[data-quote]'));
 });
-window.htSetPortfolioWorks = items => {
-  works.splice(0,works.length,...items);
-  filter='Todos';
-  all('[data-filter]').forEach(button=>{
-    const selected=button.dataset.filter==='Todos';
-    button.classList.toggle('selected',selected);
-    button.setAttribute('aria-pressed',String(selected));
-  });
-  renderGallery();
-};
 all('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
 all('dialog').forEach(dialog => dialog.addEventListener('click', event => {
   if (event.target === dialog) {
