@@ -1,21 +1,39 @@
-# Equipe técnica do site Harcanjo
+# Equipe técnica virtual — HT Gestão e Harcanjo Ink Tattoo
 
-As responsabilidades abaixo organizam o trabalho dos agentes de programação. A coordenação revisa a integração de cada entrega.
+A coordenação integra as entregas dos dois projetos. Os nomes identificam especialidades de agentes de IA e permitem solicitar a participação de cada setor. Os agentes são acionados conforme a tarefa, sem contratação de pessoas ou execução permanente.
 
-| Responsabilidade | Responsável nesta entrega | Arquivos e diretórios |
-| --- | --- | --- |
-| Coordenação técnica | Agente Codex `coordenacao` | Revisão da estrutura, dependências e validação conjunta |
-| Design | Codex principal | `aparencia-painel.css`, `interacoes-galeria.css` e estilos do site |
-| Front-end | Codex principal | `index.html`, `aparencia.js`, `atalhos-sociais.js`, `instagram-status.js` |
-| Integração e back-end | Codex principal | `ht-gestao-github/src/`, especialmente `portfolio-routes.js` e `worker.js` no projeto HT Gestão |
-| QA | Codex principal | `scripts/testar-interface.cjs` e verificações do GitHub Pages |
+| Nome | Setor | Responsabilidade | Área principal |
+| --- | --- | --- | --- |
+| Marina | Coordenação | Distribuir tarefas, resolver dependências e reunir a entrega | Ambos os projetos |
+| Camila | Design | Identidade visual, cores, componentes e acabamento | Site, estilos e interface do HT Gestão |
+| Lucas | Front-end | Telas, interações e responsividade | Site `index.html`, CSS e JS; HT Gestão `src/` |
+| André | Back-end | Rotas, regras de negócio e integrações | HT Gestão `src/worker.js`, `src/portfolio-routes.js` |
+| Beatriz | Arquitetura e estrutura | Organização dos módulos e contratos de integração | Ambos os projetos e documentação |
+| Pedro | QA | Testes funcionais, regressões e validação da entrega | HT Gestão `tests/`, `scripts/`; site `scripts/` |
+| Bruno | Publicação | Fluxo de deploy, versões e reversão | Ambos os projetos `.github/workflows/` |
+| Helena | Segurança | Autorização, privacidade e validação de entradas | HT Gestão `src/` e integrações públicas |
+| Rafael | Monitoramento | Saúde dos serviços, falhas e sincronização | Workflows e registros de execução |
+| Diego | Desempenho | Tempo de abertura, imagens e cache | Interface do site e HT Gestão |
+| Luiza | Acessibilidade | Teclado, foco, contraste e leitores de tela | Interfaces de ambos os projetos |
+| Gabriela | Dados e backups | Exportação, restauração e integridade | HT Gestão `src/local-backup.js`, `src/image-backup.js` |
+| Fernanda | Produto | Priorizar fluxos úteis ao estúdio | Clientes, orçamento, agenda, portfólio e sorteios |
+| Isabela | UX | Simplificar jornadas e mensagens | Formulários, navegação e publicação |
 
-O seletor e os links sociais funcionam no site estático. Esta entrega não exige alteração no servidor do HT Gestão.
+## Como chamar
 
-## Testes da interface
+Peça pelo nome ou pelo setor, por exemplo, “Helena, revise a publicação de fotos” ou “Isabela e Lucas, melhorem o cadastro”. A coordenação identifica os arquivos, aciona os especialistas relevantes quando disponíveis, integra as mudanças e valida a entrega com QA. Mudanças de publicação e dados devem seguir as permissões da tarefa.
 
-Com Node.js 22 ou superior e Chrome ou Chromium instalado, execute `node scripts/testar-interface.cjs` a partir deste diretório.
+## Revisão inicial
 
-Use `HT_BROWSER` para informar outro executável compatível. A variável `HT_CAPTURAS` pode indicar uma pasta para salvar capturas dos testes.
+- Helena recomenda verificar a confiança nos cabeçalhos de autenticação no ambiente de produção e revisar limites das rotas públicas.
+- Rafael recomenda executar testes de interface antes da publicação e acompanhar falhas de sincronização.
+- Diego recomenda medir o tempo de abertura e revisar o atraso mínimo de carregamento.
+- Luiza recomenda melhorar o foco ao abrir o painel de aparência e testar navegação por teclado.
+- Gabriela recomenda testar restauração isolada e conferir cobertura das cópias.
+- Fernanda e Isabela recomendam tornar o estado de publicação do portfólio mais claro.
 
-Os testes conferem o cabeçalho durante a rolagem, os limites do painel, as opções de aparência, o modo do sistema, o fechamento e os destinos de contato em três larguras.
+Estas são recomendações de revisão estática. Serviços de monitoramento contínuo e restaurações em produção não foram ativados por esta organização.
+
+## Testes do site
+
+Com Node.js 22 ou superior e Chrome ou Chromium instalado, execute `node scripts/testar-interface.cjs` no diretório do site. Use `HT_BROWSER` para indicar outro executável e `HT_CAPTURAS` para a pasta de capturas.
