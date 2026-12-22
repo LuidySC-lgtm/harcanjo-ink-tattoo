@@ -35,7 +35,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     const send=(method,params={})=>new Promise((r,j)=>{const n=++id;pending.set(n,[r,j]);ws.send(JSON.stringify({id:n,method,params}));});
     const evaluate=async expression=>(await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})).result.value;
     await send('Page.enable');
-    await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'});
+    await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/estudio.html'});
     for(let i=0;i<100;i++){if(await evaluate("document.readyState==='complete' && !!document.querySelector('.contato-direct-flutuante') && !document.documentElement.classList.contains('intro-ativa')"))break;await delay(100);}
     await delay(2000);
     for(const [width,height] of [[1440,900],[768,1024],[390,844]]){

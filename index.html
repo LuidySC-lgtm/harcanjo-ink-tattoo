@@ -1,432 +1,144 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Harcanjo Ink Tattoo | Tatuagem em Joinville, SC</title>
-<script src="aparencia.js?v=6"></script>
-<script src="festas.js?v=1" defer></script>
-<script src="servicos-integrados.js?v=4" defer></script>
-<link rel="stylesheet" href="servicos-integrados.css?v=1">
-<meta name="description" content="Fine Line, Blackwork e Trash Polka em Joinville. Veja tatuagens e flashes e converse com a Harcanjo Ink Tattoo.">
-<style>
-/* A abertura funciona antes de a folha de estilos e as fotos terminarem de carregar. */
-#abertura[hidden]{display:none!important}
-html.intro-ativa #abertura:not([hidden]){position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 48% 50%,#102619,#080c09 65%,#040605)}
-#abertura .abertura-fundo{position:absolute;left:48%;top:50%;width:min(110vw,1550px);height:auto;opacity:.18;transform:translate(-50%,-50%);pointer-events:none}
-#abertura .abertura-centro{position:relative;z-index:2;width:min(84vw,560px);text-align:center}
-#abertura .abertura-logo{display:block;width:100%;height:auto;background:none;box-shadow:none}
-#abertura .barra{position:relative;width:74%;height:5px;margin:58px auto 12px;background:#ffffff32;border-radius:8px;overflow:visible}
-#abertura .barra:before{content:'';display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#13854e,#e5c36b);transform-origin:left;transform:scaleX(var(--fracao,0))}
-#abertura .caneta-tattoo{position:absolute;left:var(--progresso,0%);bottom:2px;width:51px;height:68px;transform:translateX(-30%);pointer-events:none}
-#abertura .caneta-tattoo svg{width:100%;height:100%}
-#abertura .progresso-texto{color:#ead18d;font:bold 11px/1.5 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-/* Abertura acompanha a aparência desde o primeiro quadro. */
-:root {
-  --abertura-fundo:#040605;--abertura-centro:#102619;--abertura-meio:#080c09;
-  --abertura-cor:#13854e;--abertura-luz:#e5c36b;--abertura-texto:#ead18d;
-  --abertura-trilho:#ffffff32;--abertura-metal:#ad8133;--abertura-logo:url("logo-harcanjo.png");
-}
-:root[data-paleta="dourado"] {
-  --abertura-centro:#30220e;--abertura-meio:#140e06;--abertura-logo:url("logo-harcanjo-dourado.png");
-  --abertura-cor:#a87520;--abertura-luz:#f1cf82;--abertura-texto:#f1cf82;--abertura-metal:#b48632;
-}
-:root[data-paleta="jade"] {
-  --abertura-centro:#0b292b;--abertura-meio:#061416;--abertura-logo:url("logo-harcanjo-jade.png");
-  --abertura-cor:#098b8d;--abertura-luz:#80d9d5;--abertura-texto:#9ce3dd;--abertura-metal:#098b8d;
-}
-:root[data-aparencia="claro"] {
-  --abertura-logo:url("logo-harcanjo.png");--abertura-fundo:#dce5de;--abertura-centro:#f2f5f0;--abertura-meio:#e8eee9;
-  --abertura-cor:#176b43;--abertura-luz:#a87520;--abertura-texto:#415548;--abertura-trilho:#a7bbad;
-}
-:root[data-aparencia="claro"][data-paleta="dourado"] {
-  --abertura-fundo:#e2d8c3;--abertura-centro:#f6f0e3;--abertura-meio:#eee8dc;
-  --abertura-cor:#845b13;--abertura-texto:#5c4c33;--abertura-trilho:#c9b994;
-}
-:root[data-aparencia="claro"][data-paleta="jade"] {
-  --abertura-fundo:#cedfdb;--abertura-centro:#edf4f1;--abertura-meio:#e2edeb;
-  --abertura-cor:#006a70;--abertura-texto:#375458;--abertura-trilho:#a5c3be;
-}
-html.intro-ativa #abertura:not([hidden]) {
-  background:radial-gradient(ellipse at 48% 50%,var(--abertura-centro),var(--abertura-meio) 65%,var(--abertura-fundo));
-}
-#abertura :is(.abertura-logo,.abertura-fundo) {content:var(--abertura-logo)}
-#abertura .barra {background:var(--abertura-trilho)}
-#abertura .barra:before {background:linear-gradient(90deg,var(--abertura-cor),var(--abertura-luz))}
-#abertura .progresso-texto {color:var(--abertura-texto)}
-#abertura #metal-caneta stop:nth-child(3) {stop-color:var(--abertura-metal)}
-#abertura .caneta-tattoo rect[fill="#0b6840"],
-#abertura .caneta-tattoo rect[fill="#087442"] {fill:var(--abertura-cor)}
-#abertura .caneta-tattoo path[stroke="#69d59a"] {stroke:var(--abertura-luz)}
-:root[data-aparencia="claro"] #abertura .abertura-fundo {opacity:.055}
-</style>
-<script>
-(()=>{
- const root=document.documentElement, movimento=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let layer,quadro,limite,fecharTimer,inicio,fechou=false;
- const fechar=()=>{
-  if(fechou)return;fechou=true;cancelAnimationFrame(quadro);clearTimeout(limite);clearTimeout(fecharTimer);
-  root.classList.remove('intro-ativa');(layer||document.getElementById('abertura'))?.remove();
- };
- root.classList.add('intro-ativa');
- // O limite independe de imagens, fontes e eventos de carregamento.
- limite=setTimeout(fechar,3600);
- const executar=agora=>{
-  if(fechou)return;
-  if(!layer){
-   layer=document.getElementById('abertura');
-   if(!layer){quadro=requestAnimationFrame(executar);return}
-   inicio=agora;layer.hidden=false;layer.addEventListener('click',fechar,{once:true});
-  }
-  const tempo=agora-inicio, p=Math.min(100,Math.floor(100*tempo/1600));
-  const pronto=window.estiloPronto||tempo>=2300;
-  const visual=p===100&&!pronto?95:(movimento?Math.floor(p/25)*25:p);
-  layer.style.setProperty('--progresso',visual+'%');layer.style.setProperty('--fracao',visual/100);
-  const valor=layer.querySelector('.progresso-texto span');if(valor)valor.textContent=visual+'%';
-  if(p>=100&&pronto){layer.classList.add('pronta');fecharTimer=setTimeout(fechar,movimento?0:250);return}
-  quadro=requestAnimationFrame(executar);
- };
- quadro=requestAnimationFrame(executar);
- addEventListener('pageshow',e=>{if(e.persisted)fechar()});
- addEventListener('keydown',e=>{if(e.key==='Tab')fechar()},{once:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)fechar()});
-})();
-</script>
-<link rel="stylesheet" href="estilo.css?v=galeria55" media="print" onload="this.onload=null;this.media='all';window.estiloPronto=true" onerror="window.estiloPronto=true">
-<noscript><link rel="stylesheet" href="estilo.css?v=galeria55"></noscript><link rel="stylesheet" href="redes.css?v=4"><link rel="stylesheet" href="botoes.css?v=5"><link rel="stylesheet" href="processo.css?v=4"><link rel="stylesheet" href="aparencia.css?v=2"><link rel="stylesheet" href="logo-e-orientacoes.css?v=1"><link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="icone-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="icone-180.png" sizes="180x180">
-<link rel="icon" type="image/png" href="icone-192.png" sizes="192x192">
-<link rel="icon" type="image/png" href="icone-512.png" sizes="512x512"><link rel="stylesheet" href="stories.css?v=4">
-<style>#direct-mensagem:not([hidden]){display:block;width:min(100%,560px);min-height:110px;margin:12px auto;padding:12px;border-radius:10px;font:16px/1.4 Arial,sans-serif}#direct-status:empty{display:none}#direct-instrucao,#direct-status{font-size:14px}/* Abertura acompanha a aparência desde o primeiro quadro. */
-:root {
-  --abertura-fundo:#040605;--abertura-centro:#102619;--abertura-meio:#080c09;
-  --abertura-cor:#13854e;--abertura-luz:#e5c36b;--abertura-texto:#ead18d;
-  --abertura-trilho:#ffffff32;--abertura-metal:#ad8133;--abertura-logo:url("logo-harcanjo.png");
-}
-:root[data-paleta="dourado"] {
-  --abertura-centro:#30220e;--abertura-meio:#140e06;--abertura-logo:url("logo-harcanjo-dourado.png");
-  --abertura-cor:#a87520;--abertura-luz:#f1cf82;--abertura-texto:#f1cf82;--abertura-metal:#b48632;
-}
-:root[data-paleta="jade"] {
-  --abertura-centro:#0b292b;--abertura-meio:#061416;--abertura-logo:url("logo-harcanjo-jade.png");
-  --abertura-cor:#098b8d;--abertura-luz:#80d9d5;--abertura-texto:#9ce3dd;--abertura-metal:#098b8d;
-}
-:root[data-aparencia="claro"] {
-  --abertura-logo:url("logo-harcanjo.png");--abertura-fundo:#dce5de;--abertura-centro:#f2f5f0;--abertura-meio:#e8eee9;
-  --abertura-cor:#176b43;--abertura-luz:#a87520;--abertura-texto:#415548;--abertura-trilho:#a7bbad;
-}
-:root[data-aparencia="claro"][data-paleta="dourado"] {
-  --abertura-fundo:#e2d8c3;--abertura-centro:#f6f0e3;--abertura-meio:#eee8dc;
-  --abertura-cor:#845b13;--abertura-texto:#5c4c33;--abertura-trilho:#c9b994;
-}
-:root[data-aparencia="claro"][data-paleta="jade"] {
-  --abertura-fundo:#cedfdb;--abertura-centro:#edf4f1;--abertura-meio:#e2edeb;
-  --abertura-cor:#006a70;--abertura-texto:#375458;--abertura-trilho:#a5c3be;
-}
-html.intro-ativa #abertura:not([hidden]) {
-  background:radial-gradient(ellipse at 48% 50%,var(--abertura-centro),var(--abertura-meio) 65%,var(--abertura-fundo));
-}
-#abertura :is(.abertura-logo,.abertura-fundo) {content:var(--abertura-logo)}
-#abertura .barra {background:var(--abertura-trilho)}
-#abertura .barra:before {background:linear-gradient(90deg,var(--abertura-cor),var(--abertura-luz))}
-#abertura .progresso-texto {color:var(--abertura-texto)}
-#abertura #metal-caneta stop:nth-child(3) {stop-color:var(--abertura-metal)}
-#abertura .caneta-tattoo rect[fill="#0b6840"],
-#abertura .caneta-tattoo rect[fill="#087442"] {fill:var(--abertura-cor)}
-#abertura .caneta-tattoo path[stroke="#69d59a"] {stroke:var(--abertura-luz)}
-:root[data-aparencia="claro"] #abertura .abertura-fundo {opacity:.055}
-</style><link rel="stylesheet" href="videos-selecao.css?v=1">
-<link rel="stylesheet" href="galeria-instagram.css?v=1">
-<link rel="stylesheet" href="instagram-publicacoes.css?v=1">
-<link rel="stylesheet" href="portfolio-gestao.css?v=3">
-<script src="portfolio-gestao.js?v=3" defer></script>
-<link rel="stylesheet" href="site-destaques.css?v=1">
-<script src="site-destaques.js?v=1" defer></script>
-<script src="instagram-publicacoes.js?v=1" defer></script>
-<link rel="stylesheet" href="padrao-cores.css?v=1">
-<link rel="stylesheet" href="visualizador-fotos.css?v=1">
-<link rel="stylesheet" href="contatos-flutuantes.css?v=2"><link rel="stylesheet" href="claro-suave.css?v=1">
-<link rel="stylesheet" href="interacoes-galeria.css?v=1">
-<script src="atalhos-sociais.js?v=3" defer></script>
-<link rel="stylesheet" href="aparencia-ajustes.css?v=2">
-<link rel="stylesheet" href="festas-aparencia.css?v=1">
-<link rel="stylesheet" href="aparencia-painel.css?v=1">
+<html lang="pt-BR" data-theme="jade">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101414">
+  <title>Harcanjo Ink Tattoo | Tatuagem autoral em Joinville</title>
+  <link rel="stylesheet" href="estilo-premium.css?v=2">
+  <link rel="stylesheet" href="orcamento-guiado.css?v=2">
+  <link rel="stylesheet" href="portfolio-home-sync.css?v=1">
+  <script src="orcamento-guiado.js?v=3" defer></script>
+  <script src="app.js?v=1" defer></script>
+  <script src="portfolio-home-sync.js?v=1" defer></script>
+  <script src="calendario.js" defer></script>
+  <script src="festas-premium.js?v=1" defer></script>
 </head>
-<body id="inicio">
-<div id="abertura" hidden aria-hidden="true">
-<img class="abertura-fundo" src="logo-harcanjo.png" alt="" fetchpriority="high">
-<div class="abertura-centro"><div class="logo-luz"><img class="abertura-logo" src="logo-harcanjo.png" width="1536" height="886" alt="" fetchpriority="high"><span class="brilho-logo"></span></div>
-<div class="barra"><span class="caneta-tattoo"><svg viewBox="0 0 60 80" aria-hidden="true">
-<defs><linearGradient id="metal-caneta" x1="0" x2="1"><stop stop-color="#70501e"/><stop offset=".32" stop-color="#f7de8a"/><stop offset=".62" stop-color="#ad8133"/><stop offset="1" stop-color="#513813"/></linearGradient></defs>
-<g transform="rotate(20 30 42)" stroke="#38280f" stroke-width="1.2" stroke-linejoin="round">
-<rect x="23" y="3" width="14" height="8" rx="3" fill="#0b6840"/><rect x="19" y="9" width="22" height="32" rx="8" fill="url(#metal-caneta)"/>
-<path d="M22 15h16M22 19h16M22 23h16" stroke="#786025"/><rect x="18" y="37" width="24" height="21" rx="5" fill="#087442"/>
-<path d="M20 42h20M20 46h20M20 50h20M21 54h18" stroke="#69d59a"/><path d="M22 58h16l-6 10h-4z" fill="url(#metal-caneta)"/><path d="M30 68v10" stroke="#f4d581" stroke-width="1.5"/>
-</g></svg></span></div><div class="progresso-texto">Carregando <span>0%</span></div></div>
-</div>
-<header><a class="marca" href="#inicio" aria-label="Harcanjo Ink Tattoo — Início"><img src="logo-harcanjo.png" width="1536" height="886" alt="Harcanjo Ink Tattoo"></a>
-<nav id="menu"><a href="#servicos">Serviços</a><a href="#portfolio">Galeria</a><a href="#sobre">Estúdio</a><a href="#redes">Siga-nos</a><a href="#estudio">Processo</a><a href="#cuidados">Cuidados</a><a href="#guia-cicatrizacao">Cicatrização</a><a href="#localizacao">Localização</a><a id="menu-sorteio" href="#servico-sorteio" hidden>Sorteio</a></nav>
-<button id="abrir-aparencia" class="abrir-aparencia" type="button" aria-label="Personalizar aparência" title="Personalizar aparência" aria-expanded="false" aria-controls="painel-aparencia">
-<svg class="icone-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
-<svg class="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.5A9 9 0 0 1 8.5 3.5a9 9 0 1 0 12 12Z"/></svg>
-</button>
-<div id="painel-aparencia" aria-labelledby="aparencia-titulo" hidden>
-<div class="painel-aparencia-topo"><h2 id="aparencia-titulo">Aparência</h2><button type="button" id="fechar-aparencia" aria-label="Fechar aparência">×</button></div>
-<fieldset><legend>Modo</legend><div class="aparencia-opcoes">
-<button type="button" data-modo="claro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>Claro</button>
-<button type="button" data-modo="escuro" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A9 9 0 0 1 8.5 3.5a9 9 0 1 0 12 12Z"/></svg>Escuro</button>
-<button type="button" data-modo="sistema" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Sistema</button>
-</div></fieldset>
-<fieldset><legend>Cor</legend><div class="aparencia-opcoes">
-<button type="button" data-paleta="esmeralda" aria-pressed="true"><span class="amostra-paleta" aria-hidden="true"></span>Esmeralda</button>
-<button type="button" data-paleta="dourado" aria-pressed="false"><span class="amostra-paleta" aria-hidden="true"></span>Dourado</button>
-<button type="button" data-paleta="jade" aria-pressed="false"><span class="amostra-paleta" aria-hidden="true"></span>Jade</button>
-</div></fieldset>
-</div>
-<button id="abrir" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
-</header>
-<main>
-<section class="hero" aria-label="Destaques do estúdio">
-<div class="faixa hero-montagem" aria-hidden="true"><img class="hero-foto" fetchpriority="high" src="fotos/flor-grande.jpg" alt=""><img src="fotos/manga.jpg" alt=""><img src="fotos/rosa-cruz.jpg" alt=""><img src="fotos/ancora.jpg" alt=""><img src="fotos/obra1.jpg" alt=""><img src="fotos/caveira.jpg" alt=""></div>
-<div class="hero-conteudo"><h1>Da ideia <em>à pele.</em></h1><p class="sobretitulo">Harcanjo Ink Tattoo · Joinville, SC · Mais de 12 anos de experiência</p>
-<div class="hero-acoes"><button type="button" class="hero-orcamento" data-hero-quote>Solicitar orçamento <span aria-hidden="true">↗</span></button><a href="#portfolio">Explorar galeria</a></div></div>
-<div class="hero-controle"><span id="hero-contagem" aria-live="polite">01 / 06</span><button id="hero-anterior" aria-label="Destaque anterior">‹</button><button id="hero-proximo" aria-label="Próximo destaque">›</button></div>
-</section>
-<section class="avaliacoes-google" aria-labelledby="titulo-avaliacoes">
-<div class="avaliacoes-painel"><div class="avaliacoes-arte" aria-hidden="true" hidden><div class="arte-figura"><img alt=""><div class="arte-ano" hidden>
-<svg class="arte-letras" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs>
- <linearGradient id="metal-letras" x1="0" y1="0" x2=".12" y2="1">
-  <stop stop-color="#fffef7"/><stop offset=".34" stop-color="#fff6e3"/><stop offset=".48" stop-color="#c7a36a"/><stop offset=".51" stop-color="#fff2cf"/><stop offset=".82" stop-color="#e6c38a"/><stop offset="1" stop-color="#f9e1b2"/>
- </linearGradient>
- <g id="letras-ano-novo" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-weight="900">
-  <text x="150" y="117" font-size="70" letter-spacing="-4">ano</text>
-  <text x="150" y="180" font-size="70" letter-spacing="-4">novo</text>
-  <text x="150" y="234" font-size="43" font-family="Georgia, serif" letter-spacing="-2">2027</text>
- </g>
- <g id="letra-feliz" font-family="Great Vibes, cursive" font-size="48" text-anchor="middle" transform="rotate(-12 214 143)"><text x="214" y="151">Feliz</text></g>
-</defs>
-<g stroke-linejoin="round" paint-order="stroke fill">
- <use href="#letras-ano-novo" transform="translate(5 7)" fill="#38210e" stroke="#38210e" stroke-width="3"/>
- <use href="#letras-ano-novo" transform="translate(3 4)" fill="#94602a" stroke="#6f451d" stroke-width="2.5"/>
- <use href="#letras-ano-novo" transform="translate(1 2)" fill="#c39754" stroke="#a87536" stroke-width="2"/>
- <use href="#letras-ano-novo" fill="url(#metal-letras)" stroke="#bd965d" stroke-width="1.4"/>
- <use href="#letra-feliz" transform="translate(2 3)" fill="#704317" stroke="#704317" stroke-width="1.7"/>
- <use href="#letra-feliz" fill="#ffe6a9" stroke="#b88b43" stroke-width=".65"/>
-</g></svg>
-</div></div><div class="arte-legenda" hidden>Feliz Natal</div></div>
-<div class="avaliacoes-conteudo"><span class="avaliacoes-rotulo">Experiência dos clientes</span><h2 id="titulo-avaliacoes">Avaliações no Google</h2>
-<div id="google-resultados" aria-live="polite"><p>Confira as avaliações e os comentários do estúdio diretamente no Google.</p></div>
-<div class="festival-contagem" hidden><p class="festival-titulo"></p><div class="festival-tempo" aria-label="Tempo restante" aria-live="off">
-<span><b data-tempo="dias">00</b><small>dias</small></span><span><b data-tempo="horas">00</b><small>horas</small></span><span><b data-tempo="minutos">00</b><small>min</small></span><span><b data-tempo="segundos">00</b><small>seg</small></span></div></div>
-<a class="avaliacoes-link" href="https://search.google.com/local/writereview?placeid=ChIJnyHkeQ-03pQR6baogt0F6tA" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">★</span> Faça sua avaliação no Google</a></div></div>
-</section>
-<section id="localizacao" class="localizacao-destaque" aria-labelledby="titulo-localizacao">
-<div class="localizacao-painel"><div class="localizacao-titulo"><span>Localização</span><h2 id="titulo-localizacao">Visite o estúdio</h2><p>Harcanjo Ink Tattoo · Paranaguamirim, Joinville, SC</p></div>
-<div class="mapa"><iframe title="Localização da Harcanjo Ink Tattoo no Google Maps" src="https://maps.google.com/maps?q=-26.3419524,-48.7914667&amp;hl=pt-BR&amp;z=16&amp;output=embed" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-<a class="ficha-google localizacao-botao" href="https://www.google.com/maps/place/?q=place_id:ChIJnyHkeQ-03pQR6baogt0F6tA" target="_blank" rel="noopener noreferrer">Abrir localização no Google Maps</a>
-</div></section>
-<a class="stories-flutuante" href="https://www.instagram.com/harcanjoink_tattoo/" target="_blank" rel="noopener noreferrer" aria-label="Abrir perfil no Instagram" title="Instagram">
-  <span class="stories-anel-flutuante">
-    <svg class="stories-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-    <img class="stories-foto" src="instagram-perfil-publico.jpg" alt="">
-  </span>
-  <span class="stories-contador" aria-hidden="true" hidden></span>
-</a>
-<script src="instagram-status.js?v=3" defer></script>
-<section id="destaques-gestao" class="destaques-gestao" aria-labelledby="destaques-titulo" hidden>
-<div class="destaques-cabecalho"><div><span>Seleção do estúdio</span><h2 id="destaques-titulo">Tatuagens em destaque</h2></div><a href="#portfolio">Ver galeria completa →</a></div>
-<div class="destaques-grade"></div>
-<dialog class="destaques-dialogo" aria-label="Tatuagem em destaque"><button type="button" class="destaques-fechar" aria-label="Fechar">×</button><img alt=""><p></p></dialog>
-</section>
-<section id="portfolio" aria-label="Galeria de tatuagens"><div class="portfolio-topo"><div><em>Galeria</em><h2>Trabalhos na pele</h2></div>  <div class="redes-links">
-    <a class="redes-link instagram" href="https://www.instagram.com/harcanjoink_tattoo/" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f48eb4" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#f48eb4" stroke="none"/></svg>Instagram
-    </a>
-    <a class="redes-link tiktok" href="https://www.tiktok.com/@harcanjoink.tattoo" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#43d5cf" d="M14 2h3c.2 3 2 4.8 5 5v3c-2 .1-3.8-.5-5-1.5V17a6 6 0 1 1-6-6h1v3.3a3 3 0 1 0 2 2.8z"/><path fill="#f75e80" d="M15 2h3c.2 3 2 4.8 5 5v3c-2 .1-3.8-.5-5-1.5V17a6 6 0 1 1-6-6h1v3.3a3 3 0 1 0 2 2.8z"/><path fill="#fff" d="M14.5 2h3c.2 3 2 4.8 5 5v2.5c-2 .1-3.7-.5-5-1.5v9a5.5 5.5 0 1 1-5.5-5.5h.7v2.9a2.8 2.8 0 1 0 1.8 2.7z"/></svg>TikTok
-    </a>
-  </div></div>
-<div class="linha">Fine Line &nbsp; ✦ &nbsp; Blackwork &nbsp; ✦ &nbsp; Trash Polka</div>
-<div class="palco" tabindex="0" role="group" aria-label="Use as setas para navegar entre as fotos">
-<button type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><img alt="Flor com teia" src="fotos/flor-grande.jpg" draggable="false"><button type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div>
-<div class="mini"><button aria-label="Ver Flor com teia" aria-pressed="true"><img loading="lazy" src="fotos/flor-grande.jpg" alt=""></button><button aria-label="Ver Manga de inspiração egípcia" aria-pressed="false"><img loading="lazy" src="fotos/manga.jpg" alt=""></button><button aria-label="Ver Rosa e cruz" aria-pressed="false"><img loading="lazy" src="fotos/rosa-cruz.jpg" alt=""></button><button aria-label="Ver Âncora e bússola" aria-pressed="false"><img loading="lazy" src="fotos/ancora.jpg" alt=""></button><button aria-label="Ver Caveira e rosas" aria-pressed="false"><img loading="lazy" src="fotos/obra1.jpg" alt=""></button><button aria-label="Ver Manga de caveiras" aria-pressed="false"><img loading="lazy" src="fotos/caveira.jpg" alt=""></button><button aria-label="Ver Flor em preto e cinza" aria-pressed="false"><img loading="lazy" src="fotos/flor.jpg" alt=""></button><button aria-label="Ver Rosa dos ventos" aria-pressed="false"><img loading="lazy" src="fotos/obra0.jpg" alt=""></button><button aria-label="Ver Escrita e flores" aria-pressed="false"><img loading="lazy" src="fotos/obra2.jpg" alt=""></button><button aria-label="Ver Escrita nas costas" aria-pressed="false"><img loading="lazy" src="fotos/escrita.jpg" alt=""></button></div>
-<div class="legenda sr-only" aria-live="polite" aria-atomic="true"><span>01 / 10 · Flor com teia</span></div></section>
-<section class="servicos-integrados" id="servicos" aria-labelledby="servicos-titulo">
-  <div class="servicos-cabecalho">
-    <em>Atendimento do estúdio</em>
-    <h2 id="servicos-titulo">Reserve um serviço</h2>
-    <p>Escolha uma opção para começar por aqui.</p>
-  </div>
-  <div class="servicos-grade">
-    <a class="servico-cartao" href="https://wa.me/554792325940?text=Oi%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20da%20Harcanjo%20Ink%20Tattoo%20e%20curti%20muito%20o%20teu%20trabalho%21%20T%C3%B4%20pensando%20em%20fazer%20uma%20tattoo%20e%20queria%20te%20contar%20minha%20ideia%20pra%20pedir%20um%20or%C3%A7amento.">
-      <strong>Agende sua tatuagem</strong><span>Entre em contato pelo WhatsApp.</span>
-    </a>
-    <a class="servico-cartao" href="https://www.google.com/maps/dir/?api=1&amp;destination=Harcanjo%20Ink%20Tattoo&amp;destination_place_id=ChIJnyHkeQ-03pQR6baogt0F6tA">
-      <strong>Como chegar</strong><span>Veja a rota até o estúdio.</span>
-    </a>
-    <button class="servico-cartao" type="button" data-servico="cadastro" aria-expanded="false" aria-controls="servicos-formulario">
-      <strong>Pré-consulta</strong><span>Faça seu cadastro aqui no site.</span>
-    </button>
-    <button class="servico-cartao" type="button" id="servico-sorteio" data-servico="sorteio" aria-expanded="false" aria-controls="servicos-formulario" hidden>
-      <img id="servico-sorteio-arte" alt="" hidden><strong id="servico-sorteio-titulo">Sorteio do estúdio</strong><span id="servico-sorteio-premio">Participe do sorteio.</span>
-    </button>
-  </div>
-  <p id="servicos-status" role="status"></p>
-  <div id="servicos-formulario" class="servicos-formulario" hidden>
-    <div class="servicos-formulario-topo">
-      <h3 id="servicos-form-titulo"></h3>
-      <button id="servicos-fechar" type="button" aria-label="Fechar formulário">Fechar ×</button>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#inicio" aria-label="Harcanjo Ink Tattoo, início">
+        <img id="brand-logo" src="assets/logo-jade.png" alt="Harcanjo Ink Tattoo">
+      </a>
+      <nav id="nav" aria-label="Navegação principal">
+        <a class="active" href="#inicio">Início</a><a href="#portfolio">Portfólio</a>
+        <a href="#estudio">O estúdio</a><a href="#processo">Atendimento</a><a href="estudio.html">Mais do estúdio</a>
+      </nav>
+      <div class="header-actions">
+        <button class="appearance" id="appearance" aria-label="Escolher aparência" aria-expanded="false" aria-controls="themes" title="Aparência">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A9 9 0 0 1 8.5 3.5a9 9 0 1 0 12 12Z"/></svg>
+        </button>
+        <button class="button header-quote" data-quote>Solicitar orçamento <span aria-hidden="true">↗</span></button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
+      </div>
+      <div class="themes" id="themes" hidden>
+        <strong>Aparência</strong>
+        <div class="theme-options" aria-label="Modo de aparência">
+          <button data-mode="claro" aria-pressed="false">Claro</button>
+          <button data-mode="escuro" aria-pressed="true">Escuro</button>
+          <button data-mode="sistema" aria-pressed="false">Sistema</button>
+        </div>
+        <strong class="palette-label">Paleta</strong>
+        <div class="theme-options">
+          <button data-theme="jade" aria-pressed="true"><i class="jade"></i>Jade</button>
+          <button data-theme="esmeralda" aria-pressed="false"><i class="esmeralda"></i>Esmeralda</button>
+          <button data-theme="dourado" aria-pressed="false"><i class="dourado"></i>Dourado</button>
+        </div>
+      </div>
     </div>
-    <iframe id="servicos-frame" title="Formulário do HT Gestão" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
-</section>
+  </header>
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-label="Destaques do estúdio">
+      <div class="portrait-stage" aria-hidden="true">
+        <div class="portrait-rings"></div>
+        <img class="artist-portrait" src="assets/artista.jpg" alt="">
+      </div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="line"></span> ESTÚDIO AUTORAL · JOINVILLE</div>
+          <h1>Da ideia<br>à <em>pele.</em></h1>
+          <p>Tatuagens autorais que combinam técnica, identidade e atenção a cada detalhe.</p>
+          <div class="hero-buttons">
+            <button class="button" data-quote>Solicitar orçamento <span aria-hidden="true">↗</span></button>
+            <a class="button outline" href="#portfolio">Explorar portfólio <span aria-hidden="true">↓</span></a>
+          </div>
+          <div id="season-badge" class="season-badge" hidden><span aria-hidden="true">✦</span> <span id="season-badge-text"></span></div>
+        </div>
+        <div class="portrait-caption"><span class="line"></span> RETRATO DO ARTISTA</div>
+      </div>
+    </section>
+    <div class="signature">
+      <div class="wrap signature-inner"><span>HARCANJO INK TATTOO</span><span>Fine Line <b>✦</b> Blackwork <b>✦</b> Trash Polka</span><span>JOINVILLE / SC</span></div>
+    </div>
+    <section class="season wrap" id="season" hidden aria-label="Data especial">
+      <div class="season-copy">
+        <div class="section-kicker"><span class="line"></span> DATA ESPECIAL</div>
+        <h2 id="season-title"></h2>
+        <p id="season-description"></p>
+      </div>
+      <img id="season-art" alt="">
+    </section>
+    <section class="section wrap" id="portfolio">
+      <div class="section-kicker"><span class="line"></span> 01 / TRABALHOS</div>
+      <div class="section-head">
+        <div><h2>Portfólio <em>selecionado.</em></h2><p>Explore os trabalhos e abra uma foto para conhecer os detalhes.</p></div>
+        <div class="filters" aria-label="Filtrar portfólio">
+          <button class="selected" data-filter="Todos" aria-pressed="true">Todos</button>
+          <button data-filter="Blackwork" aria-pressed="false">Blackwork</button>
+          <button data-filter="Fine Line" aria-pressed="false">Fine Line</button>
+          <button data-filter="Outros" aria-pressed="false">Outros</button>
+        </div>
+      </div>
+      <div id="gallery" class="gallery" tabindex="0" aria-label="Galeria de tatuagens"></div>
+      <div class="gallery-controls">
+        <span id="gallery-position" aria-live="polite"></span>
+        <div><button id="gallery-prev" aria-label="Trabalhos anteriores">←</button><button id="gallery-next" aria-label="Próximos trabalhos">→</button></div>
+      </div>
 
-<section id="redes" aria-labelledby="titulo-redes">
-<div class="redes-topo-compacto"><span class="redes-selo">Harcanjo nas redes</span><h2 id="titulo-redes">Tatuagens em vídeo</h2></div>
-<div class="videos-cabecalho"><p>Use as setas ou deslize para explorar os vídeos.</p></div>
-<div class="videos-carrossel">
-  <button type="button" class="video-navegar video-voltar" aria-label="Vídeo anterior">‹</button>
-  <div class="videos-grade" tabindex="0" role="region" aria-label="Vídeos do TikTok. Deslize ou use as teclas de direção para navegar."></div>
-  <button type="button" class="video-navegar video-avancar" aria-label="Próximo vídeo">›</button>
-</div>
-<p class="video-posicao" aria-live="polite"></p>
-<div class="video-indicadores" aria-label="Selecionar vídeo"></div>
-<noscript><p><a href="https://www.tiktok.com/@harcanjoink.tattoo">Ver vídeos no TikTok</a></p></noscript>
-<dialog id="video-dialogo" aria-labelledby="video-dialogo-titulo">
-  <div class="video-dialogo-topo"><strong id="video-dialogo-titulo"></strong><button class="video-seta" id="video-fechar" aria-label="Fechar vídeo">×</button></div>
-  <div class="video-player"></div>
-  <div class="video-dialogo-acoes"><button class="video-acao" id="player-anterior">‹ Anterior</button><button class="video-acao" id="player-proximo">Próximo ›</button><a class="video-acao video-link" target="_blank" rel="noopener noreferrer">Abrir no TikTok</a></div>
-  <p class="video-ajuda">Se o player estiver indisponível, abra o vídeo no TikTok.</p>
-</dialog>
-</section>
-<section id="estudio"><em>O processo</em><h2>Do primeiro traço<br> à cicatrização</h2>
-<div class="etapas">
-  <article>
-    <img loading="lazy" src="fotos/obra0.jpg" alt="Rosa dos ventos">
-    <h3>01. O projeto</h3>
-    <p>Tudo começa com uma ideia. Muitos clientes me procuram com um projeto grande já na cabeça. A gente conversa sobre o que querem tatuar, alinha as expectativas e combina o orçamento. Quando acertamos os detalhes, chega a hora de transformar aquela ideia em tatuagem.</p>
-    <details class="processo-info"><summary>Planejamento do projeto</summary>
-      <p>Cada projeto começa com a análise da ideia e das referências. Definimos o estilo, a região do corpo e as dimensões. A composição considera as proporções da área, o contraste e a leitura dos detalhes.</p>
-      <ul class="projeto-dados" aria-label="Critérios do projeto">
-        <li>Estilo e referência</li><li>Escala e proporção</li><li>Posicionamento</li>
-      </ul>
-    </details>
-  </article>
-  <article>
-    <img loading="lazy" src="fotos/flor.jpg" alt="Detalhe das pétalas">
-    <h3>02. A sessão</h3>
-    <p>No estúdio, gosto de receber o cliente com uma boa conversa. Repassamos o projeto, conferimos como ele vai ficar e deixamos tudo bem alinhado. Quero que a pessoa se sinta à vontade desde o começo. Em uma tattoo grande, passamos muitas horas juntos, e essa troca faz toda a diferença.</p>
-    <details class="processo-info"><summary>Como funciona a sessão</summary>
-      <p>Cada projeto tem seu tempo. Dependendo do estilo e da execução, uma sessão pode chegar a oito, 12 ou até 16 horas. Ao longo desse tempo, seguimos trocando ideias. Às vezes, a conversa vai muito além da tatuagem. Gosto que o cliente tenha liberdade para falar, perguntar e dizer como está se sentindo. Para mim, o cuidado com a experiência também faz parte do trabalho.</p>
-    </details>
-  </article>
-  <article id="cuidados">
-    <img loading="lazy" src="fotos/obra2.jpg" alt="Flores e borboleta">
-    <h3>03. Os cuidados</h3>
-    <p>Siga as orientações recebidas no fim da sessão. Se tiver dúvidas sobre os cuidados em casa, fale com o estúdio.</p>
-    <a class="processo-guia-link" href="#guia-cicatrizacao">Abrir guia de cicatrização</a>
-  </article></div></section>
-<section id="estilos" class="estilos"><em>Estilos</em><h2>Traços e técnicas</h2>
-<div class="lista-estilos"><article><span>01</span><h3>Fine Line</h3><p>Linhas delicadas e detalhes finos.</p></article><article><span>02</span><h3>Blackwork</h3><p>Contraste e presença do preto.</p></article><article><span>03</span><h3>Trash Polka</h3><p>Composição expressiva e contrastes marcantes.</p></article></div></section>
-<section class="sobre" id="sobre">
-  <div class="sobre-logo sobre-foto"><img loading="lazy" src="fotos/sessao.jpg" alt="Artista durante uma sessão de tatuagem"></div>
-  <div>
-    <em>Minha história · O estúdio</em><h2>Harcanjo Ink Tattoo</h2>
-    <p>Minha história com a arte começou ainda na infância, quando eu passava o tempo desenhando. Aos 20 anos, numa brincadeira entre amigos, apareceu uma máquina caseira de tatuar. Olhei para ela e pensei que conseguiria fazer aquilo. Minha primeira tattoo foi um tribal de cerca de 15 centímetros nas costas de uma mulher. Naquele dia, o desenho ganhou um novo lugar na minha vida.</p>
-    <p>Vieram dois anos de muito aprendizado, até que, em 2014, abri minha empresa. Queria um nome que carregasse significado. A figura dos arcanjos, pela sua posição entre os anjos, me inspirou. Acrescentei o H para dar ao nome uma identidade própria. Assim nasceu a Harcanjo Ink Tattoo.</p>
-    <p>Ao longo do caminho, encontrei minha expressão em estilos como Trash Polka, Fine Line, Dotwork e Sketch. Ser reconhecido pelo meu trabalho me encheu de orgulho. E, entre tantas histórias marcadas na pele, vieram amizades que levo comigo. A tatuagem me aproximou de pessoas que chegaram como clientes e ficaram como amigos. É isso que torna essa jornada tão especial para mim.</p>
-    <a class="botao-contorno" href="https://www.instagram.com/harcanjoink_tattoo/">Visitar Instagram</a>
-  </div>
-</section>
-<section class="duvidas" id="orientacoes"><em>Orientações</em><h2>Antes e depois da sessão</h2><div class="duvidas-grade">
-<details><summary><span>O que enviar para um projeto?</span><small>Ideia, referências e medidas</small></summary><p>Envie sua ideia, referências, região do corpo e tamanho aproximado pelo WhatsApp.</p></details>
+    </section>
+    <section class="section studio" id="estudio">
+      <div class="wrap studio-grid">
+        <div class="artist-stories">
+          <div class="story-frame">
+            <img class="story-main" src="assets/artista.jpg" alt="Retrato do artista" loading="lazy">
+            <div class="story-arrows"><button id="story-prev" aria-label="Foto anterior">←</button><button id="story-next" aria-label="Próxima foto">→</button></div>
+          </div>
+          <div class="story-thumbs" aria-label="Escolha uma foto da história"></div>
+          <p class="story-caption" id="story-caption" aria-live="polite">01 / 06 · O artista</p>
+        </div>
+        <div>
+          <div class="section-kicker"><span class="line"></span> 02 / O ESTÚDIO</div>
+          <h2>Arte com <em>identidade.</em></h2>
+          <p>Minha história na tatuagem é feita de desenho, prática e encontros. Na Harcanjo Ink Tattoo, em Joinville, gosto de conhecer a ideia de cada pessoa e transformar suas referências em uma arte com personalidade.</p>
+          <p>Explore as fotos ao lado e conheça um pouco do meu processo, do desenho à sessão.</p>
+          <button class="text-link" data-quote>Conversar sobre uma ideia ↗</button>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="processo">
+      <div class="section-kicker"><span class="line"></span> 03 / ATENDIMENTO</div>
+      <h2>Como funciona.</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Conte sua ideia</h3><p>Escolha o estilo, o local e o tamanho aproximado.</p></article>
+        <article><span>02</span><h3>Converse com o estúdio</h3><p>Alinhe referências, valores e detalhes do projeto.</p></article>
+        <article><span>03</span><h3>Agende sua sessão</h3><p>Combine a data e receba as orientações de preparação.</p></article>
+      </div>
+    </section>
 
-<details id="cicatrizacao-faq">
-  <summary><span>Tenho dúvidas sobre a cicatrização</span><small>Cuidados após a tatuagem</small></summary>
-  <div id="guia-cicatrizacao" class="guia-cicatrizacao">
-    <h3>Guia de cuidados pós-tatuagem</h3>
-    <ol>
-      <li>Lave as mãos antes de tocar na tatuagem. Higienize delicadamente com água e sabonete suave, sem esfregar. Seque com papel limpo, dando leves toques.</li>
-      <li>Siga a orientação recebida sobre o curativo e a hidratação. Use produtos adequados à pele em cicatrização, em camada fina, conforme orientação profissional.</li>
-      <li>Não coce, esfregue ou retire as crostas. Deixe a pele descamar naturalmente.</li>
-      <li>Use roupas limpas e leves para reduzir o atrito. Evite atividades que irritem a região.</li>
-      <li>Evite sol direto, piscina, mar, banheira e sauna durante a cicatrização. Após cicatrizar, proteja a tatuagem do sol com protetor de amplo espectro.</li>
-      <li>Mantenha boa hidratação e alimentação equilibrada. Se a dor ou a vermelhidão aumentar, houver pus, febre ou calor intenso, procure atendimento médico.</li>
-    </ol>
-    <h3>Sobre o Cicaplast Baume B5+</h3>
-    <p>É um hidratante para pele íntegra. Evite aplicar na pele aberta e consulte um profissional de saúde sobre o uso durante a cicatrização. Suspenda se houver reação.</p>
-    <p><a href="https://www.laroche-posay.com.br/cicaplast/baume-b5-plus" target="_blank" rel="noopener noreferrer">Consultar o produto</a></p>
-    <h3>Conte como foi</h3>
-    <p>Se puder, deixe uma avaliação no Google. Sua opinião ajuda o estúdio. Se postar a tattoo, marque a gente.</p>
-    <p><a href="https://g.page/r/Cem2qILdBerQEAE/review" target="_blank" rel="noopener noreferrer">Avaliar no Google</a></p>
-  </div>
-</details></div></section>
-<section id="contato"><em>Orçamento</em><h2>O que você quer tatuar?</h2><p>Para enviar sua ideia, o local no corpo e o tamanho em centímetros, toque no ícone do WhatsApp.</p>
-<a class="direct-instagram" id="abrir-direct" href="https://ig.me/m/harcanjoink_tattoo" target="_blank" rel="noopener noreferrer">Copiar mensagem e abrir Direct</a>
- <p id="direct-instrucao">Ao tocar, copie a mensagem e cole no Direct do Instagram.</p>
- <p id="direct-status" role="status" aria-live="polite"></p>
- <textarea id="direct-mensagem" aria-label="Mensagem para copiar no Direct" readonly hidden></textarea></section></main>
-<footer class="rodape-creditos"><p class="credito-rodape"><span>Desenvolvedor</span><strong>Luidy</strong><span>Joinville, SC</span></p></footer>
-<script>
-const menu=document.querySelector('nav'),toggle=document.querySelector('#abrir');
-const destaques=["fotos/flor-grande.jpg","fotos/manga.jpg","fotos/rosa-cruz.jpg","fotos/ancora.jpg","fotos/obra1.jpg","fotos/caveira.jpg"];
-let destaque=0;
-function animarTroca(img){
- if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- img.decode().then(()=>{img.getAnimations().forEach(a=>a.cancel());img.animate([{opacity:.35,transform:"scale(1.025)"},{opacity:1,transform:"scale(1)"}],{duration:420,easing:"ease-out"})}).catch(()=>{});
-}
-function trocarDestaque(n){destaque=(n+destaques.length)%destaques.length;document.querySelectorAll('.hero-montagem img').forEach((img,i)=>{img.src=destaques[(destaque+i)%destaques.length];animarTroca(img)});document.querySelector('#hero-contagem').textContent=String(destaque+1).padStart(2,'0')+' / 06'}
-document.querySelector('#hero-anterior').onclick=()=>trocarDestaque(destaque-1);
-document.querySelector('#hero-proximo').onclick=()=>trocarDestaque(destaque+1);
-function expand(on){menu.classList.toggle('ativo',on);toggle.setAttribute('aria-expanded',on)}
-toggle.onclick=()=>expand(!menu.classList.contains('ativo'));
-menu.onclick=()=>expand(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('ativo')){expand(false);toggle.focus()}});
-document.addEventListener('click',e=>{if(!e.target.closest('header'))expand(false)});
-matchMedia('(min-width: 941px)').addEventListener('change',e=>{if(e.matches)expand(false)});
-const gal=document.querySelector('#portfolio'),stage=gal.querySelector('.palco'),pic=stage.querySelector('img'),tabs=[...gal.querySelectorAll('.mini button')];
-let index=0,start;
-function show(n){
- index=(n+tabs.length)%tabs.length;
- const tab=tabs[index],title=tab.getAttribute('aria-label').slice(4);
- tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
- pic.src=tab.firstElementChild.src;pic.alt=title;animarTroca(pic);
- gal.querySelector('.legenda span').textContent=String(index+1).padStart(2,'0')+' / '+String(tabs.length).padStart(2,'0')+' · '+title;
-}
-tabs.forEach((b,i)=>b.onclick=()=>show(i));
-stage.firstElementChild.onclick=()=>show(index-1);
-stage.lastElementChild.onclick=()=>show(index+1);
-gal.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1));if(tabs.includes(e.target))tabs[index].focus()}};
-stage.onpointerdown=e=>{if(e.target.tagName!=='BUTTON'){start=e.clientX;stage.setPointerCapture(e.pointerId)}};
-stage.onpointercancel=()=>start=undefined;
-stage.onpointerup=e=>{if(start===undefined)return;let delta=e.clientX-start;start=undefined;if(Math.abs(delta)>40)show(index+(delta<0?1:-1))};
-const movimento=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-document.querySelectorAll('.cards a,.etapas article,.lista-estilos article,.sobre-logo').forEach(painel=>{
- painel.classList.add('painel-volume');
- painel.addEventListener('pointermove',e=>{
-  if(!movimento.matches||e.pointerType!=='mouse')return;
-  const r=painel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  painel.style.setProperty('--giro-x',(-y*7)+'deg');painel.style.setProperty('--giro-y',(x*7)+'deg');
- });
- painel.addEventListener('pointerleave',()=>{painel.style.removeProperty('--giro-x');painel.style.removeProperty('--giro-y')});
-});
-</script><script src="galeria-instagram.js?v=2" defer></script><script src="tiktok-videos.js?v=2" defer></script><script src="redes.js?v=5" defer></script><script src="avaliacoes.js?v=51" defer></script><a class="wa-flutuante" href="https://wa.me/554792325940?text=Oi%2C%20tudo%20bem%3F%20Vim%20pelo%20site%20da%20Harcanjo%20Ink%20Tattoo%20e%20curti%20muito%20o%20teu%20trabalho%21%20T%C3%B4%20pensando%20em%20fazer%20uma%20tattoo%20e%20queria%20te%20contar%20minha%20ideia%20pra%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato pelo WhatsApp">
-<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
-<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.884-.789-1.48-1.763-1.653-2.06-.173-.298-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.077 4.487.709.306 1.262.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.695.247-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
-<path d="M12.05 2a9.86 9.86 0 0 0-8.5 14.86L2.15 22l5.27-1.38A9.9 9.9 0 1 0 12.05 2zm0 18.1a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.13.82.84-3.05-.2-.32a8.15 8.15 0 1 1 6.95 3.87z"/>
-</svg></a>
-<script src="botoes.js?v=5" defer></script><script>
-function abrirGuia() {
-  if (location.hash === "#guia-cicatrizacao") {
-    document.getElementById("cicatrizacao-faq").open = true;
-    document.getElementById("guia-cicatrizacao").scrollIntoView();
-  }
-}
-window.addEventListener("hashchange", abrirGuia);
-document.querySelectorAll('a[href="#guia-cicatrizacao"]').forEach(a => a.addEventListener("click", () => {
-  document.getElementById("cicatrizacao-faq").open = true;
-  requestAnimationFrame(abrirGuia);
-}));
-abrirGuia();
-</script><script src="contato-mensagem.js?v=1" defer></script></body></html>
+  </main>
+  <footer><div class="wrap"><strong>Harcanjo Ink Tattoo</strong><span>Joinville, SC</span><a href="estudio.html#servicos">Serviços e sorteios</a><a href="estudio.html#redes">Redes e contato</a><a href="estudio.html#estudio">Vídeos e processo</a><a href="estudio.html#titulo-avaliacoes">Avaliações</a><a href="https://wa.me/554792325940?text=Ol%C3%A1%2C%20Harcanjo%20Ink%20Tattoo%21%20Gostaria%20de%20conversar%20sobre%20uma%20tatuagem." target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.instagram.com/harcanjoink_tattoo/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="#inicio">Voltar ao início ↑</a>
 
+  </div></footer>
+  <dialog id="work-dialog" class="work-dialog">
+    <button class="close" data-close aria-label="Fechar detalhes">×</button>
+    <img id="work-image" alt="">
+    <div class="work-info"><div class="section-kicker"><span class="line"></span> PORTFÓLIO</div>
+      <h2 id="work-title"></h2><p id="work-style"></p>
+      <button class="button" id="work-quote">Quero algo nesse estilo ↗</button>
+    </div>
+  </dialog>
 
+</body>
+</html>

@@ -21,6 +21,10 @@
   zoom.onclick=()=>{const active=dialog.classList.toggle('zoom-ativo');zoom.setAttribute('aria-pressed',String(active));zoom.textContent=active?'Reduzir imagem':'Ampliar imagem';};
   dialog.addEventListener('close',()=>{dialog.classList.remove('zoom-ativo');zoom.setAttribute('aria-pressed','false');zoom.textContent='Ampliar imagem';});
   dialog.append(close,zoom,large,caption,instagram);section.append(heading,subtitle,folders,navigation,filter,area,grid,dialog);portfolio.append(section);
+  const quote=document.createElement('button');quote.type='button';quote.textContent='Solicitar orçamento deste estilo';
+  dialog.append(quote);
+  let selectedProject=null;
+  quote.onclick=()=>{dialog.close();window.harcanjoOrcamentoProjeto?.(selectedProject,document.querySelector('[data-hero-quote]'));};
   let items=[],signature='',collection=null;
   const group=p=>String(p.collection||p.style||'Outros trabalhos').trim()||'Outros trabalhos';
   const key=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -32,7 +36,7 @@
   function openCollection(id){collection=id;filter.value='';area.value='';render();navigation.querySelector('button').focus({preventScroll:true});}
   back.onclick=()=>{collection=null;filter.value='';area.value='';render();folders.querySelector('button')?.focus({preventScroll:true});};
   function valid(p){
-    if(!p||!/^\w{8}-[\w-]{27}$/.test(p.id)||p.image!==api+'/portfolio-image/'+p.id)return false;
+    if(!p||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(p.id)||p.image!==api+'/portfolio-image/'+p.id)return false;
     if(p.instagram){try{const u=new URL(p.instagram);if(u.protocol!=='https:'||!['instagram.com','www.instagram.com'].includes(u.hostname)||!/^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return false;}catch{return false;}}
     return typeof p.title==='string';
   }
@@ -67,7 +71,7 @@
       const card=document.createElement('article');card.className='portfolio-gestao-card';
       const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Ampliar '+p.title);
       const img=document.createElement('img');img.src=p.image;img.alt=p.title;img.loading='lazy';button.append(img);
-      button.onclick=()=>{large.src=p.image;large.alt=p.title;caption.textContent=[p.title,p.style,p.bodyArea,p.description].filter(Boolean).join(' · ');
+      button.onclick=()=>{selectedProject=p;large.src=p.image;large.alt=p.title;caption.textContent=[p.title,p.style,p.bodyArea,p.description].filter(Boolean).join(' · ');
         instagram.hidden=!p.instagram;if(p.instagram)instagram.href=p.instagram;else instagram.removeAttribute('href');dialog.showModal();};
       const title=document.createElement('strong');title.textContent=p.title;
       const detail=document.createElement('small');detail.textContent=[p.style,p.bodyArea].filter(Boolean).join(' · ');

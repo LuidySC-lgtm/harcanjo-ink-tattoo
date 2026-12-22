@@ -5,9 +5,10 @@
   const grid=section.querySelector('.destaques-grade'),dialog=section.querySelector('dialog');
   const image=dialog.querySelector('img'),caption=dialog.querySelector('p');
   dialog.querySelector('button').onclick=()=>dialog.close();
-  document.querySelector('[data-hero-quote]')?.addEventListener('click',()=>{
-    document.querySelector('[data-servico="cadastro"]')?.click();
-  });
+  let selectedProject=null;
+  const quote=document.createElement('button');quote.type='button';quote.textContent='Solicitar orçamento deste estilo';
+  dialog.append(quote);
+  quote.onclick=()=>{dialog.close();window.harcanjoOrcamentoProjeto?.(selectedProject,document.querySelector('[data-hero-quote]'));};
   let signature='';
   async function refresh(){
     try{
@@ -15,7 +16,7 @@
       if(!response.ok)throw Error();
       const data=await response.json();
       const items=(Array.isArray(data.items)?data.items:[]).filter(p=>
-        p.featured===true && typeof p.title==='string' && /^[0-9a-f-]{36}$/i.test(p.id) &&
+        p.featured===true && typeof p.title==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(p.id) &&
         p.image===api+'/portfolio-image/'+p.id).slice(0,6);
       const next=JSON.stringify(items);
       if(next===signature)return;
@@ -27,7 +28,7 @@
         const label=document.createElement('span'),title=document.createElement('strong'),detail=document.createElement('small');
         title.textContent=p.title;detail.textContent=[p.style,p.bodyArea].filter(Boolean).join(' · ');
         label.append(title,detail);card.append(img,label);
-        card.onclick=()=>{image.src=p.image;image.alt=p.title;caption.textContent=[p.title,p.style,p.bodyArea].filter(Boolean).join(' · ');dialog.showModal();};
+        card.onclick=()=>{selectedProject=p;image.src=p.image;image.alt=p.title;caption.textContent=[p.title,p.style,p.bodyArea].filter(Boolean).join(' · ');dialog.showModal();};
         grid.append(card);
       }
     }catch{section.hidden=true;signature='';}
