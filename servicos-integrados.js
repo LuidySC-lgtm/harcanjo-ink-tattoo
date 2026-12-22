@@ -76,7 +76,6 @@
       const response = await fetch(base + '/api/public-draw', {cache: 'no-store'});
       if (!response.ok) throw Error();
       const data = await response.json();
-      if (data.appearance) dispatchEvent(new CustomEvent('harcanjo-aparencia', {detail:data.appearance}));
       draw.hidden = !data.active;
       menuDraw.hidden = !data.active;
       if (data.active) {

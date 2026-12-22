@@ -42,27 +42,28 @@ const server=http.createServer((req,res)=>{
     await send('Page.addScriptToEvaluateOnNewDocument',{source:
       "const originalFetch=window.fetch.bind(window);window.fetch=(input,options)=>String(input).startsWith('http')?Promise.reject(Error('Rede desativada no teste')):originalFetch(input,options);"});
     await send('Page.navigate',{url:url+'/index.html'});
-    for(let i=0;i<150;i++){if(await evaluate("!!document.querySelector('#usar-aparencia-estudio') && typeof setTheme==='function' && document.readyState==='complete'"))break;await delay(100);}
+    for(let i=0;i<150;i++){if(await evaluate("!!document.querySelector('#restaurar-aparencia-site') && typeof setTheme==='function' && document.readyState==='complete'"))break;await delay(100);}
     const remote=(mode,palette)=>evaluate("dispatchEvent(new CustomEvent('harcanjo-aparencia',{detail:"+JSON.stringify({mode,palette})+"}))");
     for(const [mode,expected] of [['light','claro'],['dark','escuro']]){
       for(const [palette,theme] of [['emerald','esmeralda'],['gold','dourado'],['jade','jade']]){
-        await remote(mode,palette);
+        await evaluate("document.querySelector('button[data-mode="+expected+"]').click();document.querySelector('button[data-theme="+theme+"]').click()");
         assert.deepEqual(await evaluate('({mode:document.documentElement.dataset.mode,theme:document.documentElement.dataset.theme})'),{mode:expected,theme});
         assert.ok(await evaluate("document.querySelector('#brand-logo').src.endsWith('logo-"+theme+".png')"));
+        await remote(mode==='light'?'dark':'light',palette==='gold'?'jade':'gold');
+        assert.deepEqual(await evaluate('({mode:document.documentElement.dataset.mode,theme:document.documentElement.dataset.theme})'),{mode:expected,theme});
       }
     }
     await evaluate("document.querySelector('button[data-theme=dourado]').click()");
     await remote('light','emerald');
     assert.equal(await evaluate('document.documentElement.dataset.theme'),'dourado');
-    await evaluate("document.querySelector('#usar-aparencia-estudio').click()");
-    assert.deepEqual(await evaluate('({mode:document.documentElement.dataset.mode,theme:document.documentElement.dataset.theme})'),{mode:'claro',theme:'esmeralda'});
-    assert.equal(await evaluate("localStorage.getItem('ht-site-aparencia-local')"),null);
+    await evaluate("document.querySelector('#restaurar-aparencia-site').click()");
+    assert.deepEqual(await evaluate('({mode:document.documentElement.dataset.mode,theme:document.documentElement.dataset.theme})'),{mode:'escuro',theme:'jade'});
     for(const [old,section] of [['#titulo-avaliacoes','#titulo-avaliacoes'],['#estudio','#videos-processo'],['#servicos','#servicos'],['#redes','#contato']]){
       await send('Page.navigate',{url:url+'/estudio.html'+old});
       let location='';
       for(let i=0;i<100;i++){location=await evaluate('location.pathname+location.hash');if(location==='/index.html'+section)break;await delay(100);}
       assert.equal(location,'/index.html'+section);
     }
-    console.log('OK: seis aparências, preferência local, restauração e links antigos');
+    console.log('OK: seis aparências independentes, restauração e links antigos');
   }finally{ws?.close();chrome.kill();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
