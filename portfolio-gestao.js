@@ -10,13 +10,17 @@
   const back=document.createElement('button');back.type='button';back.textContent='Voltar às coleções';
   const current=document.createElement('strong');navigation.append(back,current);
   const filter=document.createElement('select');filter.setAttribute('aria-label','Filtrar por estilo');
+  const area=document.createElement('select');area.setAttribute('aria-label','Filtrar por local do corpo');
   const grid=document.createElement('div');grid.className='portfolio-gestao-grid';
   const dialog=document.createElement('dialog');dialog.className='portfolio-gestao-dialog';
   const close=document.createElement('button');close.type='button';close.textContent='Fechar';close.onclick=()=>dialog.close();
+  const zoom=document.createElement('button');zoom.type='button';zoom.textContent='Ampliar imagem';zoom.setAttribute('aria-pressed','false');
   const large=document.createElement('img');large.alt='';
   const caption=document.createElement('p');
   const instagram=document.createElement('a');instagram.target='_blank';instagram.rel='noopener noreferrer';instagram.textContent='Ver no Instagram';
-  dialog.append(close,large,caption,instagram);section.append(heading,subtitle,folders,navigation,filter,grid,dialog);portfolio.append(section);
+  zoom.onclick=()=>{const active=dialog.classList.toggle('zoom-ativo');zoom.setAttribute('aria-pressed',String(active));zoom.textContent=active?'Reduzir imagem':'Ampliar imagem';};
+  dialog.addEventListener('close',()=>{dialog.classList.remove('zoom-ativo');zoom.setAttribute('aria-pressed','false');zoom.textContent='Ampliar imagem';});
+  dialog.append(close,zoom,large,caption,instagram);section.append(heading,subtitle,folders,navigation,filter,area,grid,dialog);portfolio.append(section);
   let items=[],signature='',collection=null;
   const group=p=>String(p.collection||p.style||'Outros trabalhos').trim()||'Outros trabalhos';
   const key=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -25,8 +29,8 @@
     for(const p of items){const name=group(p),id=key(name);if(!result.has(id))result.set(id,{id,name,items:[]});result.get(id).items.push(p);}
     return [...result.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
   }
-  function openCollection(id){collection=id;filter.value='';render();navigation.querySelector('button').focus({preventScroll:true});}
-  back.onclick=()=>{collection=null;filter.value='';render();folders.querySelector('button')?.focus({preventScroll:true});};
+  function openCollection(id){collection=id;filter.value='';area.value='';render();navigation.querySelector('button').focus({preventScroll:true});}
+  back.onclick=()=>{collection=null;filter.value='';area.value='';render();folders.querySelector('button')?.focus({preventScroll:true});};
   function valid(p){
     if(!p||!/^\w{8}-[\w-]{27}$/.test(p.id)||p.image!==api+'/portfolio-image/'+p.id)return false;
     if(p.instagram){try{const u=new URL(p.instagram);if(u.protocol!=='https:'||!['instagram.com','www.instagram.com'].includes(u.hostname)||!/^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return false;}catch{return false;}}
@@ -36,7 +40,7 @@
     const collections=groups();
     if(collection!==null&&!collections.some(c=>c.id===collection))collection=null;
     folders.replaceChildren();folders.hidden=collection!==null;navigation.hidden=collection===null;
-    filter.hidden=collection===null;grid.hidden=collection===null;
+    filter.hidden=collection===null;area.hidden=collection===null;grid.hidden=collection===null;
     if(collection===null){
       for(const c of collections){
         const b=document.createElement('button');b.type='button';b.className='portfolio-colecao';
@@ -53,8 +57,13 @@
     for(const style of [...new Set(active.items.map(p=>p.style).filter(Boolean))].sort())filter.add(new Option(style,style));
     if([...filter.options].some(o=>o.value===previous))filter.value=previous;
     filter.hidden=filter.options.length<3;
+    const previousArea=area.value;
+    area.replaceChildren(new Option('Todos os locais',''));
+    for(const location of [...new Set(active.items.map(p=>p.bodyArea).filter(Boolean))].sort())area.add(new Option(location,location));
+    if([...area.options].some(o=>o.value===previousArea))area.value=previousArea;
+    area.hidden=area.options.length<3;
     const selected=filter.value;grid.replaceChildren();
-    for(const p of active.items.filter(p=>!selected||p.style===selected)){
+    for(const p of active.items.filter(p=>(!selected||p.style===selected)&&(!area.value||p.bodyArea===area.value))){
       const card=document.createElement('article');card.className='portfolio-gestao-card';
       const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Ampliar '+p.title);
       const img=document.createElement('img');img.src=p.image;img.alt=p.title;img.loading='lazy';button.append(img);
@@ -65,7 +74,7 @@
       card.append(button,title,detail);grid.append(card);
     }
   }
-  filter.onchange=render;
+  filter.onchange=render;area.onchange=render;
   async function refresh(){
     try{
       const r=await fetch(api+'/api/public-portfolio',{cache:'no-store'});if(!r.ok)throw Error();

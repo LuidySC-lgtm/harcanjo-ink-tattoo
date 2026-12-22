@@ -24,3 +24,7 @@
 .portfolio-colecao:focus-visible,.portfolio-colecao-nav button:focus-visible{outline:3px solid var(--tema-vivo);outline-offset:3px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.portfolio-colecao{transition:transform .2s}.portfolio-colecao:hover{transform:perspective(900px) translateY(-3px) rotateX(2deg)}}
 @media(max-width:700px){.portfolio-colecoes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.portfolio-gestao select{max-width:100%;margin-right:8px}
+.portfolio-gestao-dialog{overflow:auto;overscroll-behavior:contain}
+.portfolio-gestao-dialog button{border:1px solid var(--tema-borda);border-radius:9px;background:var(--tema-superficie);padding:8px 12px;cursor:pointer;margin-right:6px}
+.portfolio-gestao-dialog.zoom-ativo img{width:auto;max-width:none;max-height:none;min-width:min(1100px,150vw)}
