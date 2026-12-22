@@ -60,6 +60,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     assert.equal(await evaluate("!!document.querySelector('#videos-processo .media-card') && !!document.querySelector('#servicos [data-servico=cadastro]')"),true);
     assert.equal(await evaluate("(()=>{const b=document.querySelector('#google-map-toggle');b.click();return b.getAttribute('aria-expanded')==='true' && !!document.querySelector('#google-map iframe')})()"),true);
     assert.equal(await evaluate("!!document.querySelector('footer a[href=\"#videos-processo\"]') && !!document.querySelector('footer a[href=\"#servicos\"]')"),true);
+    assert.equal(await evaluate("!!document.querySelector('#nav a[href=\"#mais-do-estudio\"]') && !!document.querySelector('#mais-do-estudio .service-tile') && !!document.querySelector('link[rel=icon]')"),true);
     console.log('OK: formulário, falha, retry idempotente, sucesso e WhatsApp simulados');
   }finally{ws?.close();chrome.kill();server.close();await delay(600);try{fs.rmSync(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300});}catch{}}
 })().catch(error=>{console.error(error);process.exitCode=1;});
