@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // Publica cópias locais das capas para que a galeria não dependa de URLs temporárias da Meta.
@@ -58,5 +58,10 @@ for (const item of dados.data.slice(0, 24)) {
   } catch { console.warn('Uma capa do Instagram ficou indisponível.'); }
 }
 if (dados.data.length && !publicacoes.length) throw Error('Nenhuma capa válida foi obtida.');
-await writeFile(join(destino, 'instagram-publicacoes.json'), JSON.stringify({ atualizadoEm: new Date().toISOString(), publicacoes }));
+const manifesto = join(destino, 'instagram-publicacoes.json');
+let anterior;
+try { anterior = JSON.parse(await readFile(manifesto, 'utf8')); } catch {}
+if (JSON.stringify(anterior?.publicacoes) !== JSON.stringify(publicacoes)) {
+  await writeFile(manifesto, JSON.stringify({ atualizadoEm: new Date().toISOString(), publicacoes }));
+}
 console.log('Publicações sincronizadas:', publicacoes.length);
