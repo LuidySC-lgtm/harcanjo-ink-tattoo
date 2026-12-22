@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 310"><defs>
+  <linearGradient id="metal" x2=".85" y2="1"><stop stop-color="#fff3c3"/><stop offset=".22" stop-color="#bd8434"/><stop offset=".43" stop-color="#ffe7a3"/><stop offset=".56" stop-color="#9b6425"/><stop offset=".78" stop-color="#e4b65e"/><stop offset="1" stop-color="#754618"/></linearGradient>
+  <radialGradient id="esmalte" cx=".32" cy=".23" r=".9"><stop stop-color="#ffcf75"/><stop offset=".36" stop-color="#ad5926"/><stop offset="1" stop-color="#11221e"/></radialGradient>
+  <pattern id="trama" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#e8d09c" stroke-opacity=".12" stroke-width="1"/></pattern>
+  <clipPath id="recorte"><path d="M199 36 Q221 86 257 111 Q291 139 280 193 Q266 259 199 276 Q132 259 118 193 Q105 145 150 105 Q146 147 167 158 Q190 127 199 36Z"/></clipPath></defs>
+  <g fill="none" stroke="url(#metal)" stroke-width="2.5" stroke-linecap="round"><path d="M24 176 Q45 131 80 155 Q98 169 76 181 Q60 187 58 173 Q58 160 72 163 M24 176 Q47 218 85 211 M376 176 Q355 131 320 155 Q302 169 324 181 Q340 187 342 173 Q342 160 328 163 M376 176 Q353 218 315 211"/></g>
+  <path d="M199 36 Q221 86 257 111 Q291 139 280 193 Q266 259 199 276 Q132 259 118 193 Q105 145 150 105 Q146 147 167 158 Q190 127 199 36Z" transform="translate(0 7)" fill="#14231d" stroke="#60451f" stroke-width="5"/>
+  <path d="M199 36 Q221 86 257 111 Q291 139 280 193 Q266 259 199 276 Q132 259 118 193 Q105 145 150 105 Q146 147 167 158 Q190 127 199 36Z" fill="url(#esmalte)" stroke="url(#metal)" stroke-width="5" stroke-linejoin="round"/>
+  <g clip-path="url(#recorte)"><path d="M50 25h300v260H50z" fill="url(#trama)"/>
+  <g fill="none" stroke="url(#metal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M201 247 Q145 221 153 177 Q161 193 176 196 Q198 174 206 135 Q235 170 248 196 Q257 225 201 247Z M200 233 Q176 214 192 191 Q202 203 211 199 Q227 217 200 233Z"/></g></g>
+  <g fill="url(#metal)"><path d="m73 53 3 10 10 3-10 3-3 10-3-10-10-3 10-3z M327 54l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/><circle cx="49" cy="105" r="3"/><circle cx="351" cy="105" r="3"/></g></svg>

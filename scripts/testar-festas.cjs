@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {atual,pascoa,calendario}=require('../festas.js');
+assert.equal(pascoa(2027).toISOString().slice(0,10),'2027-03-28');
+assert.equal(pascoa(2028).toISOString().slice(0,10),'2028-04-16');
+const festa=s=>atual(new Date(s))?.id||'';
+assert.equal(festa('2026-12-25T15:00:00Z'),'natal');
+assert.equal(festa('2026-12-26T15:00:00Z'),'ano-novo');
+assert.equal(festa('2027-01-05T15:00:00Z'),'ano-novo');
+assert.equal(festa('2027-01-06T15:00:00Z'),'');
+assert.equal(festa('2027-03-28T15:00:00Z'),'pascoa');
+assert.equal(festa('2027-05-09T15:00:00Z'),'maes');
+assert.equal(festa('2027-06-12T15:00:00Z'),'namorados');
+assert.equal(festa('2027-08-08T15:00:00Z'),'pais');
+assert.equal(festa('2027-10-31T15:00:00Z'),'halloween');
+for(const f of calendario(2027))assert.ok(require('node:fs').existsSync(require('node:path').join(__dirname,'..',f.arte)));
+console.log('Calendário e artes festivas conferidos.');

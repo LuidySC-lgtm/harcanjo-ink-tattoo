@@ -3,47 +3,34 @@
 const GOOGLE_MAPS_API_KEY = '';
 const GOOGLE_PLACE_ID = 'ChIJnyHkeQ-03pQR6baogt0F6tA';
 
-function periodoFestivo(data = new Date()) {
-  const partes = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Sao_Paulo', year: 'numeric', month: 'numeric', day: 'numeric'
-  }).formatToParts(data);
-  const ano = Number(partes.find(p => p.type === 'year').value);
-  const mes = Number(partes.find(p => p.type === 'month').value);
-  const dia = Number(partes.find(p => p.type === 'day').value);
-  if (ano === 2026 && mes === 12 && dia <= 25) return 'natal';
-  if ((ano === 2026 && mes === 12 && dia >= 26) ||
-      (ano === 2027 && mes === 1 && dia <= 5)) return 'ano-novo';
-  return '';
-}
-
 const arte = document.querySelector('.avaliacoes-arte');
 const contagem = document.querySelector('.festival-contagem');
 let festaAnterior;
 function atualizarFestas(agora = new Date()) {
-  const festa = periodoFestivo(agora);
+  const festa = HarcanjoFestas.atual(agora);
   if (!arte || !contagem) return;
-  if (festa !== festaAnterior) {
+  if ((festa?.id || '') !== festaAnterior) {
     arte.hidden = !festa;
     contagem.hidden = !festa;
     if (festa) {
-      arte.dataset.festa = festa;
-      arte.querySelector('img').src = festa === 'natal' ? 'papai-noel-tattoo.png' : 'ano-novo-tattoo.png';
-      arte.querySelector('.arte-ano').hidden = festa !== 'ano-novo';
-      arte.querySelector('.arte-legenda').hidden = festa !== 'natal';
+      arte.dataset.festa = festa.id;
+      arte.querySelector('img').src = festa.arte;
+      arte.querySelector('.arte-ano').hidden = festa.id !== 'ano-novo';
+      if(festa.id==='ano-novo')arte.querySelector('#letras-ano-novo text:last-child').textContent=String(festa.ano);
+      const legenda=arte.querySelector('.arte-legenda');
+      legenda.hidden = festa.id === 'ano-novo';
+      legenda.textContent = 'Feliz ' + festa.nome;
     }
-    festaAnterior = festa;
+    festaAnterior = festa?.id || '';
   }
   if (!festa) return;
   const titulo = contagem.querySelector('.festival-titulo');
   const tempo = contagem.querySelector('.festival-tempo');
-  // Meia-noite no horário de Brasília.
-  const destino = new Date(festa === 'natal' ?
-    '2026-12-25T00:00:00-03:00' : '2027-01-01T00:00:00-03:00');
-  const segundos = Math.max(0, Math.ceil((destino - agora) / 1000));
+  const segundos = Math.max(0, Math.ceil((festa.destino - agora) / 1000));
   tempo.hidden = segundos === 0;
-  titulo.textContent = segundos === 0 ?
-    (festa === 'natal' ? 'Feliz Natal!' : 'Feliz Ano Novo 2027!') :
-    (festa === 'natal' ? 'Contagem para o Natal' : 'Contagem para o Ano Novo');
+  titulo.textContent = segundos === 0 ? 'Feliz ' + festa.nome + '!' :
+    'Contagem para ' + ({maes:'o Dia das Mães',pais:'o Dia dos Pais',namorados:'o Dia dos Namorados',
+      'sao-joao':'São João',pascoa:'a Páscoa',carnaval:'o Carnaval',halloween:'o Halloween',natal:'o Natal','ano-novo':'o Ano Novo'}[festa.id]);
   const valores = {
     dias: Math.floor(segundos / 86400),
     horas: Math.floor(segundos / 3600) % 24,
