@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="redes-flutuantes.css?v=1">
   <link rel="stylesheet" href="avaliacoes-premium.css?v=1">
   <link rel="stylesheet" href="midia-servicos.css?v=1">
-  <link rel="stylesheet" href="seasonal-v2.css?v=1">
+  <link rel="stylesheet" href="seasonal-v2.css?v=2">
+  <link rel="stylesheet" href="aparencia-ht.css?v=1">
   <script src="orcamento-guiado.js?v=3" defer></script>
   <script src="app.js?v=3" defer></script>
   <script src="portfolio-home-sync.js?v=2" defer></script>
@@ -22,6 +23,7 @@
   <script src="tiktok-videos.js" defer></script>
   <script src="midia-servicos.js?v=1" defer></script>
   <script src="servicos-integrados.js?v=6" defer></script>
+  <script src="aparencia-ht.js?v=1" defer></script>
   <script src="google-avaliacoes.js?v=1" defer></script>
 </head>
 <body>
@@ -51,10 +53,12 @@
         </div>
         <strong class="palette-label">Paleta</strong>
         <div class="theme-options">
-          <button data-theme="jade" aria-pressed="true"><i class="jade"></i>Jade</button>
-          <button data-theme="esmeralda" aria-pressed="false"><i class="esmeralda"></i>Esmeralda</button>
-          <button data-theme="dourado" aria-pressed="false"><i class="dourado"></i>Dourado</button>
+          <button data-theme="jade" aria-pressed="true"><i class="jade" aria-hidden="true"></i>Jade</button>
+          <button data-theme="esmeralda" aria-pressed="false"><i class="esmeralda" aria-hidden="true"></i>Esmeralda</button>
+          <button data-theme="dourado" aria-pressed="false"><i class="dourado" aria-hidden="true"></i>Dourado</button>
         </div>
+        <button type="button" id="usar-aparencia-estudio" hidden>Usar padrão do estúdio</button>
+        <small id="estado-aparencia-estudio">Aparência neste dispositivo.</small>
       </div>
     </div>
   </header>

@@ -26,3 +26,26 @@
   #season #season-art{transition:transform .25s ease}
   #season:hover #season-art{transform:translateY(-3px)}
 }
+/* Natal em destaque, com a arte ultrapassando a moldura suavemente. */
+:root[data-season=natal] #season {
+  isolation:isolate;overflow:visible;border:0;background:none;
+  min-height:290px;padding:20px clamp(20px,4vw,56px);
+}
+:root[data-season=natal] #season::before {
+  content:"";position:absolute;inset:12px 0 10px;z-index:-1;pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:16px;
+  background:radial-gradient(ellipse at 85% 70%,color-mix(in srgb,var(--gold) 10%,var(--surface)),var(--surface) 70%);
+}
+:root[data-season=natal] #season #season-art {
+  width:clamp(210px,33vw,410px);height:clamp(230px,27vw,350px);
+  transform:translateY(-9px) rotate(-3deg);transform-origin:bottom center;
+}
+.header .brand img {transform:translateY(4px) rotate(-4deg);position:relative;z-index:1}
+@media(min-width:900px){.header .brand img{width:clamp(160px,13vw,190px);height:82px}}
+@media(max-width:680px){
+  :root[data-season=natal] #season{min-height:175px;padding:14px}
+  :root[data-season=natal] #season #season-art{width:36%;height:160px;transform:translateY(-5px) rotate(-3deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .header .brand img{transform:none}
+}

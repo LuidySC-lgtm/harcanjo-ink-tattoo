@@ -1,0 +1,34 @@
+/* Cores de superfície acompanham os valores do HT Gestão. */
+:root {
+  --bg:#101713;--surface:#22372d;--surface2:#253b30;--line:#354c3e;
+  --text:#f1f5f2;--muted:#a5b5ab;--accent:#69d6a2;--accent-dark:#244b38;
+  --gold:#d6b36a;color-scheme:dark;
+}
+:root[data-theme="dourado"] {
+  --bg:#101713;--surface:#29271e;--surface2:#302d22;--line:#494333;
+  --accent:#e4c47d;--accent-dark:#493b20;
+}
+:root[data-theme="jade"] {
+  --bg:#101713;--surface:#1b3031;--surface2:#20383a;--line:#345052;
+  --accent:#79d7d0;--accent-dark:#20494b;
+}
+:root[data-mode="claro"] {
+  color-scheme:light;--bg:#eef3ef;--surface:#f5f8f4;--surface2:#fff;
+  --line:#c9d7cd;--text:#19271e;--muted:#4c6253;--accent:#256548;--accent-dark:#d5e9db;--gold:#785419;
+}
+:root[data-mode="claro"][data-theme="dourado"] {
+  --bg:#f5f1e8;--surface:#f7f2e7;--surface2:#fffdf7;--line:#d8ccb2;
+  --accent:#705019;--accent-dark:#eadabd;
+}
+:root[data-mode="claro"][data-theme="jade"] {
+  --bg:#eaf3f1;--surface:#eff7f5;--surface2:#fbffff;--line:#bed5d1;
+  --accent:#155e60;--accent-dark:#cce7e2;
+}
+body {background:radial-gradient(ellipse at 45% 0%,var(--surface2),var(--bg) 58%);color:var(--text)}
+.themes .theme-options {gap:6px;flex-wrap:wrap}
+.themes .theme-options button {min-height:38px}
+.themes .theme-options i[data-logo] {
+  width:25px;height:25px;border-radius:6px;background-size:contain;background-position:center;background-repeat:no-repeat;
+}
+#usar-aparencia-estudio {margin-top:10px;background:transparent;color:var(--accent);border:0;padding:5px 0;text-decoration:underline}
+#estado-aparencia-estudio {display:block;margin-top:7px;color:var(--muted);font-size:11px}
