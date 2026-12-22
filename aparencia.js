@@ -47,7 +47,7 @@
   });
 
   addEventListener('DOMContentLoaded', () => {
-    const dialogo = document.getElementById('aparencia-dialogo');
+    const dialogo = document.getElementById('painel-aparencia');
     const abrir = document.getElementById('abrir-aparencia');
     if (!dialogo || !abrir) return;
     aplicar();
@@ -57,6 +57,8 @@
     };
     abrir.addEventListener('click', () => {
       if(!dialogo.hidden){fechar();return;}
+      const menu=document.getElementById('abrir');
+      if(menu?.getAttribute('aria-expanded')==='true')menu.click();
       dialogo.hidden=false;abrir.setAttribute('aria-expanded','true');
     });
     document.addEventListener('pointerdown',e=>{if(!dialogo.hidden&&!dialogo.contains(e.target)&&!abrir.contains(e.target))fechar();});

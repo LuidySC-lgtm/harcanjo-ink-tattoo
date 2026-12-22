@@ -2,7 +2,7 @@
   const link = document.querySelector('.stories-flutuante');
   if (!link) return;
   const foto = link.querySelector('.stories-foto'), contador = link.querySelector('.stories-contador');
-  const base = 'https://www.instagram.com/stories/harcanjoink_tattoo/';
+  const base = 'https://www.instagram.com/harcanjoink_tattoo/';
   const fotoPublica = 'instagram-perfil-publico.jpg';
   function definirFoto(src) {
     if (foto.getAttribute('src') !== src) foto.src = src;
@@ -19,7 +19,7 @@
     link.href = base;
     link.classList.remove('tem-stories');
     contador.hidden = true;
-    link.setAttribute('aria-label', 'Abrir Instagram');
+      link.setAttribute('aria-label', 'Abrir perfil no Instagram');
     definirFoto(fotoPublica);
   }
   async function atualizar() {
@@ -34,13 +34,13 @@
         .filter(s => /^\d+$/.test(String(s.id)) && Date.parse(s.timestamp) <= agora + 60000 &&
           Date.parse(s.timestamp) > agora - 24 * 3600000)
         .sort((a,b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
-      link.href = stories.length ? base + stories[0].id + '/' : base;
+      link.href = base;
       link.classList.toggle('tem-stories', stories.length > 0);
       if (/^instagram-perfil\.(jpg|png|webp)$/.test(dados.profilePicture || ''))
         definirFoto(dados.profilePicture + '?v=' + encodeURIComponent(dados.checkedAt));
       else definirFoto(fotoPublica);
       contador.textContent = String(stories.length); contador.hidden = !stories.length;
-      link.setAttribute('aria-label', stories.length ? 'Abrir Stories no Instagram, ' + stories.length + ' ativos' : 'Abrir Instagram');
+      link.setAttribute('aria-label', stories.length ? 'Abrir perfil no Instagram, ' + stories.length + ' Stories ativos' : 'Abrir perfil no Instagram');
     } catch { limpar(); }
   }
   atualizar();
