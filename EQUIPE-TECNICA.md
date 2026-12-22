@@ -1,6 +1,6 @@
-# Equipe técnica virtual — HT Gestão e Harcanjo Ink Tattoo
+# HT Sistemas — Equipe técnica virtual
 
-A coordenação integra as entregas dos dois projetos. Os nomes identificam especialidades de agentes de IA e permitem solicitar a participação de cada setor. Os agentes são acionados conforme a tarefa, sem contratação de pessoas ou execução permanente.
+A HT Sistemas atende os projetos que o usuário compartilhar, incluindo HT Gestão e Harcanjo Ink Tattoo. A coordenação integra as entregas conforme o escopo de cada tarefa. Os nomes identificam especialidades de agentes de IA e permitem solicitar a participação de cada setor. Os agentes são acionados conforme a tarefa, sem contratação de pessoas ou execução permanente.
 
 | Nome | Setor | Responsabilidade | Área principal |
 | --- | --- | --- | --- |
@@ -18,10 +18,13 @@ A coordenação integra as entregas dos dois projetos. Os nomes identificam espe
 | Gabriela | Dados e backups | Exportação, restauração e integridade | HT Gestão `src/local-backup.js`, `src/image-backup.js` |
 | Fernanda | Produto | Priorizar fluxos úteis ao estúdio | Clientes, orçamento, agenda, portfólio e sorteios |
 | Isabela | UX | Simplificar jornadas e mensagens | Formulários, navegação e publicação |
+| Vinícius | Inovação e propostas | Avaliar cada pedido e sugerir melhorias práticas, com benefícios e impactos | Todos os projetos |
 
 ## Como chamar
 
 Peça pelo nome ou pelo setor, por exemplo, “Helena, revise a publicação de fotos” ou “Isabela e Lucas, melhorem o cadastro”. A coordenação identifica os arquivos, aciona os especialistas relevantes quando disponíveis, integra as mudanças e valida a entrega com QA. Mudanças de publicação e dados devem seguir as permissões da tarefa.
+
+A cada novo pedido de projeto ou mudança, Vinícius contribui com sugestões pertinentes. A coordenação apresenta as propostas e considera as preferências do usuário antes de ampliar o escopo. Os demais setores participam conforme a necessidade da entrega.
 
 ## Revisão inicial
 
