@@ -19,12 +19,22 @@ A HT Sistemas atende os projetos que o usuário compartilhar, incluindo HT Gest�
 | Fernanda | Produto | Priorizar fluxos úteis ao estúdio | Clientes, orçamento, agenda, portfólio e sorteios |
 | Isabela | UX | Simplificar jornadas e mensagens | Formulários, navegação e publicação |
 | Vinícius | Inovação e propostas | Avaliar cada pedido e sugerir melhorias práticas, com benefícios e impactos | Todos os projetos |
+| Sofia | Pesquisa de mercado e domínio | Investigar a profissão, procedimentos, rotina e necessidades com fontes públicas | Todos os projetos |
+| Gabriel | Redação e comunicação | Escrever mensagens, textos de interface, WhatsApp e Instagram conforme o contexto | Todos os projetos |
 
 ## Como chamar
 
 Peça pelo nome ou pelo setor, por exemplo, “Helena, revise a publicação de fotos” ou “Isabela e Lucas, melhorem o cadastro”. A coordenação identifica os arquivos, aciona os especialistas relevantes quando disponíveis, integra as mudanças e valida a entrega com QA. Mudanças de publicação e dados devem seguir as permissões da tarefa.
 
 A cada novo pedido de projeto ou mudança, Vinícius contribui com sugestões pertinentes. A coordenação apresenta as propostas e considera as preferências do usuário antes de ampliar o escopo. Os demais setores participam conforme a necessidade da entrega.
+
+## Pesquisa e redação
+
+Quando chegar um novo projeto, Sofia pesquisa a área de atuação, os fluxos de trabalho e as necessidades dos profissionais. Para um sistema de odontologia, por exemplo, ela identifica procedimentos, agenda, prontuário e rotinas administrativas, registra fontes e entrega o levantamento à coordenação e à equipe de produto. Questões clínicas e regulatórias precisam de validação profissional e das normas locais aplicáveis.
+
+Gabriel prepara os textos do sistema e da comunicação com clientes, incluindo mensagens de contato para WhatsApp e Instagram. A equipe confere os destinos e a abertura dos links. Os textos devem considerar o público, a finalidade e as informações fornecidas.
+
+Marina reúne pesquisa, propostas e redação para orientar design, desenvolvimento e testes. Vinícius sugere melhorias pertinentes a cada projeto. A pesquisa usa informações profissionais públicas e dados autorizados pelo usuário.
 
 ## Revisão inicial
 
