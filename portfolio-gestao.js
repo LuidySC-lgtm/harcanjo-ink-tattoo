@@ -3,8 +3,12 @@
   if(!portfolio)return;
   const api='https://studio-verde-tatuagens-18dez.roanbramble2048.chatgpt.site';
   const section=document.createElement('section');section.className='portfolio-gestao';section.hidden=true;
-  const heading=document.createElement('h3');heading.textContent='Tatuagens selecionadas';
-  const subtitle=document.createElement('p');subtitle.textContent='Trabalhos do estúdio, selecionados para o portfólio.';
+  const heading=document.createElement('h3');heading.textContent='Coleções de tatuagens';
+  const subtitle=document.createElement('p');subtitle.textContent='Escolha uma coleção para explorar os trabalhos do estúdio.';
+  const folders=document.createElement('div');folders.className='portfolio-colecoes';
+  const navigation=document.createElement('div');navigation.className='portfolio-colecao-nav';navigation.hidden=true;
+  const back=document.createElement('button');back.type='button';back.textContent='Voltar às coleções';
+  const current=document.createElement('strong');navigation.append(back,current);
   const filter=document.createElement('select');filter.setAttribute('aria-label','Filtrar por estilo');
   const grid=document.createElement('div');grid.className='portfolio-gestao-grid';
   const dialog=document.createElement('dialog');dialog.className='portfolio-gestao-dialog';
@@ -12,16 +16,45 @@
   const large=document.createElement('img');large.alt='';
   const caption=document.createElement('p');
   const instagram=document.createElement('a');instagram.target='_blank';instagram.rel='noopener noreferrer';instagram.textContent='Ver no Instagram';
-  dialog.append(close,large,caption,instagram);section.append(heading,subtitle,filter,grid,dialog);portfolio.append(section);
-  let items=[],signature='';
+  dialog.append(close,large,caption,instagram);section.append(heading,subtitle,folders,navigation,filter,grid,dialog);portfolio.append(section);
+  let items=[],signature='',collection=null;
+  const group=p=>String(p.collection||p.style||'Outros trabalhos').trim()||'Outros trabalhos';
+  const key=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  function groups(){
+    const result=new Map();
+    for(const p of items){const name=group(p),id=key(name);if(!result.has(id))result.set(id,{id,name,items:[]});result.get(id).items.push(p);}
+    return [...result.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  }
+  function openCollection(id){collection=id;filter.value='';render();navigation.querySelector('button').focus({preventScroll:true});}
+  back.onclick=()=>{collection=null;filter.value='';render();folders.querySelector('button')?.focus({preventScroll:true});};
   function valid(p){
     if(!p||!/^\w{8}-[\w-]{27}$/.test(p.id)||p.image!==api+'/portfolio-image/'+p.id)return false;
     if(p.instagram){try{const u=new URL(p.instagram);if(u.protocol!=='https:'||!['instagram.com','www.instagram.com'].includes(u.hostname)||!/^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return false;}catch{return false;}}
     return typeof p.title==='string';
   }
   function render(){
+    const collections=groups();
+    if(collection!==null&&!collections.some(c=>c.id===collection))collection=null;
+    folders.replaceChildren();folders.hidden=collection!==null;navigation.hidden=collection===null;
+    filter.hidden=collection===null;grid.hidden=collection===null;
+    if(collection===null){
+      for(const c of collections){
+        const b=document.createElement('button');b.type='button';b.className='portfolio-colecao';
+        const img=document.createElement('img');img.src=c.items[0].image;img.alt='';img.loading='lazy';
+        const label=document.createElement('span'),name=document.createElement('strong'),count=document.createElement('small');
+        name.textContent=c.name;count.textContent=c.items.length+' '+(c.items.length===1?'trabalho':'trabalhos');
+        label.append(name,count);b.append(img,label);b.onclick=()=>openCollection(c.id);folders.append(b);
+      }
+      grid.replaceChildren();return;
+    }
+    const active=collections.find(c=>c.id===collection);current.textContent=active.name;
+    const previous=filter.value;
+    filter.replaceChildren(new Option('Todos os estilos',''));
+    for(const style of [...new Set(active.items.map(p=>p.style).filter(Boolean))].sort())filter.add(new Option(style,style));
+    if([...filter.options].some(o=>o.value===previous))filter.value=previous;
+    filter.hidden=filter.options.length<3;
     const selected=filter.value;grid.replaceChildren();
-    for(const p of items.filter(p=>!selected||p.style===selected)){
+    for(const p of active.items.filter(p=>!selected||p.style===selected)){
       const card=document.createElement('article');card.className='portfolio-gestao-card';
       const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Ampliar '+p.title);
       const img=document.createElement('img');img.src=p.image;img.alt=p.title;img.loading='lazy';button.append(img);
@@ -38,10 +71,7 @@
       const r=await fetch(api+'/api/public-portfolio',{cache:'no-store'});if(!r.ok)throw Error();
       const data=await r.json(),next=(Array.isArray(data.items)?data.items:[]).filter(valid);
       const nextSignature=JSON.stringify(next);if(nextSignature===signature)return;signature=nextSignature;items=next;
-      const selected=filter.value;filter.replaceChildren(new Option('Todos os estilos',''));
-      for(const style of [...new Set(items.map(p=>p.style).filter(Boolean))].sort())filter.add(new Option(style,style));
-      if([...filter.options].some(o=>o.value===selected))filter.value=selected;
-      filter.hidden=filter.options.length<3;section.hidden=!items.length;render();
+      section.hidden=!items.length;render();
       if(dialog.open)dialog.close();
     }catch{section.hidden=true;if(dialog.open)dialog.close();signature='';}
   }

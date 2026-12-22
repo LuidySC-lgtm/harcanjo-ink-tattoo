@@ -4,6 +4,8 @@
 
 O site também mostra **Tatuagens selecionadas** com fotos publicadas manualmente no menu **Portfólio** do HT Gestão. É possível filtrar por estilo, ampliar fotos e abrir o link opcional da publicação no Instagram. A lista atualiza a cada minuto. Desmarque **Publicar no site** no HT Gestão para retirar uma foto. A publicação exige confirmação de autorização.
 
+O campo **Coleção no site** reúne trabalhos em cartões com capa e quantidade. Sem esse campo, o site usa o estilo informado. A capa é a primeira foto da coleção na lista publicada. Abra uma coleção para ver e ampliar suas fotos.
+
 Essa área funciona sem token do Instagram. A sincronização automática das publicações abaixo exige a conexão com a Meta.
 
 O fluxo consulta as 24 publicações recentes de @harcanjoink_tattoo pela API oficial da Meta. Fotos usam a mídia principal e vídeos usam a capa disponível. Cada cartão abre a publicação original. A galeria manual permanece disponível.
