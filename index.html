@@ -13,11 +13,12 @@
   <link rel="stylesheet" href="redes-flutuantes.css?v=1">
   <link rel="stylesheet" href="avaliacoes-premium.css?v=1">
   <link rel="stylesheet" href="midia-servicos.css?v=1">
+  <link rel="stylesheet" href="seasonal-v2.css?v=1">
   <script src="orcamento-guiado.js?v=3" defer></script>
   <script src="app.js?v=3" defer></script>
   <script src="portfolio-home-sync.js?v=2" defer></script>
   <script src="calendario.js?v=3" defer></script>
-  <script src="festas-premium.js?v=3" defer></script>
+  <script src="festas-premium.js?v=4" defer></script>
   <script src="tiktok-videos.js" defer></script>
   <script src="midia-servicos.js?v=1" defer></script>
   <script src="servicos-integrados.js?v=6" defer></script>
@@ -81,13 +82,14 @@
     <div class="signature">
       <div class="wrap signature-inner"><span>HARCANJO INK TATTOO</span><span>Fine Line <b>✦</b> Blackwork <b>✦</b> Trash Polka</span><span>JOINVILLE / SC</span></div>
     </div>
-    <section class="season wrap" id="season" hidden aria-label="Data especial">
+    <section class="season wrap season--studio" id="season" aria-label="Destaques do estúdio">
       <div class="season-copy">
-        <div class="section-kicker"><span class="line"></span> DATA ESPECIAL</div>
+        <div class="section-kicker"><span class="line"></span> <span id="season-kicker">DESTAQUE DO ESTÚDIO</span></div>
         <h2 id="season-title"></h2>
         <p id="season-description"></p>
+        <div id="season-controls" class="season-controls" hidden><a class="reviews-write" href="#portfolio">Explorar portfólio ↗</a><button id="season-prev" type="button" aria-label="Destaque anterior">←</button><span id="season-count" aria-live="polite"></span><button id="season-next" type="button" aria-label="Próximo destaque">→</button></div>
       </div>
-      <img id="season-art" alt="">
+      <img id="season-art" src="assets/obra1.jpg" alt="">
     </section>
     <section class="section wrap" id="portfolio">
       <div class="section-kicker"><span class="line"></span> 01 / TRABALHOS</div>

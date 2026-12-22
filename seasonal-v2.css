@@ -1,0 +1,28 @@
+.season .season-copy{position:relative;z-index:1;max-width:65%}
+:root[data-season] #season #season-art,
+:root:not([data-season]) #season #season-art{
+  position:static;display:block;flex-shrink:0;align-self:center;
+  width:clamp(170px,28vw,350px);height:clamp(160px,23vw,290px);
+  object-fit:contain;object-position:center;filter:drop-shadow(0 8px 12px #0005);
+}
+:root:not([data-season]) #season #season-art{
+  object-fit:cover;border-radius:12px;filter:none;border:1px solid var(--line);
+}
+#season.season--studio{min-height:190px;gap:18px}
+.season-controls{display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}
+.season-controls a{margin-right:8px}
+.season-controls button{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--accent)}
+.season-controls span{font-size:12px;color:var(--muted)}
+@media(max-width:680px){
+  #season,#season.season--studio{padding:14px;gap:8px;min-height:140px}
+  .season .season-copy{max-width:62%}
+  :root[data-season] #season #season-art,
+  :root:not([data-season]) #season #season-art{width:35%;height:clamp(100px,30vw,160px)}
+  #season h2{font-size:clamp(24px,6vw,38px)}
+  .season-controls{gap:5px}
+  .season-controls button{width:30px;height:30px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  #season #season-art{transition:transform .25s ease}
+  #season:hover #season-art{transform:translateY(-3px)}
+}

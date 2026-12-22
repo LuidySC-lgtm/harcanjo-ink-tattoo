@@ -2,7 +2,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const {spawn}=require('node:child_process'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),profile=fs.mkdtempSync(path.join(os.tmpdir(),'ht-orcamento-'));
 const browser=process.env.HT_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json'};
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));
@@ -28,6 +28,22 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     const evaluate=async expression=>{const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw Error(result.exceptionDetails.text);return result.result.value;};
     await send('Page.enable');await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'});
     for(let i=0;i<120;i++){if(await evaluate("!!document.querySelector('.orcamento-guiado')"))break;await delay(100);}
+    const base='http://127.0.0.1:'+server.address().port+'/';
+    for(const season of ['natal','ano-novo','carnaval','pascoa','maes','namorados','sao-joao','tatuador','pais','halloween','estudio']) {
+      await send('Page.navigate',{url:base+'?previa-festa='+season});
+      let ready=false;
+      for(let n=0;n<80;n++) {
+        const condition=season==='estudio' ? "document.querySelector('#season')?.classList.contains('season--studio')" : "document.documentElement.dataset.season==='"+season+"'";
+        ready=await evaluate("location.search==='?previa-festa="+season+"' && !!document.querySelector('#season-art')?.complete && document.querySelector('#season-art').naturalWidth>0 && "+condition);
+        if(ready)break;
+        await delay(100);
+      }
+      assert.equal(ready,true,'Arte disponível: '+season);
+    }
+    await evaluate("document.querySelector('#season-next').click()");
+    assert.equal(await evaluate("document.querySelector('#season-count').textContent"),'2 / 3');
+    await send('Page.navigate',{url:base});
+    for(let n=0;n<120;n++){if(await evaluate("!!document.querySelector('.orcamento-guiado')"))break;await delay(100);}
     assert.equal(await evaluate("document.querySelectorAll('#gallery .work-card').length"),8);
     assert.equal(await evaluate("document.querySelectorAll('.social-dock a[href]').length"),4);
     await evaluate(`window.fetch=async()=>({ok:true,json:async()=>({items:[{id:'123e4567-e89b-42d3-a456-426614174000',title:'Publicado',style:'Blackwork',image:'https://studio-verde-tatuagens-18dez.roanbramble2048.chatgpt.site/portfolio-image/123e4567-e89b-42d3-a456-426614174000'}]})});document.dispatchEvent(new Event('visibilitychange'))`);
