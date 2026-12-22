@@ -1,16 +1,17 @@
 (() => {
   const raiz = document.documentElement;
   const chave = 'harcanjo-aparencia-v1';
-  const modos = ['claro', 'escuro'];
+  const modos = ['claro', 'escuro', 'sistema'];
   const paletas = ['esmeralda', 'dourado', 'jade'];
   const sistema = matchMedia('(prefers-color-scheme: dark)');
   let escolhas = { modo: 'escuro', paleta: 'esmeralda' };
+  let ultimaAparenciaRemota = '';
 
   function ler() {
     try {
       const salvo = JSON.parse(localStorage.getItem(chave) || '{}');
       return {
-        modo: salvo.modo === 'sistema' ? (sistema.matches ? 'escuro' : 'claro') : (modos.includes(salvo.modo) ? salvo.modo : 'escuro'),
+        modo: modos.includes(salvo.modo) ? salvo.modo : 'escuro',
         paleta: paletas.includes(salvo.paleta) ? salvo.paleta : 'esmeralda'
       };
     } catch { return { modo: 'escuro', paleta: 'esmeralda' }; }
@@ -18,7 +19,7 @@
 
   function aplicar() {
     raiz.dataset.modo = escolhas.modo;
-    raiz.dataset.aparencia = escolhas.modo;
+    raiz.dataset.aparencia = escolhas.modo === 'sistema' ? (sistema.matches ? 'escuro' : 'claro') : escolhas.modo;
     raiz.dataset.paleta = escolhas.paleta;
     document.querySelectorAll('button[data-modo]').forEach(botao =>
       botao.setAttribute('aria-pressed', String(botao.dataset.modo === escolhas.modo)));
@@ -33,10 +34,14 @@
     const modosRemotos = {light:'claro', dark:'escuro', system:'sistema'};
     const paletasRemotas = {emerald:'esmeralda', gold:'dourado', jade:'jade'};
     if (!Object.hasOwn(modosRemotos, dados.mode) || !Object.hasOwn(paletasRemotas, dados.palette)) return;
+    const assinatura = dados.mode + ':' + dados.palette;
+    if (assinatura === ultimaAparenciaRemota) return;
+    ultimaAparenciaRemota = assinatura;
     escolhas = {modo:modosRemotos[dados.mode], paleta:paletasRemotas[dados.palette]};
     aplicar();
     try { localStorage.setItem(chave, JSON.stringify(escolhas)); } catch {}
   });
+  sistema.addEventListener('change', () => { if (escolhas.modo === 'sistema') aplicar(); });
   addEventListener('storage', evento => {
     if (evento.key === chave || evento.key === null) { escolhas = ler(); aplicar(); }
   });
