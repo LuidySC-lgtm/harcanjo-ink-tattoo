@@ -29,6 +29,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     await send('Page.enable');await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'});
     for(let i=0;i<120;i++){if(await evaluate("!!document.querySelector('.orcamento-guiado')"))break;await delay(100);}
     assert.equal(await evaluate("document.querySelectorAll('#gallery .work-card').length"),8);
+    assert.equal(await evaluate("document.querySelectorAll('.social-dock a[href]').length"),4);
     await evaluate(`window.fetch=async()=>({ok:true,json:async()=>({items:[{id:'123e4567-e89b-42d3-a456-426614174000',title:'Publicado',style:'Blackwork',image:'https://studio-verde-tatuagens-18dez.roanbramble2048.chatgpt.site/portfolio-image/123e4567-e89b-42d3-a456-426614174000'}]})});document.dispatchEvent(new Event('visibilitychange'))`);
     await delay(150);
     assert.equal(await evaluate("document.querySelectorAll('#gallery .work-card').length"),8);
@@ -54,6 +55,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       await delay(200);
       const metrics=await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2).slice(0,8).map(e=>[e.tagName,e.className?.baseVal||e.className,Math.round(e.getBoundingClientRect().right)])})`);
       assert.ok(metrics.scroll<=metrics.width,'Overflow em '+width+': '+JSON.stringify(metrics));
+      assert.equal(await evaluate("(()=>{const r=document.querySelector('.social-dock').getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight})()"),true);
     }
     assert.equal(await evaluate("!!document.querySelector('a[href^=\"estudio.html\"]')"),true);
     console.log('OK: formulário, falha, retry idempotente, sucesso e WhatsApp simulados');

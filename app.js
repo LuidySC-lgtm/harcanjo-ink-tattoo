@@ -182,11 +182,11 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded',String(open));
   closeThemes();
 });
-all('nav a').forEach(link => link.addEventListener('click', () => {
-  all('nav a').forEach(item => item.classList.toggle('active',item === link));
+all('#nav a').forEach(link => link.addEventListener('click', () => {
+  all('#nav a').forEach(item => item.classList.toggle('active',item === link));
   closeMenu();
 }));
-const navLinks = all('nav a');
+const navLinks = all('#nav a');
 let scrollFrame = 0;
 function syncNavigation() {
   scrollFrame = 0;
