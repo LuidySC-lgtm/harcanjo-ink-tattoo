@@ -28,6 +28,15 @@
 
   escolhas = ler();
   aplicar();
+  addEventListener('harcanjo-aparencia', evento => {
+    const dados = evento.detail || {};
+    const modosRemotos = {light:'claro', dark:'escuro', system:'sistema'};
+    const paletasRemotas = {emerald:'esmeralda', gold:'dourado', jade:'jade'};
+    if (!Object.hasOwn(modosRemotos, dados.mode) || !Object.hasOwn(paletasRemotas, dados.palette)) return;
+    escolhas = {modo:modosRemotos[dados.mode], paleta:paletasRemotas[dados.palette]};
+    aplicar();
+    try { localStorage.setItem(chave, JSON.stringify(escolhas)); } catch {}
+  });
   addEventListener('storage', evento => {
     if (evento.key === chave || evento.key === null) { escolhas = ler(); aplicar(); }
   });

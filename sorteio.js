@@ -10,6 +10,7 @@
       const r=await fetch(api+'/api/public-draw',{cache:'no-store'});
       if(!r.ok)throw Error();
       const c=await r.json();
+      if(c.appearance)dispatchEvent(new CustomEvent('harcanjo-aparencia',{detail:c.appearance}));
       gift.hidden=giftMenu.hidden=!c.giftPublished;
       if(!c.active){hide();return;}
       document.querySelector('#titulo-sorteio').textContent=c.title;

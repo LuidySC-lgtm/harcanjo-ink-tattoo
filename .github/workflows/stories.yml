@@ -56,6 +56,12 @@ jobs:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
         run: node scripts/atualizar-instagram.mjs _site
+      - name: Sincronizar publicações da galeria
+        if: needs.verificar.outputs.configurado == 'true'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
+        run: node scripts/sincronizar-galeria-instagram.mjs _site
       - uses: actions/setup-python@v5
         if: needs.verificar.outputs.configurado == 'true'
         with:
@@ -95,6 +101,12 @@ jobs:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
         run: node scripts/sincronizar-perfil-legacy.mjs
+      - name: Sincronizar publicações da galeria
+        if: needs.verificar.outputs.configurado == 'true'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION || 'v27.0' }}
+        run: node scripts/sincronizar-galeria-instagram.mjs .
       - name: Relacionar fotos da galeria
         if: needs.verificar.outputs.configurado == 'true'
         continue-on-error: true
@@ -109,6 +121,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -- instagram-perfil-publico.jpg instagram-status.json instagram-fotos.json
+          if [ -f instagram-publicacoes.json ]; then git add -- instagram-publicacoes.json; fi
+          if [ -d instagram-media ]; then git add -- instagram-media; fi
           for arquivo in instagram-perfil.jpg instagram-perfil.png instagram-perfil.webp; do
             if [ -f "$arquivo" ]; then git add -- "$arquivo"; fi
           done
